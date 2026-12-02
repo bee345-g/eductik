@@ -32,8 +32,8 @@
       </svg>`
     },
     {
-      name: "Instagram",
-      url: "https://www.instagram.com/",
+      name: "Instagram Eductik",
+      url: "https://www.instagram.com/eductik/",
       svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
         <defs>
           <linearGradient id="edutk-insta" x1="0" y1="1" x2="1" y2="0">
@@ -48,8 +48,8 @@
       </svg>`
     },
     {
-      name: "Facebook",
-      url: "https://www.facebook.com/",
+      name: "Facebook Eductik",
+      url: "https://www.facebook.com/profile.php?id=61596070182866",
       svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" stroke="none" d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4c-.9-.1-1.8-.2-2.7-.2-3.1 0-5.1 1.9-5.1 5.3v2H6v3.5h3.4v9h4.1Z"/>
       </svg>`
