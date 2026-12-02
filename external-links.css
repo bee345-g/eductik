@@ -54,51 +54,50 @@
   transition: transform .25s ease;
 }
 
-/* ChatGPT — turquoise */
+/* 1 — Ministry: bright blue */
 .external-icon:nth-child(1) {
-  color: #079e87;
-}
-
-/* Ministry — bright blue */
-.external-icon:nth-child(2) {
   color: #159ee8;
 }
 
-/* TV5MONDE — violet */
+/* 2 — Language centre: purple */
+.external-icon:nth-child(2) {
+  color: #8952d5;
+}
+
+/* 3 — TV5MONDE: violet */
 .external-icon:nth-child(3) {
   color: #7655df;
 }
 
-/* Instagram — pink */
+/* 4 — ChatGPT: turquoise */
 .external-icon:nth-child(4) {
-  color: #d62976;
+  color: #079e87;
 }
 
-/* Facebook — blue */
+/* 5 — Gmail: warm peach */
 .external-icon:nth-child(5) {
+  color: #f28b62;
+}
+
+/* 6 — Facebook: blue */
+.external-icon:nth-child(6) {
   color: #1877f2;
 }
 
-/* University language centre — purple */
-.external-icon:nth-child(6) {
-  color: #8952d5;
-}
-
-/* Eductik Email — warm peach */
+/* 7 — Instagram: pink */
 .external-icon:nth-child(7) {
-  color: #f28b62;
+  color: #d62976;
 }
 
 /* Keep filled logos filled */
 .external-icon:nth-child(1) svg,
-.external-icon:nth-child(2) svg,
-.external-icon:nth-child(5) svg {
+.external-icon:nth-child(4) svg {
   fill: currentColor;
   stroke: none;
 }
 
 /* Instagram camera */
-.external-icon:nth-child(4) svg {
+.external-icon:nth-child(7) svg {
   stroke-width: 2;
 }
 
@@ -272,44 +271,63 @@
   stroke-linejoin: round;
 }
 
-/* Menu icon colors */
-.external-menu-link:nth-of-type(1) .external-menu-icon {
-  color: #079e87;
-}
+/* Menu icon colors — new order */
 
-.external-menu-link:nth-of-type(2) .external-menu-icon {
+/* 1 — Ministry */
+.external-menu-link:nth-of-type(1) .external-menu-icon {
   color: #159ee8;
 }
 
+/* 2 — Language centre */
+.external-menu-link:nth-of-type(2) .external-menu-icon {
+  color: #8952d5;
+}
+
+/* 3 — TV5MONDE */
 .external-menu-link:nth-of-type(3) .external-menu-icon {
   color: #7655df;
 }
 
+/* 4 — ChatGPT */
 .external-menu-link:nth-of-type(4) .external-menu-icon {
-  color: #d62976;
+  color: #079e87;
 }
 
+/* 5 — Gmail */
 .external-menu-link:nth-of-type(5) .external-menu-icon {
+  color: #f28b62;
+}
+
+/* 6 — Facebook */
+.external-menu-link:nth-of-type(6) .external-menu-icon {
   color: #1877f2;
 }
 
-.external-menu-link:nth-of-type(6) .external-menu-icon {
-  color: #8952d5;
-}
-
-/* Eductik Email — warm peach */
+/* 7 — Instagram */
 .external-menu-link:nth-of-type(7) .external-menu-icon {
-  color: #f28b62;
+  color: #d62976;
 }
 
 /* Keep filled logos filled in menu */
 .external-menu-link:nth-of-type(1) .external-menu-icon svg,
-.external-menu-link:nth-of-type(2) .external-menu-icon svg,
-.external-menu-link:nth-of-type(5) .external-menu-icon svg {
+.external-menu-link:nth-of-type(4) .external-menu-icon svg {
   fill: currentColor;
   stroke: none;
 }
 
+/* Gmail official multicolor icon */
+.external-icon:nth-child(5) svg.gmail-icon,
+.external-menu-link:nth-of-type(5) .external-menu-icon svg.gmail-icon {
+  fill: initial !important;
+  stroke: none !important;
+}
+
+.external-icon:nth-child(5) svg.gmail-icon path,
+.external-menu-link:nth-of-type(5) .external-menu-icon svg.gmail-icon path {
+  stroke: none !important;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .external-toggle,
   .external-toggle svg,
