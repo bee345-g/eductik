@@ -68,12 +68,13 @@
       name: "E-mail Eductik",
       url: "mailto:eductik213@gmail.com",
       email: true,
-      svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"
-          fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="m3.5 6 8.5 7 8.5-7"
-          fill="none" stroke="currentColor" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round"/>
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#4285F4" d="M6 36.5V11.8l5.5 4.3v16.1L6 36.5Z"/>
+        <path fill="#34A853" d="M36.5 32.2v-16l5.5-4.4v24.7l-5.5-4.3Z"/>
+        <path fill="#EA4335" d="M6 11.8l5.5 4.3L24 26.2l12.5-10.1 5.5-4.3L24 1.5 6 11.8Z"/>
+        <path fill="#C5221F" d="M6 11.8v24.7l5.5-4.3V16.1L6 11.8Z"/>
+        <path fill="#FBBC04" d="M36.5 32.2l5.5 4.3V11.8l-5.5 4.3v16.1Z"/>
+        <path fill="#EA4335" d="M11.5 16.1 24 26.2l12.5-10.1v-6.5L24 19.7 11.5 9.6v6.5Z"/>
       </svg>`
     }
   ];
