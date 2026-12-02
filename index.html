@@ -267,17 +267,21 @@
   align-items: center;
   justify-content: center;
 }
-
+    
 .visual-card {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 600px;
-  min-height: 650px;
-  padding: 42px;
-  border-radius: 34px;
-  background: var(--white);
-  box-shadow: 0 20px 55px rgba(16, 47, 74, 0.09);
+  max-width: 520px;
+  min-height: 260px;
+  padding: 45px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 30px;
+  background: #ffffff;
+  box-shadow: 0 15px 40px rgba(16, 47, 74, 0.08);
   transform: rotate(1deg);
 }
 
@@ -316,11 +320,12 @@
 }
 
 .visual-card h2 {
-  margin: 32px 0 30px;
+  margin: 0;
   color: var(--navy);
-  font-size: 36px;
-  line-height: 1.25;
+  font-size: clamp(27px, 3vw, 34px);
+  line-height: 1.4;
   font-weight: 800;
+  letter-spacing: -0.7px;
 }
 
 .visual-item {
@@ -649,13 +654,17 @@
 
     /* RESPONSIVE */
 
-    @media (max-width: 850px) {
-      .navbar {
-        padding: 15px 0;
-        flex-direction: column;
-        gap: 17px;
-      }
+@media (max-width: 480px) {
+  .visual-card {
+    min-height: 200px;
+    padding: 30px 20px;
+    transform: none;
+  }
 
+  .visual-card h2 {
+    font-size: 27px;
+  }
+}
       .nav-links {
         justify-content: center;
         flex-wrap: wrap;
