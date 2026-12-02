@@ -274,7 +274,7 @@
       box-shadow: var(--shadow);
       transform: rotate(2deg);
 
-      /* حركة خفيفة دون تغيير مكان الكارت */
+      /* Animation légère : la carte reste à sa place */
       animation: gentleFloat 4s ease-in-out infinite;
     }
 
@@ -288,25 +288,31 @@
       }
     }
 
-    /* احترام إعدادات تقليل الحركة */
-
     @media (prefers-reduced-motion: reduce) {
       .visual-card {
         animation: none;
       }
     }
 
-    /* عنوان الكارت */
+    /* TITRES DE LA CARTE */
 
     .visual-card h2 {
-      margin: 0 0 17px;
+      margin: 0 0 10px;
       color: var(--navy);
-      font-size: 24px;
-      line-height: 1.35;
+      font-size: 25px;
+      line-height: 1.4;
       font-weight: 800;
     }
 
-    /* البطاقات الداخلية */
+    .visual-card .interactive-text {
+      margin-bottom: 19px;
+      color: var(--orange);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* CARTES INTÉRIEURES */
 
     .visual-item {
       display: flex;
@@ -736,6 +742,10 @@
         font-size: 23px;
       }
 
+      .visual-card .interactive-text {
+        font-size: 15px;
+      }
+
       .visual-item {
         gap: 10px;
         padding: 11px;
@@ -846,7 +856,7 @@
 
         </div>
 
-        <!-- CARTE VISUELLE -->
+        <!-- CARTE VISUELLE ANIMÉE -->
 
         <div class="hero-visual">
 
@@ -856,9 +866,13 @@
 
           <div class="visual-card">
 
-            <!-- Logo et slogan supprimés uniquement ici -->
+            <!-- Logo et ancien slogan supprimés uniquement ici -->
 
             <h2>Enseigner le français, autrement.</h2>
+
+            <p class="interactive-text">
+              L’interactivité au cœur de l’apprentissage.
+            </p>
 
             <div class="visual-item">
               <div class="emoji">📚</div>
