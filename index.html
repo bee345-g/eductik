@@ -255,7 +255,7 @@
     .hero-visual {
       position: relative;
       display: flex;
-      min-height: 390px;
+      min-height: 450px;
       align-items: center;
       justify-content: center;
     }
@@ -274,7 +274,7 @@
       box-shadow: var(--shadow);
       transform: rotate(2deg);
 
-      /* Animation légère : la carte reste à sa place */
+      /* حركة خفيفة في نفس المكان */
       animation: gentleFloat 4s ease-in-out infinite;
     }
 
@@ -294,25 +294,7 @@
       }
     }
 
-    /* TITRES DE LA CARTE */
-
-    .visual-card h2 {
-      margin: 0 0 10px;
-      color: var(--navy);
-      font-size: 25px;
-      line-height: 1.4;
-      font-weight: 800;
-    }
-
-    .visual-card .interactive-text {
-      margin-bottom: 19px;
-      color: var(--orange);
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    /* CARTES INTÉRIEURES */
+    /* VISUAL ITEMS */
 
     .visual-item {
       display: flex;
@@ -332,6 +314,14 @@
       background: #f2f3f4;
     }
 
+    .visual-item:nth-of-type(4) {
+      background: #edf4f7;
+    }
+
+    .visual-item:nth-of-type(5) {
+      background: #fff3e5;
+    }
+
     .visual-item .emoji {
       display: grid;
       width: 42px;
@@ -346,6 +336,7 @@
     .visual-item strong {
       display: block;
       font-size: 14px;
+      color: var(--navy);
     }
 
     .visual-item small {
@@ -674,7 +665,7 @@
       }
 
       .hero-visual {
-        min-height: 450px;
+        min-height: 500px;
       }
 
       .about-grid {
@@ -729,21 +720,13 @@
       }
 
       .hero-visual {
-        min-height: 400px;
+        min-height: 470px;
       }
 
       .visual-card {
-        min-height: 370px;
+        min-height: 420px;
         padding: 23px;
         transform: none;
-      }
-
-      .visual-card h2 {
-        font-size: 23px;
-      }
-
-      .visual-card .interactive-text {
-        font-size: 15px;
       }
 
       .visual-item {
@@ -856,7 +839,7 @@
 
         </div>
 
-        <!-- CARTE VISUELLE ANIMÉE -->
+        <!-- CARTE VISUELLE -->
 
         <div class="hero-visual">
 
@@ -866,13 +849,7 @@
 
           <div class="visual-card">
 
-            <!-- Logo et ancien slogan supprimés uniquement ici -->
-
-            <h2>Enseigner le français, autrement.</h2>
-
-            <p class="interactive-text">
-              L’interactivité au cœur de l’apprentissage.
-            </p>
+            <!-- Ressources pédagogiques -->
 
             <div class="visual-item">
               <div class="emoji">📚</div>
@@ -882,6 +859,8 @@
               </div>
             </div>
 
+            <!-- Compétences linguistiques -->
+
             <div class="visual-item">
               <div class="emoji">🎯</div>
               <div>
@@ -890,11 +869,23 @@
               </div>
             </div>
 
+            <!-- Accompagnement pédagogique -->
+
             <div class="visual-item">
               <div class="emoji">✨</div>
               <div>
                 <strong>Accompagnement pédagogique</strong>
                 <small>Des idées pour enrichir vos pratiques</small>
+              </div>
+            </div>
+
+            <!-- Interactivité pédagogique : NOUVELLE CASE -->
+
+            <div class="visual-item">
+              <div class="emoji">🖱️</div>
+              <div>
+                <strong>Interactivité pédagogique</strong>
+                <small>Des activités pour apprendre en participant</small>
               </div>
             </div>
 
