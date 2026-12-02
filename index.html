@@ -9,10 +9,7 @@
   <meta name="theme-color" content="#102f4a">
 
   <title>Eductik — Toutes vos ressources, un seul lieu</title>
-  <meta
-    name="description"
-    content="Eductik : toutes vos ressources pédagogiques pour l’enseignement du français, réunies en un seul lieu."
-  >
+  <meta name="description" content="Eductik : toutes vos ressources pédagogiques pour l’enseignement du français, réunies en un seul lieu.">
 
   <link rel="icon" type="image/png" href="logo.png.png">
 
@@ -103,27 +100,28 @@
       font-weight: 900;
       letter-spacing: -1px;
     }
-.brand-i {
-  position: relative;
-  display: inline-block;
-}
 
-.brand-i::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-8deg);
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background-color: var(--orange);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 85% 85%;
-}
-    
+    .brand-i {
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-i::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background-color: var(--orange);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 85% 85%;
+    }
+
     .logo-tagline {
       margin-top: 5px;
       color: var(--navy);
@@ -252,157 +250,74 @@
       transform: translateY(-3px);
     }
 
-    /* HERO CARD */
-    
-.hero-content {
-  width: min(1600px, 90%);
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 55px;
-}
+    /* HERO CARD - VERSION SIMPLIFIÉE */
 
-.hero-visual {
-  position: relative;
-  display: flex;
-  min-height: 680px;
-  align-items: center;
-  justify-content: center;
-}
-    
-.visual-card {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 520px;
-  min-height: 260px;
-  padding: 45px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 30px;
-  background: #ffffff;
-  box-shadow: 0 15px 40px rgba(16, 47, 74, 0.08);
-  transform: rotate(1deg);
-}
+    .hero-visual {
+      position: relative;
+      display: flex;
+      min-height: 300px;
+      align-items: center;
+      justify-content: center;
+    }
 
-.visual-card-top {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding-bottom: 30px;
-  border-bottom: 1px solid #e8edf0;
-}
+    .visual-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: min(100%, 390px);
+      min-height: 190px;
+      padding: 35px 28px;
+      border-radius: 30px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transform: rotate(1deg);
+    }
 
-.visual-logo {
-  display: grid;
-  width: 78px;
-  height: 78px;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 20px;
-  background: var(--navy);
-}
+    .visual-card h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(23px, 2.8vw, 30px);
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
 
-.visual-logo svg {
-  width: 58px;
-  height: 58px;
-}
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+    }
 
-.visual-card-top h3 {
-  color: var(--navy);
-  font-size: 30px;
-  font-weight: 800;
-}
+    .shape-one {
+      top: 0;
+      right: 0;
+      width: 115px;
+      height: 115px;
+      background: var(--peach);
+      opacity: 0.8;
+    }
 
-.visual-card-top p {
-  color: var(--muted);
-  font-size: 15px;
-}
+    .shape-two {
+      bottom: 12px;
+      left: 0;
+      width: 80px;
+      height: 80px;
+      background: #dbe8ee;
+      opacity: 0.9;
+    }
 
-.visual-card h2 {
-  margin: 0;
-  color: var(--navy);
-  font-size: clamp(27px, 3vw, 34px);
-  line-height: 1.4;
-  font-weight: 800;
-  letter-spacing: -0.7px;
-}
+    .shape-three {
+      top: 48%;
+      left: 1%;
+      width: 42px;
+      height: 42px;
+      background: var(--orange);
+      opacity: 0.8;
+    }
 
-.visual-item {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 112px;
-  margin-top: 16px;
-  padding: 20px;
-  border-radius: 24px;
-  background: #fff1df;
-}
-
-.visual-item:nth-of-type(3) {
-  background: #f0f3f5;
-}
-
-.visual-item:nth-of-type(4) {
-  background: #eaf3f7;
-}
-
-.visual-item .emoji {
-  display: grid;
-  width: 62px;
-  height: 62px;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 18px;
-  background: var(--white);
-  font-size: 27px;
-}
-
-.visual-item strong {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--navy);
-  font-size: 19px;
-}
-
-.visual-item small {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.floating-shape {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.shape-one {
-  top: 0;
-  right: -15px;
-  width: 125px;
-  height: 125px;
-  background: var(--peach);
-  opacity: 0.8;
-}
-
-.shape-two {
-  bottom: 0;
-  left: -15px;
-  width: 100px;
-  height: 100px;
-  background: #dbe8ee;
-  opacity: 0.9;
-}
-
-.shape-three {
-  top: 48%;
-  left: -25px;
-  width: 60px;
-  height: 60px;
-  background: var(--orange);
-  opacity: 0.8;
-}
-    
-    /* SECTIONS */
+    /* ABOUT SECTION */
 
     .section {
       padding: 85px 0;
@@ -438,28 +353,15 @@
       box-shadow: var(--shadow);
       text-align: center;
     }
-    
-.about-teacher-image {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  margin: 0 auto 18px;
-  border-radius: 18px;
-  object-fit: contain;
-}
 
-    }
-
-    .about-illustration h3 {
-      margin-bottom: 8px;
-      color: var(--navy);
-      font-size: 25px;
-    }
-
-    .about-illustration p {
-      color: var(--muted);
-      font-size: 14px;
+    .about-teacher-image {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 18px;
+      object-fit: contain;
     }
 
     .about-content h2 {
@@ -654,17 +556,14 @@
 
     /* RESPONSIVE */
 
-@media (max-width: 480px) {
-  .visual-card {
-    min-height: 200px;
-    padding: 30px 20px;
-    transform: none;
-  }
+    @media (max-width: 850px) {
 
-  .visual-card h2 {
-    font-size: 27px;
-  }
-}
+      .navbar {
+        padding: 15px 0;
+        flex-direction: column;
+        gap: 17px;
+      }
+
       .nav-links {
         justify-content: center;
         flex-wrap: wrap;
@@ -694,7 +593,11 @@
       }
 
       .hero-visual {
-        min-height: 350px;
+        min-height: 220px;
+      }
+
+      .visual-card {
+        min-height: 170px;
       }
 
       .about-grid {
@@ -702,24 +605,18 @@
         gap: 35px;
       }
 
-      .about-content {
-        order: -1;
+      /* الصورة قبل نص التعريف بالمنصة */
+      .about-visual {
+        order: 1;
       }
-      .hero-content {
-  width: 90%;
-  grid-template-columns: 1fr;
-}
 
-.hero-visual {
-  min-height: auto;
-  padding: 25px 0;
-}
+      .about-content {
+        order: 2;
+      }
+    }
 
-.visual-card {
-  max-width: 550px;
-}
-      
     @media (max-width: 480px) {
+
       .container {
         width: 92%;
       }
@@ -760,48 +657,18 @@
       }
 
       .hero-visual {
-        min-height: 330px;
+        min-height: 200px;
       }
 
       .visual-card {
-  width: 100%;
-  min-height: auto;
-  padding: 25px 20px;
-  transform: none;
-}
+        min-height: 155px;
+        padding: 25px 20px;
+        transform: none;
+      }
 
-.visual-card-top h3 {
-  font-size: 24px;
-}
-
-.visual-card-top p {
-  font-size: 11px;
-}
-
-.visual-card h2 {
-  font-size: 28px;
-  margin: 25px 0;
-}
-
-.visual-item {
-  min-height: 90px;
-  gap: 12px;
-  padding: 14px;
-}
-
-.visual-item .emoji {
-  width: 48px;
-  height: 48px;
-  font-size: 22px;
-}
-
-.visual-item strong {
-  font-size: 15px;
-}
-
-.visual-item small {
-  font-size: 12px;
-}
+      .visual-card h2 {
+        font-size: 23px;
+      }
 
       .section {
         padding: 60px 0;
@@ -809,6 +676,10 @@
 
       .about-visual {
         min-height: 260px;
+        padding: 20px;
+      }
+
+      .about-illustration {
         padding: 20px;
       }
 
@@ -827,11 +698,12 @@
 <body>
 
   <!-- HEADER -->
+
   <header>
     <div class="container navbar">
 
       <a href="index.html" class="logo" aria-label="Eductik, accueil">
-        <!-- Logo Eductik en SVG -->
+
         <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Logo Eductik">
           <rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
           <circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
@@ -846,6 +718,7 @@
           <span class="logo-name">educt<span class="brand-i">ı</span>k</span>
           <span class="logo-tagline">Toutes vos ressources, un seul lieu</span>
         </span>
+
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
@@ -862,10 +735,13 @@
   <main>
 
     <!-- ACCUEIL -->
+
     <section class="hero" id="accueil">
+
       <div class="container hero-content">
 
         <div class="hero-text">
+
           <span class="eyebrow">
             Un espace dédié à l’enseignement du français
           </span>
@@ -882,6 +758,7 @@
           </p>
 
           <div class="hero-buttons">
+
             <a href="ressources.html" class="btn btn-primary">
               Explorer les ressources →
             </a>
@@ -889,66 +766,57 @@
             <a href="index.html#apropos" class="btn btn-secondary">
               Découvrir Eductik
             </a>
+
           </div>
+
         </div>
 
+        <!-- CARTE LATÉRALE SIMPLIFIÉE -->
+
         <div class="hero-visual">
+
           <div class="floating-shape shape-one"></div>
           <div class="floating-shape shape-two"></div>
           <div class="floating-shape shape-three"></div>
 
-          
-<div class="visual-card">
-  <h2>Enseigner le français,<br> autrement.</h2>
-</div>
-            <div class="visual-item">
-              <div class="emoji">📚</div>
-              <div>
-                <strong>Ressources pédagogiques</strong>
-                <small>Des supports pour vos cours</small>
-              </div>
-            </div>
+          <div class="visual-card">
 
-            <div class="visual-item">
-              <div class="emoji">🎯</div>
-              <div>
-                <strong>Compétences linguistiques</strong>
-                <small>Des apprentissages organisés</small>
-              </div>
-            </div>
-
-            <div class="visual-item">
-              <div class="emoji">✨</div>
-              <div>
-                <strong>Accompagnement pédagogique</strong>
-                <small>Des idées pour enrichir vos pratiques</small>
-              </div>
-            </div>
+            <h2>Enseigner le français, autrement.</h2>
 
           </div>
+
         </div>
 
       </div>
+
     </section>
 
     <!-- À PROPOS -->
+
     <section class="section about-section" id="apropos">
+
       <div class="container about-grid">
 
-        
-  <div class="about-visual">
-  <div class="about-illustration">
-    <img
-      src="eductik-prof.jpeg"
-      alt="Eductik — enseignante et ressources pédagogiques"
-      class="about-teacher-image"
-    />
-    
-            </p>
+        <!-- IMAGE -->
+
+        <div class="about-visual">
+
+          <div class="about-illustration">
+
+            <img
+              src="eductik-prof.jpeg"
+              alt="Eductik — enseignante et ressources pédagogiques"
+              class="about-teacher-image"
+            >
+
           </div>
+
         </div>
 
+        <!-- TEXTE DE PRÉSENTATION -->
+
         <div class="about-content">
+
           <span class="eyebrow">À propos de nous</span>
 
           <h2>
@@ -973,46 +841,62 @@
           <div class="about-points">
 
             <div class="about-point">
+
               <div class="check-icon">✓</div>
+
               <div>
                 <strong>Des ressources organisées</strong>
+
                 <p>
                   Des contenus classés pour faciliter la recherche
                   et la préparation des cours.
                 </p>
               </div>
+
             </div>
 
             <div class="about-point">
+
               <div class="check-icon">✓</div>
+
               <div>
                 <strong>Une approche centrée sur l’enseignant</strong>
+
                 <p>
                   Un espace conçu pour répondre aux besoins
                   pédagogiques du terrain.
                 </p>
               </div>
+
             </div>
 
             <div class="about-point">
+
               <div class="check-icon">✓</div>
+
               <div>
                 <strong>Une ouverture sur le numérique</strong>
+
                 <p>
                   Une place accordée aux supports textuels,
                   audio et vidéo dans l’enseignement du FLE.
                 </p>
               </div>
+
             </div>
 
           </div>
+
         </div>
 
       </div>
+
     </section>
 
     <!-- CALL TO ACTION -->
+
     <section class="cta-section">
+
       <div class="container cta-box">
 
         <h2>Prête à découvrir votre espace pédagogique ?</h2>
@@ -1028,15 +912,19 @@
         </a>
 
       </div>
+
     </section>
 
   </main>
 
   <!-- FOOTER -->
+
   <footer>
+
     <div class="container">
 
       <div class="footer-brand">
+
         <a href="index.html" class="footer-logo">
           educt<span class="brand-i">i</span>k
         </a>
@@ -1049,10 +937,13 @@
           Un espace dédié aux ressources didactiques et à
           l’enseignement du français langue étrangère.
         </p>
+
       </div>
 
       <!-- CONTACT -->
+
       <div class="contact-card">
+
         <h2>Une question ou une suggestion ?</h2>
 
         <p class="contact-intro">
@@ -1066,6 +957,7 @@
         <p class="contact-note">
           Nous serons ravis de recevoir vos messages et suggestions.
         </p>
+
       </div>
 
       <div class="footer-bottom">
@@ -1073,6 +965,7 @@
       </div>
 
     </div>
+
   </footer>
 
   <script>
@@ -1080,7 +973,6 @@
       new Date().getFullYear();
   </script>
 
-  
   <script src="external-links.js" defer></script>
 
 </body>
