@@ -98,7 +98,27 @@
       font-weight: 900;
       letter-spacing: -1px;
     }
+.brand-i {
+  position: relative;
+  display: inline-block;
+}
 
+.brand-i::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: var(--orange);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 85% 85%;
+}
+    
     .logo-tagline {
       margin-top: 5px;
       color: var(--navy);
@@ -771,7 +791,7 @@
         </svg>
 
         <span class="logo-copy">
-          <span class="logo-name">eductik</span>
+          <span class="logo-name">educt<span class="brand-i">ı</span>k</span>
           <span class="logo-tagline">Toutes vos ressources, un seul lieu</span>
         </span>
       </a>
