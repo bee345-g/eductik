@@ -42,8 +42,10 @@
             <stop offset="100%" stop-color="#833ab4"/>
           </linearGradient>
         </defs>
-        <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#edutk-insta)" stroke-width="2"/>
-        <circle cx="12" cy="12" r="4" stroke="url(#edutk-insta)" stroke-width="2"/>
+        <rect x="3" y="3" width="18" height="18" rx="5"
+          fill="none" stroke="url(#edutk-insta)" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4"
+          fill="none" stroke="url(#edutk-insta)" stroke-width="2"/>
         <circle cx="17.5" cy="6.7" r="1.2" fill="#e1306c" stroke="none"/>
       </svg>`
     },
@@ -51,7 +53,8 @@
       name: "Facebook Eductik",
       url: "https://www.facebook.com/profile.php?id=61596070182866",
       svg: `<svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" stroke="none" d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4c-.9-.1-1.8-.2-2.7-.2-3.1 0-5.1 1.9-5.1 5.3v2H6v3.5h3.4v9h4.1Z"/>
+        <path fill="#1877f2" stroke="none"
+          d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4c-.9-.1-1.8-.2-2.7-.2-3.1 0-5.1 1.9-5.1 5.3v2H6v3.5h3.4v9h4.1Z"/>
       </svg>`
     },
     {
@@ -68,13 +71,18 @@
       name: "E-mail Eductik",
       url: "mailto:eductik213@gmail.com",
       email: true,
-      svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#4285F4" d="M6 36.5V11.8l5.5 4.3v16.1L6 36.5Z"/>
-        <path fill="#34A853" d="M36.5 32.2v-16l5.5-4.4v24.7l-5.5-4.3Z"/>
-        <path fill="#EA4335" d="M6 11.8l5.5 4.3L24 26.2l12.5-10.1 5.5-4.3L24 1.5 6 11.8Z"/>
-        <path fill="#C5221F" d="M6 11.8v24.7l5.5-4.3V16.1L6 11.8Z"/>
-        <path fill="#FBBC04" d="M36.5 32.2l5.5 4.3V11.8l-5.5 4.3v16.1Z"/>
-        <path fill="#EA4335" d="M11.5 16.1 24 26.2l12.5-10.1v-6.5L24 19.7 11.5 9.6v6.5Z"/>
+      svg: `<svg class="gmail-icon" xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#4285F4" stroke="none"
+          d="M6 12.5v23.8h5.5V17.2L6 12.5Z"/>
+        <path fill="#34A853" stroke="none"
+          d="M36.5 17.2v19.1H42V12.5l-5.5 4.7Z"/>
+        <path fill="#EA4335" stroke="none"
+          d="M6 12.5 24 26.2l18-13.7-4.5-3.8L24 19.3 10.5 8.7 6 12.5Z"/>
+        <path fill="#C5221F" stroke="none"
+          d="M6 12.5 11.5 17.2v-8.5L6 12.5Z"/>
+        <path fill="#FBBC04" stroke="none"
+          d="M36.5 8.7v8.5l5.5-4.7-5.5-3.8Z"/>
       </svg>`
     }
   ];
