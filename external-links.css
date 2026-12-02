@@ -1,319 +1,294 @@
-/* EDUCTIK — Elegant colorful navbar icons only */
+(() => {
+  "use strict";
 
-.external-rotator {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  margin-left: 8px;
-  overflow: visible;
-  vertical-align: middle;
-}
+  const nav = document.querySelector(".nav-links");
 
-.external-icon {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  color: #102f4a;
-  background: transparent;
-  border: none;
-  border-radius: 12px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(5px) scale(.92);
-  transition:
-    opacity .3s ease,
-    transform .3s ease,
-    color .25s ease,
-    background .25s ease;
-  text-decoration: none;
-}
+  if (!nav || nav.querySelector(".external-rotator")) return;
 
-.external-icon.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
-}
+  const links = [
+    {
+      name: "ChatGPT",
+      url: "https://chatgpt.com/",
+      svg: `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 260" aria-hidden="true">
+          <path fill="currentColor" d="M239.184 106.203a64.716 64.716 0 0 0-5.576-53.103C219.452 28.459 191 15.784 163.213 21.74A65.586 65.586 0 0 0 52.096 45.22a64.716 64.716 0 0 0-43.23 31.36c-14.31 24.602-11.061 55.634 8.033 76.74a64.665 64.665 0 0 0 5.525 53.102c14.174 24.65 42.644 37.324 70.446 31.36a64.72 64.72 0 0 0 48.754 21.744c28.481.025 53.714-18.361 62.414-45.481a64.767 64.767 0 0 0 43.229-31.36c14.137-24.558 10.875-55.423-8.083-76.483Z"/>
+        </svg>
+      `
+    },
 
-.external-icon svg {
-  display: block;
-  width: 25px;
-  height: 25px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform .25s ease;
-}
+    {
+      name: "Ministère de l'Éducation nationale",
+      url: "https://www.education.gov.dz/",
+      svg: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M12 2 2 7v2h20V7L12 2ZM4 11h2v7H4v-7Zm5 0h2v7H9v-7Zm4 0h2v7h-2v-7Zm5 0h2v7h-2v-7ZM2 20h20v2H2v-2Z"/>
+        </svg>
+      `
+    },
 
-/* ChatGPT — turquoise */
-.external-icon:nth-child(1) {
-  color: #079e87;
-}
+    {
+      name: "TV5MONDE — Enseigner le français",
+      url: "https://enseigner.tv5monde.com/",
+      svg: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
+          <path d="M2.8 9h18.4M2.8 15h18.4"/>
+        </svg>
+      `
+    },
 
-/* Ministry — bright blue */
-.external-icon:nth-child(2) {
-  color: #159ee8;
-}
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/",
+      svg: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="edutk-insta" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff9a35"/>
+              <stop offset="50%" stop-color="#e1306c"/>
+              <stop offset="100%" stop-color="#833ab4"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#edutk-insta)" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" stroke="url(#edutk-insta)" stroke-width="2"/>
+          <circle cx="17.5" cy="6.7" r="1.2" fill="#e1306c" stroke="none"/>
+        </svg>
+      `
+    },
 
-/* TV5MONDE — violet */
-.external-icon:nth-child(3) {
-  color: #7655df;
-}
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/",
+      svg: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M13.5 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4c-.9-.1-1.8-.2-2.7-.2-3.1 0-5.1 1.9-5.1 5.3v2H6v3.5h3.4v9h4.1Z"/>
+        </svg>
+      `
+    },
 
-/* Instagram — pink */
-.external-icon:nth-child(4) {
-  color: #d62976;
-}
+    {
+      name: "Centre d'enseignement intensif des langues",
+      url: "https://relex.univ-dbkm.dz/ar/%d9%85%d8%b1%d9%83%d8%b2-%d8%a7%d9%84%d8%aa%d8%b9%d9%84%d9%8a%d9%85-%d8%a7%d9%84%d9%85%d9%83%d8%ab%d9%81-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
+      svg: `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3 10 5.5-10 5.5L2 8.5 12 3Z" fill="currentColor" stroke="none"/>
+          <path d="M5 11v5c4.5 3.5 9.5 3.5 14 0v-5l-7 4-7-4Z" fill="currentColor" stroke="none"/>
+          <path d="M21 10v6"/>
+          <circle cx="21" cy="18" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      `
+    },
 
-/* Facebook — blue */
-.external-icon:nth-child(5) {
-  color: #1877f2;
-}
+    /* GMAIL — Official multicolor style */
+    {
+      name: "Gmail — Eductik",
+      url: "mailto:eductik213@gmail.com",
+      svg: `
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 7v11" stroke="#4285F4" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M3 6.5 12 13" stroke="#EA4335" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M12 13 21 6.5" stroke="#FBBC04" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M21 7v11" stroke="#34A853" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `
+    }
+  ];
 
-/* University language centre — purple */
-.external-icon:nth-child(6) {
-  color: #8952d5;
-}
+  /* CREATE ROTATING ICONS */
 
-/* Eductik Email — warm peach */
-.external-icon:nth-child(7) {
-  color: #f28b62;
-}
+  const rotator = document.createElement("div");
+  rotator.className = "external-rotator";
+  rotator.setAttribute("aria-label", "Liens externes utiles");
 
-/* Keep filled logos filled */
-.external-icon:nth-child(1) svg,
-.external-icon:nth-child(2) svg,
-.external-icon:nth-child(5) svg {
-  fill: currentColor;
-  stroke: none;
-}
+  links.forEach((item, index) => {
+    const a = document.createElement("a");
 
-/* Instagram camera */
-.external-icon:nth-child(4) svg {
-  stroke-width: 2;
-}
+    a.className = "external-icon" + (index === 0 ? " active" : "");
+    a.href = item.url;
 
-.external-icon:hover,
-.external-icon:focus-visible {
-  background: #fff4e9;
-  color: #ff7417;
-}
+    if (item.url.startsWith("mailto:")) {
+      a.removeAttribute("target");
+    } else {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
 
-.external-icon:hover svg,
-.external-icon:focus-visible svg {
-  transform: scale(1.1);
-}
+    a.setAttribute("aria-label", item.name);
+    a.setAttribute("title", item.name);
 
-.external-icon:focus-visible {
-  outline: 2px solid #ff7417;
-  outline-offset: 2px;
-}
+    a.innerHTML = item.svg;
+    rotator.appendChild(a);
+  });
 
-@media (max-width: 850px) {
-  .external-rotator,
-  .external-icon {
-    width: 34px;
-    height: 34px;
+  /* WIDGET */
+
+  const widget = document.createElement("div");
+  widget.className = "external-links-widget";
+
+  nav.appendChild(widget);
+  widget.appendChild(rotator);
+
+  /* TOGGLE BUTTON */
+
+  const toggle = document.createElement("button");
+  toggle.className = "external-toggle";
+  toggle.type = "button";
+
+  toggle.setAttribute("aria-label", "Afficher tous les liens externes");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "external-links-menu");
+
+  toggle.innerHTML = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m7 10 5 5 5-5"/>
+    </svg>
+  `;
+
+  widget.appendChild(toggle);
+
+  /* DROPDOWN MENU */
+
+  const menu = document.createElement("div");
+  menu.className = "external-links-menu";
+  menu.id = "external-links-menu";
+
+  menu.setAttribute("aria-label", "Tous les liens externes");
+  menu.hidden = true;
+
+  const menuTitle = document.createElement("p");
+  menuTitle.className = "external-menu-title";
+  menuTitle.textContent = "Liens utiles";
+
+  menu.appendChild(menuTitle);
+
+  links.forEach(item => {
+    const a = document.createElement("a");
+
+    a.className = "external-menu-link";
+    a.href = item.url;
+
+    if (item.url.startsWith("mailto:")) {
+      a.removeAttribute("target");
+    } else {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+
+    const icon = document.createElement("span");
+    icon.className = "external-menu-icon";
+    icon.innerHTML = item.svg;
+
+    const label = document.createElement("span");
+    label.className = "external-menu-label";
+    label.textContent = item.name;
+
+    a.append(icon, label);
+    menu.appendChild(a);
+  });
+
+  widget.appendChild(menu);
+
+  /* ROTATION SYSTEM */
+
+  const icons = Array.from(
+    rotator.querySelectorAll(".external-icon")
+  );
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let current = 0;
+  let timer = null;
+  let menuIsOpen = false;
+
+  function showNext() {
+    icons[current].classList.remove("active");
+
+    current = (current + 1) % icons.length;
+
+    icons[current].classList.add("active");
   }
 
-  .external-rotator {
-    flex-basis: 34px;
-    margin-left: 4px;
+  function start() {
+    if (timer || reducedMotion.matches) return;
+
+    timer = window.setInterval(showNext, 2500);
   }
 
-  .external-icon svg {
-    width: 22px;
-    height: 22px;
+  function stop() {
+    if (!timer) return;
+
+    window.clearInterval(timer);
+    timer = null;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .external-icon,
-  .external-icon svg {
-    transition: none;
+  /* MENU OPEN / CLOSE */
+
+  function setMenuOpen(open) {
+    menuIsOpen = open;
+
+    menu.hidden = !open;
+
+    widget.classList.toggle("is-open", open);
+
+    toggle.setAttribute(
+      "aria-expanded",
+      String(open)
+    );
+
+    toggle.setAttribute(
+      "aria-label",
+      open
+        ? "Masquer les liens externes"
+        : "Afficher tous les liens externes"
+    );
   }
-}
 
-/* Expandable list for all external links */
-.external-links-widget {
-  position: relative;
-  z-index: 30;
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 2px;
-}
+  toggle.addEventListener("click", () => {
+    setMenuOpen(!menuIsOpen);
+  });
 
-.external-toggle {
-  display: grid;
-  width: 26px;
-  height: 36px;
-  padding: 0;
-  place-items: center;
-  color: #102f4a;
-  background: transparent;
-  border: 0;
-  border-radius: 9px;
-  cursor: pointer;
-  transition: color .2s ease, background .2s ease;
-}
+  /* CLOSE WHEN CLICKING OUTSIDE */
 
-.external-toggle svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform .2s ease;
-}
+  document.addEventListener("click", event => {
+    if (menuIsOpen && !widget.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
 
-.external-toggle:hover,
-.external-toggle:focus-visible,
-.external-links-widget.is-open .external-toggle {
-  color: #ff7417;
-  background: #fff4e9;
-}
+  /* ESCAPE KEY */
 
-.external-toggle:focus-visible {
-  outline: 2px solid #ff7417;
-  outline-offset: 2px;
-}
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuIsOpen) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
 
-.external-links-widget.is-open .external-toggle svg {
-  transform: rotate(180deg);
-}
+  /* PAUSE ON HOVER / FOCUS */
 
-.external-links-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 1000;
-  display: grid;
-  width: min(290px, calc(100vw - 28px));
-  max-height: min(70vh, 420px);
-  overflow-y: auto;
-  padding: 10px;
-  background: #ffffff;
-  border: 1px solid #e2e9ed;
-  border-radius: 16px;
-  box-shadow: 0 14px 34px rgba(16, 47, 74, .17);
-}
+  rotator.addEventListener("mouseenter", stop);
+  rotator.addEventListener("mouseleave", start);
 
-.external-links-menu[hidden] {
-  display: none;
-}
+  rotator.addEventListener("focusin", stop);
+  rotator.addEventListener("focusout", start);
 
-.external-menu-title {
-  margin: 2px 8px 8px;
-  color: #61717d;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
+  /* ACCESSIBILITY */
 
-.nav-links .external-menu-link {
-  display: flex;
-  min-height: 43px;
-  align-items: center;
-  gap: 11px;
-  padding: 8px 10px;
-  color: #243b4b;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 1.35;
-  text-decoration: none;
-  transition: color .2s ease, background .2s ease;
-}
-
-.nav-links .external-menu-link:hover,
-.nav-links .external-menu-link:focus-visible {
-  color: #ff7417;
-  background: #fff4e9;
-}
-
-.external-menu-link:focus-visible {
-  outline: 2px solid #ff7417;
-  outline-offset: 1px;
-}
-
-.external-menu-icon {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  place-items: center;
-  color: #102f4a;
-  background: #edf4f7;
-  border-radius: 9px;
-}
-
-.external-menu-icon svg {
-  display: block;
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Menu icon colors */
-.external-menu-link:nth-of-type(1) .external-menu-icon {
-  color: #079e87;
-}
-
-.external-menu-link:nth-of-type(2) .external-menu-icon {
-  color: #159ee8;
-}
-
-.external-menu-link:nth-of-type(3) .external-menu-icon {
-  color: #7655df;
-}
-
-.external-menu-link:nth-of-type(4) .external-menu-icon {
-  color: #d62976;
-}
-
-.external-menu-link:nth-of-type(5) .external-menu-icon {
-  color: #1877f2;
-}
-
-.external-menu-link:nth-of-type(6) .external-menu-icon {
-  color: #8952d5;
-}
-
-/* Eductik Email — warm peach */
-.external-menu-link:nth-of-type(7) .external-menu-icon {
-  color: #f28b62;
-}
-
-/* Keep filled logos filled in menu */
-.external-menu-link:nth-of-type(1) .external-menu-icon svg,
-.external-menu-link:nth-of-type(2) .external-menu-icon svg,
-.external-menu-link:nth-of-type(5) .external-menu-icon svg {
-  fill: currentColor;
-  stroke: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .external-toggle,
-  .external-toggle svg,
-  .external-menu-link {
-    transition: none;
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) {
+        stop();
+      } else {
+        start();
+      }
+    });
   }
-}
+
+  /* START */
+
+  start();
+
+})();
