@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102f4a">
+  <meta name="theme-color" content="#fffaf5">
 
   <title>Communauté | Eductik</title>
-  <meta name="description" content="Un espace d’échange et d’entraide entre enseignants de langues.">
+  <meta name="description" content="Un espace d’échange et d’entraide entre enseignants autour de la compréhension de l’écrit.">
+
   <link rel="icon" href="logo.png.png" type="image/png">
+  <link rel="stylesheet" href="external-links.css">
 
   <style>
     :root {
@@ -19,9 +21,9 @@
       --text: #243b4b;
       --muted: #61717d;
       --white: #ffffff;
-      --pale-blue: #edf4f7;
-      --border: #e2e9ed;
-      --shadow: 0 12px 32px rgba(16, 47, 74, 0.1);
+      --pale-orange: #fff1e5;
+      --border: #eee3d9;
+      --shadow: 0 12px 32px rgba(16, 47, 74, 0.09);
       --radius: 22px;
     }
 
@@ -66,12 +68,16 @@
       margin-inline: auto;
     }
 
+    /* =========================
+       HEADER
+    ========================= */
+
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       background: rgba(255, 250, 245, 0.97);
-      box-shadow: 0 3px 18px rgba(16, 47, 74, 0.08);
+      box-shadow: 0 3px 18px rgba(16, 47, 74, 0.07);
       backdrop-filter: blur(10px);
     }
 
@@ -110,13 +116,37 @@
       letter-spacing: -1px;
     }
 
-    .logo-tagline {
-      margin-top: 5px;
-      color: var(--navy);
+    .brand-i {
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-i::before {
+      content: "✓";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 12px;
+      height: 12px;
+      color: white;
+      background: var(--orange);
+      border-radius: 3px;
       font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
+      font-weight: 900;
+      line-height: 1;
+      transform: translateX(-50%);
+    }
+
+    .logo-tagline {
+      margin-top: 6px;
+      color: var(--navy);
+      font-size: 8px;
+      font-weight: 850;
+      letter-spacing: 0.65px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -143,19 +173,19 @@
       padding: 11px 18px;
       border-radius: 30px;
       background: var(--navy);
-      color: var(--white);
+      color: white;
     }
 
     .nav-links .nav-button:hover {
       background: var(--orange);
-      color: var(--white);
+      color: white;
       transform: translateY(-2px);
     }
 
     .nav-links > a.nav-button,
     .nav-links > a.nav-button:hover,
     .nav-links > a.nav-button:focus-visible {
-      color: #ffffff;
+      color: white;
     }
 
     /* =========================
@@ -172,9 +202,7 @@
       border-radius: 12px;
       font-weight: 750;
       font-size: 14px;
-      transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
         background 0.2s ease;
     }
 
@@ -183,7 +211,7 @@
     }
 
     .btn-orange {
-      color: var(--white);
+      color: white;
       background: var(--orange);
       box-shadow: 0 7px 18px rgba(255, 116, 23, 0.19);
     }
@@ -195,12 +223,12 @@
 
     .btn-white {
       color: var(--navy);
-      background: var(--white);
+      background: white;
     }
 
     .btn-outline {
       color: var(--navy);
-      background: var(--white);
+      background: white;
       border-color: var(--border);
     }
 
@@ -211,25 +239,21 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 66px 0 72px;
-      color: var(--white);
+      padding: 62px 0 68px;
       background:
-        radial-gradient(
-          circle at 85% 20%,
-          rgba(255, 116, 23, 0.18),
-          transparent 28%
-        ),
-        linear-gradient(135deg, #426b88, #668ba4);
+        radial-gradient(circle at 85% 15%,
+          rgba(255, 214, 163, 0.42), transparent 27%),
+        linear-gradient(135deg, #fff1e5, #fffaf5 70%);
     }
 
     .hero::before {
       content: "";
       position: absolute;
-      right: -100px;
+      right: -120px;
       bottom: -220px;
-      width: 420px;
-      height: 420px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(255, 116, 23, 0.12);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -237,41 +261,42 @@
     .hero-content {
       position: relative;
       display: grid;
-      grid-template-columns: 1.5fr 0.7fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 40px;
+      gap: 35px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      color: var(--peach);
+      color: var(--orange);
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
+      font-weight: 850;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
     .eyebrow::before {
       content: "";
-      width: 24px;
+      width: 25px;
       height: 2px;
       background: var(--orange);
     }
 
     h1 {
-      max-width: 720px;
-      margin: 16px 0;
-      font-size: clamp(34px, 5vw, 52px);
-      line-height: 1.13;
+      max-width: 560px;
+      margin: 17px 0;
+      color: var(--navy);
+      font-size: clamp(34px, 4.5vw, 49px);
+      line-height: 1.15;
       letter-spacing: -1.5px;
     }
 
     .hero p {
-      max-width: 610px;
-      margin: 0 0 27px;
-      color: #e0eaf0;
+      max-width: 520px;
+      margin: 0 0 26px;
+      color: var(--muted);
       font-size: 16px;
     }
 
@@ -279,41 +304,97 @@
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 225px;
+      min-height: 390px;
     }
 
-    .hero-art::before {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .hero-art::after {
-      content: "";
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      border: 1px dashed rgba(255, 214, 163, 0.55);
-      border-radius: 50%;
-    }
-
-    .hero-bubble {
+    .leyla-frame {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      width: min(100%, 365px);
+      height: 365px;
+      overflow: hidden;
+      border: 7px solid white;
+      border-radius: 48% 48% 25px 25px;
+      background: #dceee5;
+      box-shadow: 0 18px 45px rgba(16, 47, 74, 0.15);
+      animation: leylaFloat 5s ease-in-out infinite;
+    }
+
+    .leyla-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    @keyframes leylaFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .floating-icon {
+      position: absolute;
+      z-index: 3;
       display: grid;
       place-items: center;
-      width: 115px;
-      height: 100px;
-      border-radius: 28px;
-      color: var(--navy);
-      background: var(--peach);
-      font-size: 51px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
-      transform: rotate(-5deg);
+      width: 53px;
+      height: 53px;
+      background: white;
+      border: 1px solid rgba(255, 116, 23, 0.17);
+      border-radius: 17px;
+      box-shadow: 0 9px 24px rgba(16, 47, 74, 0.12);
+      font-size: 27px;
+      animation: iconFloat 4s ease-in-out infinite;
+    }
+
+    .icon-book {
+      top: 30px;
+      left: 3%;
+      animation-delay: 0s;
+    }
+
+    .icon-search {
+      top: 65px;
+      right: 2%;
+      animation-delay: 0.6s;
+    }
+
+    .icon-pencil {
+      bottom: 60px;
+      left: 0;
+      animation-delay: 1.1s;
+    }
+
+    .icon-note {
+      bottom: 20px;
+      right: 5%;
+      animation-delay: 1.6s;
+    }
+
+    .icon-light {
+      top: 48%;
+      right: -3%;
+      animation-delay: 0.9s;
+    }
+
+    .icon-chat {
+      top: 47%;
+      left: -4%;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      50% {
+        transform: translateY(-13px) rotate(5deg);
+      }
     }
 
     /* =========================
@@ -360,7 +441,7 @@
       min-width: 0;
       padding: 13px 16px;
       color: var(--text);
-      background: var(--white);
+      background: white;
       border: 1px solid var(--border);
       border-radius: 12px;
       outline: none;
@@ -390,7 +471,7 @@
     .filter {
       padding: 8px 13px;
       color: var(--muted);
-      background: var(--white);
+      background: white;
       border: 1px solid var(--border);
       border-radius: 30px;
       font-size: 12px;
@@ -405,7 +486,7 @@
     }
 
     .filter.active {
-      color: var(--white);
+      color: white;
       background: var(--navy);
       border-color: var(--navy);
     }
@@ -437,18 +518,16 @@
 
     .question-card {
       padding: 21px;
-      background: var(--white);
+      background: white;
       border: 1px solid var(--border);
       border-radius: 17px;
       box-shadow: 0 3px 12px rgba(16, 47, 74, 0.025);
-      transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
+      transition: border-color 0.2s ease, box-shadow 0.2s ease,
         transform 0.2s ease;
     }
 
     .question-card:hover {
-      border-color: #c3d3dc;
+      border-color: #f3c79e;
       box-shadow: var(--shadow);
       transform: translateY(-2px);
     }
@@ -466,8 +545,8 @@
       width: 45px;
       height: 45px;
       color: var(--navy);
-      background: var(--pale-blue);
-      border: 1px solid #e0eaf0;
+      background: var(--pale-orange);
+      border: 1px solid #f8dfc8;
       border-radius: 14px;
       font-size: 14px;
       font-weight: 850;
@@ -498,9 +577,9 @@
       display: inline-flex;
       align-items: center;
       padding: 5px 10px;
-      color: var(--navy);
-      background: var(--pale-blue);
-      border: 1px solid #e0eaf0;
+      color: #a64b0b;
+      background: #fff1e5;
+      border: 1px solid #f8dfc8;
       border-radius: 7px;
       font-size: 11px;
       font-weight: 750;
@@ -513,7 +592,7 @@
       gap: 12px;
       margin-top: 15px;
       padding-top: 13px;
-      border-top: 1px solid #edf1f3;
+      border-top: 1px solid #f2ece6;
     }
 
     .reply-count {
@@ -521,16 +600,120 @@
       font-size: 12px;
     }
 
-    .discussion { margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf1f3; }
-    .comment { padding: 10px 12px; margin: 8px 0; background: #f7fafb; border-radius: 10px; font-size: 13px; }
-    .comment strong { color: var(--navy); }
-    .discussion-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-    .small-action { border:1px solid var(--border); background:white; color:var(--navy); border-radius:20px; padding:7px 11px; font-size:12px; }
-    .small-action:hover, .small-action.liked { color:#d84d45; border-color:#f2c4bf; background:#fff7f6; }
-    .reply-form { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
-    .reply-form input { flex:1; min-width:0; padding:9px 11px; border:1px solid var(--border); border-radius:10px; }
-    .comment-image { display:block; max-width:min(100%, 420px); max-height:320px; margin-top:9px; border-radius:10px; object-fit:contain; }
-    .reply-form input[type="file"] { flex-basis:100%; padding:7px; background:#fff; }
+    .discussion {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f2ece6;
+    }
+
+    .comment {
+      position: relative;
+      padding: 11px 12px;
+      margin: 8px 0;
+      background: #fff9f3;
+      border: 1px solid #f5e9dd;
+      border-radius: 10px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .comment strong {
+      color: var(--navy);
+    }
+
+    .discussion-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .small-action {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+      border-radius: 20px;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .small-action:hover,
+    .small-action.liked {
+      color: #d84d45;
+      border-color: #f2c4bf;
+      background: #fff7f6;
+    }
+
+    .comment-image {
+      display: block;
+      max-width: min(100%, 420px);
+      max-height: 320px;
+      margin-top: 9px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    /* =========================
+       ICÔNE D'AJOUT D'IMAGE
+    ========================= */
+
+    .reply-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reply-form input[name="reply"] {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .reply-form input[name="reply"]:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 116, 23, 0.1);
+    }
+
+    .image-upload {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 39px;
+      height: 39px;
+      color: var(--navy);
+      background: #fff1e5;
+      border: 1px solid #f5d9c0;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .image-upload:hover {
+      color: white;
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .image-upload svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .image-upload input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
 
     /* =========================
        BARRE LATÉRALE
@@ -543,7 +726,7 @@
 
     .side-card {
       padding: 21px;
-      background: var(--white);
+      background: white;
       border: 1px solid var(--border);
       border-radius: 17px;
       box-shadow: 0 4px 15px rgba(16, 47, 74, 0.025);
@@ -562,16 +745,6 @@
       font-size: 13px;
     }
 
-    .side-card .btn {
-      width: 100%;
-    }
-
-    .side-card .form-note {
-      margin: 13px 0 0;
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
     .category-list {
       display: grid;
       gap: 0;
@@ -587,7 +760,7 @@
       color: var(--text);
       background: transparent;
       border: 0;
-      border-bottom: 1px solid #edf1f3;
+      border-bottom: 1px solid #f2ece6;
       text-align: left;
       font-size: 12px;
       transition: color 0.2s;
@@ -634,8 +807,8 @@
     .empty-state {
       padding: 38px 22px;
       color: var(--muted);
-      background: var(--white);
-      border: 1px dashed #c9d7df;
+      background: white;
+      border: 1px dashed #e9c7a8;
       border-radius: 17px;
       text-align: center;
       font-size: 14px;
@@ -655,7 +828,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 200;
       display: none;
       align-items: center;
       justify-content: center;
@@ -674,7 +847,7 @@
       max-height: calc(100vh - 40px);
       overflow-y: auto;
       padding: 26px;
-      background: var(--white);
+      background: white;
       border: 1px solid rgba(255, 255, 255, 0.5);
       border-radius: 22px;
       box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
@@ -686,7 +859,6 @@
         opacity: 0;
         transform: translateY(10px) scale(0.99);
       }
-
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -715,7 +887,7 @@
       width: 39px;
       height: 39px;
       color: var(--navy);
-      background: var(--pale-blue);
+      background: #fff1e5;
       border: 0;
       border-radius: 11px;
       font-size: 24px;
@@ -724,7 +896,7 @@
     }
 
     .close-btn:hover {
-      color: var(--white);
+      color: white;
       background: var(--navy);
     }
 
@@ -771,20 +943,16 @@
     }
 
     /* =========================
-       PIED DE PAGE
+       COPYRIGHT
     ========================= */
 
-    footer {
-      padding: 25px 0;
+    .copyright {
+      padding: 20px 0;
       color: var(--muted);
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      text-align: center;
+      background: var(--cream);
+      border-top: 1px solid #f0e6dd;
       font-size: 12px;
-    }
-
-    footer strong {
-      color: var(--navy);
+      text-align: center;
     }
 
     /* =========================
@@ -808,6 +976,15 @@
       .nav-links > a:not(.external-icon) {
         font-size: 12px;
       }
+
+      .hero-content {
+        gap: 20px;
+      }
+
+      .leyla-frame {
+        width: 320px;
+        height: 340px;
+      }
     }
 
     @media (max-width: 800px) {
@@ -825,15 +1002,31 @@
       }
 
       .hero {
-        padding: 48px 0 54px;
+        padding: 45px 0 50px;
       }
 
       .hero-content {
         grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero h1,
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .eyebrow {
+        justify-content: center;
       }
 
       .hero-art {
-        display: none;
+        min-height: 350px;
+      }
+
+      .leyla-frame {
+        width: 310px;
+        height: 330px;
       }
 
       .layout {
@@ -862,7 +1055,7 @@
 
       .logo-tagline {
         font-size: 7px;
-        letter-spacing: 1px;
+        letter-spacing: 0.5px;
       }
 
       .nav-links {
@@ -874,7 +1067,7 @@
       }
 
       .hero {
-        padding: 39px 0 43px;
+        padding: 38px 0 42px;
       }
 
       h1 {
@@ -883,6 +1076,47 @@
 
       .hero p {
         font-size: 14px;
+      }
+
+      .hero-art {
+        min-height: 310px;
+      }
+
+      .leyla-frame {
+        width: 265px;
+        height: 290px;
+        border-radius: 48% 48% 22px 22px;
+      }
+
+      .floating-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+        font-size: 22px;
+      }
+
+      .icon-book {
+        top: 15px;
+        left: 1%;
+      }
+
+      .icon-search {
+        top: 35px;
+        right: 1%;
+      }
+
+      .icon-pencil {
+        bottom: 35px;
+        left: 0;
+      }
+
+      .icon-note {
+        bottom: 10px;
+        right: 2%;
+      }
+
+      .main {
+        padding: 32px 0 48px;
       }
 
       main {
@@ -944,80 +1178,163 @@
       }
     }
   </style>
-
-  <link rel="stylesheet" href="external-links.css">
 </head>
 
 <body>
+
+  <!-- HEADER -->
 
   <header>
     <div class="container navbar">
 
       <a href="index.html" class="logo" aria-label="Eductik, accueil">
-        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Logo Eductik" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
-          <circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
-          <rect x="4" y="54" width="42" height="42" rx="10" fill="#ffd6a3"/>
+
+        <svg class="brand-mark" viewBox="0 0 100 100"
+          role="img" aria-label="Logo Eductik"
+          xmlns="http://www.w3.org/2000/svg">
+
+          <rect x="4" y="4" width="42" height="42"
+            rx="10" fill="#102f4a"/>
+
+          <circle cx="72" cy="25" r="21"
+            fill="#ffd6a3"/>
+
+          <rect x="4" y="54" width="42" height="42"
+            rx="10" fill="#ffd6a3"/>
+
           <g transform="rotate(-9 72 75)">
-            <rect x="51" y="54" width="42" height="42" rx="10" fill="#ff7417"/>
-            <path d="M61 75l8 8 16-19" fill="none" stroke="#fffaf5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="51" y="54" width="42" height="42"
+              rx="10" fill="#ff7417"/>
+
+            <path d="M61 75l8 8 16-19"
+              fill="none"
+              stroke="#fffaf5"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
           </g>
         </svg>
 
         <span class="logo-copy">
-          <span class="logo-name">eductik</span>
-          <span class="logo-tagline">Toutes vos ressources, un seul lieu</span>
+          <span class="logo-name">
+            educt<span class="brand-i">ı</span>k
+          </span>
+
+          <span class="logo-tagline">
+            TOUT POUR ENSEIGNER, UN CLIC POUR AVANCER !
+          </span>
         </span>
+
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
         <a href="niveaux.html">Niveaux</a>
         <a href="ressources.html">Ressources</a>
-        <a href="communaute.html" class="active" aria-current="page">Communaut&eacute;</a>
-        <a href="index.html#apropos" class="nav-button">&Agrave; propos</a>
+        <a href="communaute.html" class="active" aria-current="page">
+          Communauté
+        </a>
+        <a href="index.html#apropos" class="nav-button">
+          À propos
+        </a>
       </nav>
 
     </div>
   </header>
 
+
+  <!-- HERO -->
+
   <section class="hero">
+
     <div class="container hero-content">
 
-      <div>
-        <span class="eyebrow">Eductik · Communauté pédagogique</span>
+      <div class="hero-copy">
 
-        <h1>Une question ?<br>Échangeons ensemble.</h1>
+        <span class="eyebrow">
+          Eductik · Communauté pédagogique
+        </span>
+
+        <h1>
+          Une question ?<br>
+          Échangeons ensemble.
+        </h1>
 
         <p>
-          Un espace d’entraide dédié aux enseignants de langues pour
-          poser des questions, partager leurs expériences et trouver
-          des pistes pédagogiques.
+          Un espace d’entraide dédié aux enseignants de français
+          pour partager leurs expériences, discuter des démarches
+          pédagogiques et échanger autour de l’enseignement
+          de la compréhension de l’écrit.
         </p>
 
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-bubble">💬</div>
+
+      <div class="hero-art" aria-label="Leyla, enseignante Eductik">
+
+        <div class="floating-icon icon-book" aria-hidden="true">
+          📖
+        </div>
+
+        <div class="floating-icon icon-search" aria-hidden="true">
+          🔍
+        </div>
+
+        <div class="floating-icon icon-pencil" aria-hidden="true">
+          ✏️
+        </div>
+
+        <div class="floating-icon icon-note" aria-hidden="true">
+          📝
+        </div>
+
+        <div class="floating-icon icon-light" aria-hidden="true">
+          💡
+        </div>
+
+        <div class="floating-icon icon-chat" aria-hidden="true">
+          💬
+        </div>
+
+        <div class="leyla-frame">
+          <img
+            src="leyla-communaute.jpg"
+            alt="Leyla, enseignante de français"
+          >
+        </div>
+
       </div>
 
     </div>
+
   </section>
+
+
+  <!-- CONTENU PRINCIPAL -->
 
   <main class="container">
 
     <section class="welcome">
+
       <h2>La parole aux enseignants</h2>
+
       <p>
-        Posez vos questions et échangez autour de vos pratiques de classe.
+        Échangeons autour des stratégies de lecture,
+        des activités et des démarches pour enseigner
+        la compréhension de l’écrit.
       </p>
+
     </section>
 
+
     <div class="layout">
+
+      <!-- QUESTIONS -->
 
       <section aria-label="Questions de la communauté">
 
         <div class="toolbar">
+
           <input
             class="search"
             type="search"
@@ -1026,115 +1343,191 @@
             aria-label="Rechercher une question"
           >
 
-          <button class="btn btn-orange" id="askButton" type="button">
+          <button class="btn btn-orange"
+            id="askButton" type="button">
+
             <span aria-hidden="true">＋</span>
             Poser une question
+
           </button>
+
         </div>
 
-        <div class="filters" id="filters" aria-label="Filtrer par thématique">
 
-          <button class="filter active" data-category="Toutes" type="button">
+        <!-- FILTRES -->
+
+        <div class="filters"
+          id="filters"
+          aria-label="Filtrer par thématique">
+
+          <button class="filter active"
+            data-category="Toutes" type="button">
             Toutes
           </button>
 
-          <button class="filter" data-category="Compréhension écrite" type="button">
+          <button class="filter"
+            data-category="Compréhension écrite" type="button">
             Compréhension écrite
           </button>
 
-          <button class="filter" data-category="Compréhension orale" type="button">
+          <button class="filter"
+            data-category="Compréhension orale" type="button">
             Compréhension orale
           </button>
 
-          <button class="filter" data-category="Production écrite" type="button">
+          <button class="filter"
+            data-category="Production écrite" type="button">
             Production écrite
           </button>
 
-          <button class="filter" data-category="Production orale" type="button">
+          <button class="filter"
+            data-category="Production orale" type="button">
             Production orale
           </button>
 
-          <button class="filter" data-category="Grammaire et langue" type="button">
+          <button class="filter"
+            data-category="Grammaire et langue" type="button">
             Grammaire et langue
           </button>
 
-          <button class="filter" data-category="Autre" type="button">
+          <button class="filter"
+            data-category="Autre" type="button">
             Autre
           </button>
 
         </div>
 
+
         <div class="section-heading">
+
           <h3>Questions récentes</h3>
-          <span class="meta" id="questionCount" aria-live="polite">
-            2 questions
+
+          <span class="meta"
+            id="questionCount"
+            aria-live="polite">
+            4 questions
           </span>
+
         </div>
 
-        <div class="question-list" id="questionList" aria-live="polite"></div>
+
+        <div class="question-list"
+          id="questionList"
+          aria-live="polite">
+        </div>
 
       </section>
+
+
+      <!-- SIDEBAR -->
 
       <aside class="sidebar">
 
         <div class="side-card">
+
           <h3>Participez à la communauté</h3>
 
           <p>
-            Une question pédagogique ? Décrivez votre difficulté
-            pour lancer l’échange.
+            Une difficulté dans l’enseignement de la compréhension
+            de l’écrit ? Partagez votre expérience et échangez
+            avec d’autres enseignants.
           </p>
 
-          <p>Répondez aux questions et aimez les commentaires pour participer.</p>
+          <p>
+            Posez vos questions, proposez des pistes pédagogiques
+            et enrichissez les échanges.
+          </p>
+
+          <button class="btn btn-orange"
+            type="button"
+            onclick="document.getElementById('askButton').click()">
+            Poser une question
+          </button>
+
         </div>
 
+
         <div class="side-card">
+
           <h3>Thématiques</h3>
 
           <div class="category-list">
 
-            <button class="category-link" data-side-category="Compréhension écrite" type="button">
-              Compréhension écrite <span aria-hidden="true">→</span>
+            <button class="category-link"
+              data-side-category="Compréhension écrite"
+              type="button">
+              Compréhension écrite
+              <span aria-hidden="true">→</span>
             </button>
 
-            <button class="category-link" data-side-category="Compréhension orale" type="button">
-              Compréhension orale <span aria-hidden="true">→</span>
+            <button class="category-link"
+              data-side-category="Compréhension orale"
+              type="button">
+              Compréhension orale
+              <span aria-hidden="true">→</span>
             </button>
 
-            <button class="category-link" data-side-category="Production écrite" type="button">
-              Production écrite <span aria-hidden="true">→</span>
+            <button class="category-link"
+              data-side-category="Production écrite"
+              type="button">
+              Production écrite
+              <span aria-hidden="true">→</span>
             </button>
 
-            <button class="category-link" data-side-category="Production orale" type="button">
-              Production orale <span aria-hidden="true">→</span>
+            <button class="category-link"
+              data-side-category="Production orale"
+              type="button">
+              Production orale
+              <span aria-hidden="true">→</span>
             </button>
 
-            <button class="category-link" data-side-category="Grammaire et langue" type="button">
-              Grammaire et langue <span aria-hidden="true">→</span>
+            <button class="category-link"
+              data-side-category="Grammaire et langue"
+              type="button">
+              Grammaire et langue
+              <span aria-hidden="true">→</span>
             </button>
 
-            <button class="category-link" data-side-category="Autre" type="button">
-              Autres questions <span aria-hidden="true">→</span>
+            <button class="category-link"
+              data-side-category="Autre"
+              type="button">
+              Autres questions
+              <span aria-hidden="true">→</span>
             </button>
 
           </div>
+
         </div>
 
+
         <div class="side-card">
+
           <h3>Quelques règles</h3>
 
           <ul class="guideline">
+
             <li>Respecter les autres membres.</li>
+
             <li>Poser des questions claires et précises.</li>
+
             <li>Privilégier les échanges pédagogiques constructifs.</li>
+
+            <li>Partager des expériences utiles à la communauté.</li>
+
             <li>Ne pas publier de données personnelles sur les élèves.</li>
+
           </ul>
+
         </div>
 
       </aside>
 
     </div>
+
   </main>
+
+
+  <!-- FENÊTRE DE QUESTION -->
 
   <div
     class="modal"
@@ -1144,10 +1537,14 @@
     aria-labelledby="modalTitle"
     aria-hidden="true"
   >
+
     <div class="modal-panel">
 
       <div class="modal-header">
-        <h2 id="modalTitle">Poser une question</h2>
+
+        <h2 id="modalTitle">
+          Poser une question
+        </h2>
 
         <button
           class="close-btn"
@@ -1157,12 +1554,17 @@
         >
           ×
         </button>
+
       </div>
+
 
       <form id="questionForm">
 
         <div class="form-group">
-          <label for="authorInput">Votre prénom ou nom d’enseignant</label>
+
+          <label for="authorInput">
+            Votre prénom ou nom d’enseignant
+          </label>
 
           <input
             id="authorInput"
@@ -1173,10 +1575,15 @@
             autocomplete="name"
             placeholder="Ex. : Enseignant de français"
           >
+
         </div>
 
+
         <div class="form-group">
-          <label for="titleInput">Titre de la question</label>
+
+          <label for="titleInput">
+            Titre de la question
+          </label>
 
           <input
             id="titleInput"
@@ -1186,23 +1593,52 @@
             required
             placeholder="Ex. : Comment travailler la compréhension de l’écrit en 1AS ?"
           >
+
         </div>
 
+
         <div class="form-group">
-          <label for="categoryInput">Thématique</label>
+
+          <label for="categoryInput">
+            Thématique
+          </label>
 
           <select id="categoryInput" name="category" required>
-            <option value="Compréhension écrite">Compréhension écrite</option>
-            <option value="Compréhension orale">Compréhension orale</option>
-            <option value="Production écrite">Production écrite</option>
-            <option value="Production orale">Production orale</option>
-            <option value="Grammaire et langue">Grammaire et langue</option>
-            <option value="Autre">Autre</option>
+
+            <option value="Compréhension écrite">
+              Compréhension écrite
+            </option>
+
+            <option value="Compréhension orale">
+              Compréhension orale
+            </option>
+
+            <option value="Production écrite">
+              Production écrite
+            </option>
+
+            <option value="Production orale">
+              Production orale
+            </option>
+
+            <option value="Grammaire et langue">
+              Grammaire et langue
+            </option>
+
+            <option value="Autre">
+              Autre
+            </option>
+
           </select>
+
         </div>
 
+
         <div class="form-group">
-          <label for="bodyInput">Votre question</label>
+
+          <label for="bodyInput">
+            Votre question
+          </label>
 
           <textarea
             id="bodyInput"
@@ -1211,54 +1647,93 @@
             required
             placeholder="Expliquez votre question ou la difficulté rencontrée..."
           ></textarea>
+
         </div>
+
 
         <button class="btn btn-orange" type="submit">
           Publier la question
         </button>
 
         <p class="form-note">
-          Démonstration uniquement : les données restent dans le navigateur utilisé.
+          Démonstration uniquement : les données restent
+          dans le navigateur utilisé.
         </p>
 
       </form>
+
     </div>
+
   </div>
 
-  <footer>
-    <div class="container">
-      © <span id="year"></span>
-      <strong>Eductik</strong> — Échanger pour mieux enseigner.
-    </div>
-  </footer>
+
+  <!-- COPYRIGHT -->
+
+  <div class="copyright">
+    © 2026 Eductik — Tous droits réservés.
+  </div>
+
+
+  <!-- JAVASCRIPT -->
 
   <script>
     "use strict";
 
+
+    /* =========================
+       QUESTIONS DE DÉMONSTRATION
+    ========================= */
+
     const demoQuestions = [
+
       {
         id: "demo-1",
         author: "Enseignante de français",
-        title: "Comment enseigner la compréhension de l’écrit en 1AS ?",
+        title: "Comment développer les stratégies de lecture chez les apprenants de 1AS ?",
         category: "Compréhension écrite",
-        body: "Quelles démarches utilisez-vous pour aider les apprenants à comprendre un texte et à repérer les informations essentielles ?",
+        body: "Quelles activités proposez-vous pour aider les apprenants à anticiper le contenu d’un texte, identifier les informations essentielles et construire progressivement le sens ?",
         date: "Exemple de question",
-        replies: 0,
+        comments: [],
         demo: true
       },
+
       {
         id: "demo-2",
-        author: "Enseignant de langues",
-        title: "Comment motiver les élèves en production orale ?",
-        category: "Production orale",
-        body: "Je cherche des idées d’activités pour encourager la participation des apprenants et réduire leur peur de parler devant leurs camarades.",
+        author: "Enseignant de français",
+        title: "Comment exploiter un texte en classe de FLE ?",
+        category: "Compréhension écrite",
+        body: "Quelles démarches pédagogiques utilisez-vous pour accompagner les apprenants avant, pendant et après la lecture d’un texte ? Comment organisez-vous les différentes étapes de l’exploitation ?",
         date: "Exemple de question",
-        replies: 0,
+        comments: [],
+        demo: true
+      },
+
+      {
+        id: "demo-3",
+        author: "Enseignante de français",
+        title: "Comment travailler le repérage des informations explicites et implicites ?",
+        category: "Compréhension écrite",
+        body: "Je cherche des activités permettant aux apprenants de distinguer les informations directement présentes dans le texte de celles qui nécessitent une interprétation et une inférence.",
+        date: "Exemple de question",
+        comments: [],
+        demo: true
+      },
+
+      {
+        id: "demo-4",
+        author: "Enseignant de français",
+        title: "Quelles activités proposer avant, pendant et après la lecture ?",
+        category: "Compréhension écrite",
+        body: "Comment construire une séance de compréhension de l’écrit équilibrée ? Quelles activités de préparation, de lecture et de réinvestissement privilégiez-vous pour favoriser la construction du sens ?",
+        date: "Exemple de question",
+        comments: [],
         demo: true
       }
+
     ];
 
-    const storageKey = "eductik_community_demo_questions";
+
+    const storageKey = "eductik_community_questions_v2";
 
     let selectedCategory = "Toutes";
     let questions = loadQuestions();
@@ -1271,36 +1746,71 @@
     const questionForm = document.getElementById("questionForm");
     const authorInput = document.getElementById("authorInput");
 
+
+    /* =========================
+       STOCKAGE LOCAL
+    ========================= */
+
     function loadQuestions() {
+
       try {
+
         const saved = localStorage.getItem(storageKey);
+
         return saved ? JSON.parse(saved) : demoQuestions;
+
       } catch (error) {
+
         return demoQuestions;
+
       }
+
     }
+
 
     function saveQuestions() {
+
       try {
-        localStorage.setItem(storageKey, JSON.stringify(questions));
+
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify(questions)
+        );
+
         return true;
+
       } catch (error) {
+
         alert("Impossible d’enregistrer les données dans ce navigateur.");
+
         return false;
+
       }
+
     }
 
+
+    /* =========================
+       SÉCURITÉ HTML
+    ========================= */
+
     function escapeHTML(value) {
+
       return String(value).replace(/[&<>"']/g, char => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
+
       })[char]);
+
     }
 
+
     function initials(name) {
+
       return String(name)
         .trim()
         .split(/\s+/)
@@ -1308,41 +1818,65 @@
         .map(part => part[0] || "")
         .join("")
         .toUpperCase() || "E";
+
     }
 
+
+    /* =========================
+       AFFICHAGE DES QUESTIONS
+    ========================= */
+
     function renderQuestions() {
+
       const query = searchInput.value.trim().toLowerCase();
 
       const filtered = questions.filter(question => {
+
         const matchesCategory =
           selectedCategory === "Toutes" ||
           question.category === selectedCategory;
 
         const searchableText = [
+
           question.title,
           question.body,
           question.author,
           question.category
+
         ].join(" ").toLowerCase();
 
         return matchesCategory && searchableText.includes(query);
+
       });
+
 
       questionCount.textContent =
         `${filtered.length} question${filtered.length !== 1 ? "s" : ""}`;
 
+
       if (!filtered.length) {
+
         questionList.innerHTML = `
+
           <div class="empty-state">
+
             <strong>Aucune question trouvée</strong>
+
             Essayez un autre mot-clé ou choisissez une autre thématique.
+
           </div>
+
         `;
+
         return;
+
       }
 
+
       questionList.innerHTML = filtered.map(question => `
+
         <article class="question-card">
+
           <div class="question-top">
 
             <div class="avatar" aria-hidden="true">
@@ -1350,6 +1884,7 @@
             </div>
 
             <div class="question-main">
+
               <h4 class="question-title">
                 ${escapeHTML(question.title)}
               </h4>
@@ -1359,15 +1894,24 @@
                 ·
                 ${escapeHTML(question.date)}
               </div>
+
             </div>
 
           </div>
 
-          <p class="question-text">${escapeHTML(question.body)}</p>
 
-          <span class="tag">${escapeHTML(question.category)}</span>
+          <p class="question-text">
+            ${escapeHTML(question.body)}
+          </p>
+
+
+          <span class="tag">
+            ${escapeHTML(question.category)}
+          </span>
+
 
           <div class="question-footer">
+
             <span class="reply-count">
               💬 ${(question.comments || []).length} réponse(s)
             </span>
@@ -1375,213 +1919,577 @@
             <span class="meta">
               ${question.demo ? "Exemple illustratif" : "Démo locale"}
             </span>
+
           </div>
+
+
           <div class="discussion">
+
             ${(question.comments || []).map((comment, index) => `
-              <div class="comment"><strong>${escapeHTML(comment.author)}</strong> · ${escapeHTML(comment.text)}
-                ${comment.image ? `<img class="comment-image" src="${comment.image}" alt="Image partagée dans la réponse">` : ""}
-                <button class="small-action ${comment.liked ? "liked" : ""}" data-like="${escapeHTML(question.id)}" data-comment="${index}" type="button" aria-pressed="${!!comment.liked}">♥ ${comment.likes || 0}</button>
-              </div>`).join("")}
-            <form class="reply-form" data-reply="${escapeHTML(question.id)}">
-              <input name="reply" maxlength="500" required placeholder="Écrivez une réponse…" aria-label="Votre réponse">
-              <input name="image" type="file" accept="image/*" aria-label="Ajouter une image à votre réponse">
-              <button class="small-action" type="submit">Répondre</button>
+
+              <div class="comment">
+
+                <strong>
+                  ${escapeHTML(comment.author)}
+                </strong>
+
+                ·
+
+                ${escapeHTML(comment.text)}
+
+                ${comment.image ? `
+
+                  <img
+                    class="comment-image"
+                    src="${comment.image}"
+                    alt="Image partagée dans la réponse"
+                  >
+
+                ` : ""}
+
+                <button
+                  class="small-action ${comment.liked ? "liked" : ""}"
+                  data-like="${escapeHTML(question.id)}"
+                  data-comment="${index}"
+                  type="button"
+                  aria-pressed="${!!comment.liked}"
+                >
+                  ♥ ${comment.likes || 0}
+                </button>
+
+              </div>
+
+            `).join("")}
+
+
+            <form class="reply-form"
+              data-reply="${escapeHTML(question.id)}">
+
+              <input
+                name="reply"
+                maxlength="500"
+                required
+                placeholder="Écrivez une réponse…"
+                aria-label="Votre réponse"
+              >
+
+
+              <label class="image-upload"
+                title="Ajouter une image"
+                aria-label="Ajouter une image">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+
+                  <path d="M21 15l-5-5L5 21"/>
+
+                </svg>
+
+                <input
+                  name="image"
+                  type="file"
+                  accept="image/*"
+                  aria-label="Choisir une image"
+                >
+
+              </label>
+
+
+              <button class="small-action" type="submit">
+                Répondre
+              </button>
+
             </form>
+
           </div>
+
         </article>
+
       `).join("");
+
     }
 
+
+    /* =========================
+       FENÊTRE MODALE
+    ========================= */
+
     function openModal() {
+
       previouslyFocusedElement = document.activeElement;
 
       modal.classList.add("open");
+
       modal.setAttribute("aria-hidden", "false");
+
       document.body.classList.add("modal-open");
 
       window.setTimeout(() => authorInput.focus(), 50);
+
     }
 
+
     function closeModal() {
+
       modal.classList.remove("open");
+
       modal.setAttribute("aria-hidden", "true");
+
       document.body.classList.remove("modal-open");
 
       if (
         previouslyFocusedElement &&
         typeof previouslyFocusedElement.focus === "function"
       ) {
+
         previouslyFocusedElement.focus();
+
       }
+
     }
+
 
     document.getElementById("askButton")
       .addEventListener("click", openModal);
 
-    function readResizedImage(file) {
-      return new Promise((resolve, reject) => {
-        if (!file) return resolve("");
-        if (!file.type.startsWith("image/")) return reject(new Error("Choisissez un fichier image."));
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Impossible de lire cette image."));
-        reader.onload = () => {
-          const image = new Image();
-          image.onerror = () => reject(new Error("Cette image ne peut pas être ouverte."));
-          image.onload = () => {
-            const scale = Math.min(1, 1000 / Math.max(image.width, image.height));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(image.width * scale));
-            canvas.height = Math.max(1, Math.round(image.height * scale));
-            canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.78));
-          };
-          image.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    questionList.addEventListener("submit", async event => {
-      const form = event.target.closest("[data-reply]");
-      if (!form) return;
-      event.preventDefault();
-      const question = questions.find(item => item.id === form.dataset.reply);
-      const data = new FormData(form);
-      const text = data.get("reply").trim();
-      const file = data.get("image");
-      if (!question || (!text && !file.size)) return;
-      let image = "";
-      try { image = await readResizedImage(file.size ? file : null); }
-      catch (error) { alert(error.message); return; }
-      question.comments = [...(question.comments || []), { author: "Enseignant(e)", text, image, likes: 0, liked: false }];
-      if (saveQuestions()) renderQuestions();
-    });
-
-    questionList.addEventListener("click", event => {
-      const button = event.target.closest("[data-like]");
-      if (!button) return;
-      const question = questions.find(item => item.id === button.dataset.like);
-      const comment = question?.comments?.[Number(button.dataset.comment)];
-      if (!comment) return;
-      comment.liked = !comment.liked;
-      comment.likes = Math.max(0, (comment.likes || 0) + (comment.liked ? 1 : -1));
-      if (saveQuestions()) renderQuestions();
-    });
 
     document.getElementById("closeModal")
       .addEventListener("click", closeModal);
 
+
     modal.addEventListener("click", event => {
+
       if (event.target === modal) {
+
         closeModal();
+
       }
+
     });
 
+
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && modal.classList.contains("open")) {
+
+      if (
+        event.key === "Escape" &&
+        modal.classList.contains("open")
+      ) {
+
         closeModal();
+
       }
+
     });
+
+
+    /* =========================
+       REDIMENSIONNEMENT DES IMAGES
+    ========================= */
+
+    function readResizedImage(file) {
+
+      return new Promise((resolve, reject) => {
+
+        if (!file) return resolve("");
+
+        if (!file.type.startsWith("image/")) {
+
+          return reject(
+            new Error("Choisissez un fichier image.")
+          );
+
+        }
+
+
+        const reader = new FileReader();
+
+        reader.onerror = () => {
+
+          reject(
+            new Error("Impossible de lire cette image.")
+          );
+
+        };
+
+
+        reader.onload = () => {
+
+          const image = new Image();
+
+          image.onerror = () => {
+
+            reject(
+              new Error("Cette image ne peut pas être ouverte.")
+            );
+
+          };
+
+
+          image.onload = () => {
+
+            const scale = Math.min(
+              1,
+              1000 / Math.max(image.width, image.height)
+            );
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = Math.max(
+              1,
+              Math.round(image.width * scale)
+            );
+
+            canvas.height = Math.max(
+              1,
+              Math.round(image.height * scale)
+            );
+
+            canvas.getContext("2d").drawImage(
+              image,
+              0,
+              0,
+              canvas.width,
+              canvas.height
+            );
+
+            resolve(
+              canvas.toDataURL("image/jpeg", 0.78)
+            );
+
+          };
+
+
+          image.src = reader.result;
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+      });
+
+    }
+
+
+    /* =========================
+       RÉPONSES ET IMAGES
+    ========================= */
+
+    questionList.addEventListener("submit", async event => {
+
+      const form = event.target.closest("[data-reply]");
+
+      if (!form) return;
+
+      event.preventDefault();
+
+      const question = questions.find(
+        item => item.id === form.dataset.reply
+      );
+
+      const data = new FormData(form);
+
+      const text = data.get("reply").trim();
+
+      const file = data.get("image");
+
+
+      if (!question || (!text && !file.size)) return;
+
+
+      let image = "";
+
+      try {
+
+        image = await readResizedImage(
+          file.size ? file : null
+        );
+
+      } catch (error) {
+
+        alert(error.message);
+
+        return;
+
+      }
+
+
+      question.comments = [
+
+        ...(question.comments || []),
+
+        {
+
+          author: "Enseignant(e)",
+          text,
+          image,
+          likes: 0,
+          liked: false
+
+        }
+
+      ];
+
+
+      if (saveQuestions()) {
+
+        renderQuestions();
+
+      }
+
+    });
+
+
+    /* =========================
+       AIMER LES COMMENTAIRES
+    ========================= */
+
+    questionList.addEventListener("click", event => {
+
+      const button = event.target.closest("[data-like]");
+
+      if (!button) return;
+
+
+      const question = questions.find(
+        item => item.id === button.dataset.like
+      );
+
+      const comment = question?.comments?.[
+        Number(button.dataset.comment)
+      ];
+
+      if (!comment) return;
+
+
+      comment.liked = !comment.liked;
+
+      comment.likes = Math.max(
+
+        0,
+
+        (comment.likes || 0) +
+        (comment.liked ? 1 : -1)
+
+      );
+
+
+      if (saveQuestions()) {
+
+        renderQuestions();
+
+      }
+
+    });
+
+
+    /* =========================
+       FILTRES
+    ========================= */
 
     document.getElementById("filters")
       .addEventListener("click", event => {
+
         const button = event.target.closest("[data-category]");
 
         if (!button) return;
 
+
         selectedCategory = button.dataset.category;
 
+
         document.querySelectorAll(".filter").forEach(item => {
-          item.classList.toggle("active", item === button);
+
+          item.classList.toggle(
+            "active",
+            item === button
+          );
+
         });
 
+
         renderQuestions();
+
       });
+
+
+    /* =========================
+       CATÉGORIES LATÉRALES
+    ========================= */
 
     document.querySelectorAll("[data-side-category]")
       .forEach(button => {
+
         button.addEventListener("click", () => {
+
           selectedCategory = button.dataset.sideCategory;
 
+
           document.querySelectorAll(".filter").forEach(item => {
+
             item.classList.toggle(
+
               "active",
+
               item.dataset.category === selectedCategory
+
             );
+
           });
+
 
           renderQuestions();
 
-          document.querySelector(".section-heading").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
+
+          document.querySelector(".section-heading")
+            .scrollIntoView({
+
+              behavior: "smooth",
+              block: "start"
+
+            });
+
         });
+
       });
 
-    searchInput.addEventListener("input", renderQuestions);
+
+    /* =========================
+       RECHERCHE
+    ========================= */
+
+    searchInput.addEventListener(
+      "input",
+      renderQuestions
+    );
+
+
+    /* =========================
+       PUBLIER UNE QUESTION
+    ========================= */
 
     questionForm.addEventListener("submit", event => {
+
       event.preventDefault();
 
-      const author = document.getElementById("authorInput").value.trim();
-      const title = document.getElementById("titleInput").value.trim();
-      const category = document.getElementById("categoryInput").value;
-      const body = document.getElementById("bodyInput").value.trim();
+
+      const author = document.getElementById("authorInput")
+        .value.trim();
+
+      const title = document.getElementById("titleInput")
+        .value.trim();
+
+      const category = document.getElementById("categoryInput")
+        .value;
+
+      const body = document.getElementById("bodyInput")
+        .value.trim();
+
 
       if (!author || !title || !body) {
+
         questionForm.reportValidity();
+
         return;
+
       }
 
+
       const previousQuestions = questions;
-      const userQuestions = questions.filter(question => !question.demo);
+
+      const userQuestions = questions.filter(
+        question => !question.demo
+      );
+
 
       const newQuestion = {
+
         id: `local-${Date.now()}`,
+
         author,
         title,
         category,
         body,
+
         date: new Date().toLocaleDateString("fr-FR"),
-        replies: 0,
+
         comments: [],
+
         demo: false
+
       };
 
-      questions = [newQuestion, ...userQuestions];
+
+      questions = [
+        newQuestion,
+        ...userQuestions
+      ];
+
 
       if (!saveQuestions()) {
+
         questions = previousQuestions;
+
         return;
+
       }
 
+
       questionForm.reset();
+
       closeModal();
 
       selectedCategory = "Toutes";
 
+
       document.querySelectorAll(".filter").forEach(item => {
+
         item.classList.toggle(
+
           "active",
+
           item.dataset.category === "Toutes"
+
         );
+
       });
 
+
       searchInput.value = "";
+
       renderQuestions();
 
+
       alert(
+
         "Question ajoutée dans cette démonstration. " +
         "Elle n’est pas encore visible par les autres utilisateurs."
+
       );
+
     });
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+
+    /* =========================
+       INITIALISATION
+    ========================= */
 
     renderQuestions();
+
   </script>
+
+
+  <!-- EXTERNAL LINKS -->
 
   <script src="external-links.js" defer></script>
 
