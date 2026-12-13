@@ -280,30 +280,35 @@
       isolation: isolate;
     }
 
-.leyla-frame {
-  width: 260px;
-  height: 260px;
-  margin: 0 auto;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 18px;
-  box-shadow: none;
-  overflow: hidden;
-  animation: gentleFloat 5s ease-in-out infinite;
-}
+    .leyla-frame {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 300px;
+      height: 300px;
+      margin: 0 auto;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
 
-.leyla-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border: none;
-  border-radius: 18px;
-  box-shadow: none;
-}
+    .leyla-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
 
-    @keyframes leylaFloat {
+    @keyframes gentleFloat {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
     }
@@ -329,14 +334,22 @@
       display: block;
       width: 25px;
       height: 25px;
+      fill: none;
       stroke: currentColor;
       stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
-      fill: none;
     }
 
-    .floating-icon:nth-of-type(even) {
+    .icon-book,
+    .icon-pencil,
+    .icon-light {
+      color: var(--navy);
+    }
+
+    .icon-search,
+    .icon-note,
+    .icon-chat {
       color: var(--orange);
     }
 
@@ -877,8 +890,8 @@
       .hero-content { gap: 20px; }
 
       .leyla-frame {
-        width: 260px;
-        height: 260px;
+        width: 280px;
+        height: 280px;
       }
     }
 
@@ -913,8 +926,8 @@
       .hero-art { min-height: 350px; }
 
       .leyla-frame {
-        width: 240px;
-        height: 240px;
+        width: 260px;
+        height: 260px;
       }
 
       .layout { grid-template-columns: 1fr; }
@@ -946,8 +959,8 @@
       .hero-art { min-height: 310px; }
 
       .leyla-frame {
-        width: 210px;
-        height: 210px;
+        width: 220px;
+        height: 220px;
       }
 
       .floating-icon {
@@ -1145,7 +1158,7 @@
           </svg>
         </div>
 
-        <!-- Image sans cadre -->
+        <!-- Image de Leyla sans cadre -->
 
         <div class="leyla-frame">
           <img
@@ -1713,7 +1726,7 @@
 
     /* FENÊTRE MODALE */
 
-    function openModal()
+    function openModal() {
       previouslyFocusedElement = document.activeElement;
 
       modal.classList.add("open");
@@ -1831,12 +1844,14 @@
       const text = data.get("reply").trim();
       const file = data.get("image");
 
-      if (!question || (!text && !file.size)) return;
+      if (!question || (!text && (!file || !file.size))) return;
 
       let image = "";
 
       try {
-        image = await readResizedImage(file.size ? file : null);
+        image = await readResizedImage(
+          file && file.size ? file : null
+        );
       } catch (error) {
         alert(error.message);
         return;
