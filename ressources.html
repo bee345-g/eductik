@@ -462,63 +462,14 @@ header {
   color: var(--white);
 }
 
-/* FOOTER */
+/* COPYRIGHT */
 
-footer {
-  padding: 40px 0 20px;
-  color: var(--white);
-  background: var(--navy-deep);
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-  padding-bottom: 25px;
-}
-
-.footer-logo {
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  color: var(--white);
-}
-
-.footer-logo span {
-  color: var(--orange);
-}
-
-.footer-description {
-  max-width: 360px;
-  margin-top: 5px;
-  color: #d5e0e8;
-  font-size: 13px;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links a {
-  color: #edf4f7;
-  font-size: 13px;
-  transition: color .2s;
-}
-
-.footer-links a:hover {
-  color: var(--peach);
-}
-
-.footer-bottom {
-  padding-top: 18px;
-  border-top: 1px solid rgba(255,255,255,.16);
-  color: #c7d5df;
+.copyright {
+  padding: 20px 0;
+  color: var(--muted);
   font-size: 12px;
   text-align: center;
+  background: var(--cream);
 }
 
 /* RESPONSIVE */
@@ -601,11 +552,6 @@ footer {
   .results-line {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .footer-content {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 </style>
@@ -732,37 +678,14 @@ footer {
 
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-content">
-      <div>
-        <a href="index.html" class="footer-logo">educ<span>tik</span></a>
-        <p class="footer-description">
-          Toutes vos ressources, un seul lieu.
-          Un espace dédié aux ressources didactiques et à l’enseignement du français langue étrangère.
-        </p>
-      </div>
-
-      <nav class="footer-links" aria-label="Navigation de pied de page">
-        <a href="index.html">Accueil</a>
-        <a href="niveaux.html">Niveaux</a>
-        <a href="ressources.html">Ressources</a>
-        <a href="communaute.html">Communauté</a>
-        <a href="index.html#apropos">À propos</a>
-      </nav>
-    </div>
-
-    <div class="footer-bottom">
-      © <span id="year"></span> Eductik — Tous droits réservés.
-    </div>
-  </div>
-</footer>
+<!-- COPYRIGHT -->
+<div class="copyright">
+  © 2026 Eductik — Tous droits réservés.
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
 /* Clé publique publishable uniquement. */
 const SUPABASE_URL = "https://gxztteylmztlxikhrhwo.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sDtCL2dhLqT8iZzAkhjegg_K2p7Kz_d";
