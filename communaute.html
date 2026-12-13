@@ -1310,9 +1310,20 @@ Démonstration uniquement : les données restent dans le navigateur utilisé.
 
 <script>
 "use strict";
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL = "https://gxztteylmztlxikhrhwo.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_sDtCL2dhLqT8iZzAkhjegg_K2p7Kz_d";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// QUESTIONS
 
 const demoQuestions = [
-
 {
 id:"demo-1",
 author:"Enseignante de français",
