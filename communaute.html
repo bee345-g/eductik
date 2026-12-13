@@ -71,65 +71,77 @@
     }
 
     .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
 
-    .brand-mark {
-      display: block;
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-    }
+.brand-mark {
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
 
-    .logo-copy {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
+.logo-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
 
-    .logo-name {
-      color: var(--navy);
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
+.logo-name {
+  color: var(--navy);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
 
-    .brand-i {
-      position: relative;
-      display: inline-block;
-    }
+.brand-i {
+  position: relative;
+  display: inline-block;
+}
 
-    .brand-i::before {
-      content: "✓";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      display: grid;
-      place-items: center;
-      width: 12px;
-      height: 12px;
-      color: white;
-      background: var(--orange);
-      border-radius: 3px;
-      font-size: 9px;
-      font-weight: 900;
-      line-height: 1;
-      transform: translateX(-50%);
-    }
+.brand-i::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: var(--orange);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 85% 85%;
+}
 
-    .logo-tagline {
-      margin-top: 6px;
-      color: var(--navy);
-      font-size: 8px;
-      font-weight: 850;
-      letter-spacing: .65px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+.logo-tagline {
+  margin-top: 5px;
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
 
+@media (max-width: 480px) {
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .logo-name {
+    font-size: 23px;
+  }
+
+  .logo-tagline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
     .nav-links {
       display: flex;
       align-items: center;
@@ -1029,40 +1041,24 @@
   <header>
     <div class="container navbar">
 
-      <a href="index.html" class="logo" aria-label="Eductik, accueil">
+<a href="index.html" class="logo" aria-label="Eductik, accueil">
 
-        <svg class="brand-mark" viewBox="0 0 100 100"
-          role="img" aria-label="Logo Eductik"
-          xmlns="http://www.w3.org/2000/svg">
+  <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Logo Eductik">
+    <rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
+    <circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
+    <rect x="4" y="54" width="42" height="42" rx="10" fill="#ffd6a3"/>
+    <g transform="rotate(-9 72 75)">
+      <rect x="51" y="54" width="42" height="42" rx="10" fill="#ff7417"/>
+      <path d="M61 75l8 8 16-19" fill="none" stroke="#fffaf5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
 
-          <rect x="4" y="4" width="42" height="42"
-            rx="10" fill="#102f4a"/>
+  <span class="logo-copy">
+    <span class="logo-name">educt<span class="brand-i">ı</span>k</span>
+    <span class="logo-tagline">TOUT POUR ENSEIGNER, UN CLIC POUR AVANCER !</span>
+  </span>
 
-          <circle cx="72" cy="25" r="21"
-            fill="#ffd6a3"/>
-
-          <rect x="4" y="54" width="42" height="42"
-            rx="10" fill="#ffd6a3"/>
-
-          <g transform="rotate(-9 72 75)">
-            <rect x="51" y="54" width="42" height="42"
-              rx="10" fill="#ff7417"/>
-
-            <path d="M61 75l8 8 16-19"
-              fill="none"
-              stroke="#fffaf5"
-              stroke-width="6"
-              stroke-linecap="round"
-              stroke-linejoin="round"/>
-          </g>
-        </svg>
-
-        <span class="logo-copy">
-          <span class="logo-name">educt<span class="brand-i">ı</span>k</span>
-          <span class="logo-tagline">TOUT POUR ENSEIGNER, UN CLIC POUR AVANCER !</span>
-        </span>
-
-      </a>
+</a>
 
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
