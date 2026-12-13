@@ -102,7 +102,23 @@ header {
   font-weight: 900;
   letter-spacing: -1px;
 }
+.brand-i {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+}
 
+.brand-i::after {
+  content: "";
+  position: absolute;
+  width: 0.34em;
+  height: 0.17em;
+  border-left: 2px solid var(--orange);
+  border-bottom: 2px solid var(--orange);
+  transform: rotate(-45deg);
+  top: 0.02em;
+  left: 0.02em;
+}
 .logo-tagline {
   display: block;
   margin-top: 5px;
