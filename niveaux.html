@@ -387,9 +387,9 @@
       padding: 85px 0;
     }
 
-    .levels-section {
-      background: var(--white);
-    }
+.levels-section {
+  background: var(--cream);
+}
 
     .section-heading {
       max-width: 720px;
@@ -498,7 +498,7 @@
       padding: 35px 25px;
       border: 1px solid #e5edf1;
       border-radius: 26px;
-      background: linear-gradient(120deg, #edf4f7, #fff3e5, #ffe8ce);
+      background: linear-gradient(120deg, #fffaf5, #fff3e5, #ffe8ce);
       text-align: center;
     }
 
@@ -515,21 +515,15 @@
       font-size: 15px;
     }
 
-    /* FOOTER */
+/* COPYRIGHT */
 
-    footer {
-      padding: 25px 0 20px;
-      background: var(--navy);
-      color: var(--white);
-    }
-
-    .footer-bottom {
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      color: #d9e4eb;
-      font-size: 12px;
-      text-align: center;
-    }
+.copyright {
+  padding: 20px 0;
+  background: var(--cream);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
 
     /* RESPONSIVE */
 
@@ -984,19 +978,10 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <div class="footer-bottom">
-        © <span id="year"></span> Eductik — Tous droits réservés.
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+ <!-- COPYRIGHT -->
+<div class="copyright">
+  © 2026 Eductik — Tous droits réservés.
+</div>
 
   <script src="external-links.js" defer></script>
 
