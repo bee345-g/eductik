@@ -553,6 +553,66 @@ header {
     align-items: flex-start;
     flex-direction: column;
   }
+} 
+  /* EXTERNAL LINKS — NAVBAR FIX */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 23px;
+}
+
+.nav-links .external-links-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.nav-links .external-rotator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+
+.nav-links .external-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px) scale(.92);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.nav-links .external-icon.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.nav-links .external-icon svg {
+  width: 27px;
+  height: 27px;
+  display: block;
+}
+
+.nav-links .external-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 </style>
 </head>
