@@ -844,32 +844,64 @@ main {padding:44px 0 70px}
 .form-message.error {color:#9d2929;background:#fff0ef}
 .form-message.success {color:#17643b;background:#eaf8ef}
 
-/* COMPTE FIXE */
+/* COMPTE FIXE — EDUCTIK */
 
 .account-tab {
-  position:fixed;
-  right:0;
-  top:42%;
-  z-index:150;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  min-width:48px;
-  min-height:125px;
-  padding:12px 9px;
-  color:white;
-  background:var(--navy);
-  border:0;
-  border-radius:13px 0 0 13px;
-  box-shadow:0 8px 25px rgba(16,47,74,.2);
-  writing-mode:vertical-rl;
-  transform:rotate(180deg);
-  transition:.2s;
-  font-size:13px;
-  font-weight:750;
+    position:fixed;
+    right:0;
+    top:42%;
+    z-index:150;
+
+    width:58px;
+    min-height:145px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+
+    padding:15px 10px;
+
+    color:white;
+    background:linear-gradient(160deg,#102f4a,#174666);
+
+    border:1px solid rgba(255,255,255,.18);
+    border-right:0;
+    border-radius:18px 0 0 18px;
+
+    box-shadow:0 10px 30px rgba(16,47,74,.22);
+
+    transition:.3s;
 }
 
+.account-tab:hover {
+    width:68px;
+    background:linear-gradient(160deg,#ff7417,#ed640c);
+}
+
+.account-tab .tab-icon {
+    display:grid;
+    place-items:center;
+
+    width:36px;
+    height:36px;
+
+    background:rgba(255,255,255,.14);
+    border-radius:12px;
+
+    font-size:21px;
+}
+
+#accountTabText {
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.7px;
+    white-space:nowrap;
+}
 .account-tab:hover {
   background:var(--orange);
   padding-left:13px;
@@ -1038,6 +1070,41 @@ main {padding:44px 0 70px}
     transition:none!important;
   }
 }
+  .google-login {
+    width:100%;
+    min-height:49px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+
+    margin-top:15px;
+    padding:11px 16px;
+
+    color:#263746;
+    background:#fff;
+
+    border:1px solid #dfe4e8;
+    border-radius:12px;
+
+    font-size:14px;
+    font-weight:750;
+
+    transition:.2s;
+}
+
+.google-login:hover {
+    background:#fafafa;
+    border-color:#aeb9c2;
+    box-shadow:0 4px 13px rgba(16,47,74,.08);
+}
+
+.google-login svg {
+    width:21px;
+    height:21px;
+    flex-shrink:0;
+}
 </style>
 </head>
 
@@ -1153,7 +1220,7 @@ de la compréhension de l’écrit.
 
 <button class="account-tab" id="accountTab" type="button">
 <span class="tab-icon" id="accountTabIcon">♙</span>
-<span id="accountTabText">Mon compte</span>
+<span id="accountTabText">Se connecter</span>
 </button>
 
 <div class="account-menu" id="accountMenu">
@@ -1325,7 +1392,15 @@ Se connecter
 </button>
 
 </form>
-
+<button type="button" class="google-login" id="googleLoginButton">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
+        <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
+        <path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/>
+        <path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+    </svg>
+    Continuer avec Google
+</button>
 <div class="auth-switch">
 <span id="authSwitchText">Vous n'avez pas encore de compte ?</span>
 <button type="button" class="text-button" id="authSwitchButton">Créer un compte</button>
@@ -1730,7 +1805,7 @@ function updateAccountInterface() {
 
     if (!loggedIn) {
         document.getElementById("accountTabIcon").textContent = "♙";
-        document.getElementById("accountTabText").textContent = "Mon compte";
+        document.getElementById("accountTabText").textContent = "Se connecter";
         document.getElementById("menuAvatar").textContent = "👤";
         document.getElementById("menuName").textContent = "Visiteur";
         document.getElementById("menuEmail").textContent = "";
@@ -1741,7 +1816,7 @@ function updateAccountInterface() {
     const avatar = avatarEmoji(currentProfile?.avatar_type);
 
     document.getElementById("accountTabIcon").textContent = avatar;
-    document.getElementById("accountTabText").textContent = "Mon espace";
+    document.getElementById("accountTabText").textContent = "mon espace";
     document.getElementById("menuAvatar").textContent = avatar;
     document.getElementById("menuName").textContent = name;
     document.getElementById("menuEmail").textContent = currentUser.email || "";
@@ -2688,7 +2763,44 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
 /* DÉMARRAGE */
 
 initializeCommunity();
+/* =========================================
+   CONNEXION AVEC GOOGLE
+========================================= */
 
+document.getElementById("googleLoginButton")
+.addEventListener("click", async () => {
+
+    const button = document.getElementById("googleLoginButton");
+
+    button.disabled = true;
+    button.textContent = "Connexion avec Google...";
+
+    try {
+
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: window.location.origin + window.location.pathname
+            }
+        });
+
+        if (error) throw error;
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "authMessage",
+            error.message || "Impossible de se connecter avec Google."
+        );
+
+        button.disabled = false;
+        button.innerHTML = `
+            Continuer avec Google
+        `;
+    }
+});
 </script>
 
 <script src="external-links.js" defer></script>
