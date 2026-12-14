@@ -11,7 +11,6 @@
 <link rel="icon" href="logo.png.png" type="image/png">
 <link rel="stylesheet" href="external-links.css">
 
-<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -30,7 +29,6 @@
 }
 
 * {box-sizing:border-box}
-
 html {scroll-behavior:smooth}
 
 body {
@@ -42,9 +40,7 @@ body {
 }
 
 body.modal-open {overflow:hidden}
-
 a {color:inherit;text-decoration:none}
-
 button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 
@@ -79,12 +75,7 @@ header {
   flex-shrink:0;
 }
 
-.brand-mark {
-  display:block;
-  width:54px;
-  height:54px;
-  flex-shrink:0;
-}
+.brand-mark {width:54px;height:54px;flex-shrink:0}
 
 .logo-copy {
   display:flex;
@@ -138,21 +129,13 @@ header {
 }
 
 .nav-links>a:not(.external-icon):hover,
-.nav-links>a.active:not(.nav-button) {
-  color:var(--orange);
-}
+.nav-links>a.active:not(.nav-button) {color:var(--orange)}
 
 .nav-links .nav-button {
   padding:11px 18px;
   border-radius:30px;
   background:var(--navy);
-  color:#fff !important;
-}
-
-.nav-links .nav-button:visited,
-.nav-links .nav-button:active,
-.nav-links .nav-button:focus {
-  color:#fff !important;
+  color:#fff!important;
 }
 
 .nav-links .nav-button:hover {
@@ -177,6 +160,7 @@ header {
 }
 
 .btn:hover {transform:translateY(-2px)}
+.btn:disabled {opacity:.6;cursor:not-allowed;transform:none}
 
 .btn-orange {
   color:white;
@@ -257,8 +241,6 @@ h1 {
   font-size:16px;
 }
 
-/* LEYLA ET SES ICÔNES */
-
 .hero-art {
   position:relative;
   min-height:430px;
@@ -275,7 +257,6 @@ h1 {
   align-items:center;
   justify-content:center;
   padding:25px;
-  overflow:visible;
 }
 
 .leyla-frame {
@@ -283,8 +264,6 @@ h1 {
   z-index:2;
   width:100%;
   max-width:360px;
-  background:transparent;
-  box-shadow:none;
   animation:gentleFloat 4s ease-in-out infinite;
 }
 
@@ -294,7 +273,6 @@ h1 {
   max-width:320px;
   height:auto;
   margin:auto;
-  border-radius:0;
   object-fit:contain;
 }
 
@@ -302,8 +280,6 @@ h1 {
   0%,100% {transform:translateY(0)}
   50% {transform:translateY(-9px)}
 }
-
-/* ICÔNES */
 
 .floating-icon {
   position:absolute;
@@ -316,9 +292,7 @@ h1 {
   border:1px solid rgba(255,255,255,.95);
   border-radius:19px;
   background:linear-gradient(145deg,#fff,#fff0df);
-  box-shadow:
-    0 10px 24px rgba(16,47,74,.15),
-    inset 0 2px 5px rgba(255,255,255,.95);
+  box-shadow:0 10px 24px rgba(16,47,74,.15),inset 0 2px 5px rgba(255,255,255,.95);
   animation:iconFloat 4s ease-in-out infinite;
   pointer-events:none;
 }
@@ -340,46 +314,16 @@ h1 {
   50% {transform:translateY(-13px) rotate(7deg)}
 }
 
-.icon-question {
-  top:5%;
-  left:6%;
-  animation-delay:0s;
-}
-
-.icon-answer {
-  top:10%;
-  right:5%;
-  animation-delay:.6s;
-}
-
-.icon-discussion {
-  top:43%;
-  right:0;
-  animation-delay:1.2s;
-}
-
-.icon-message {
-  bottom:7%;
-  right:9%;
-  animation-delay:.3s;
-}
-
-.icon-check {
-  bottom:9%;
-  left:7%;
-  animation-delay:1.5s;
-}
-
-.icon-help {
-  top:43%;
-  left:0;
-  animation-delay:.9s;
-}
+.icon-question {top:5%;left:6%}
+.icon-answer {top:10%;right:5%;animation-delay:.6s}
+.icon-discussion {top:43%;right:0;animation-delay:1.2s}
+.icon-message {bottom:7%;right:9%;animation-delay:.3s}
+.icon-check {bottom:9%;left:7%;animation-delay:1.5s}
+.icon-help {top:43%;left:0;animation-delay:.9s}
 
 /* CONTENU */
 
 main {padding:44px 0 70px}
-
 .welcome {margin-bottom:28px}
 
 .welcome h2 {
@@ -513,8 +457,7 @@ main {padding:44px 0 70px}
   background:var(--pale-orange);
   border:1px solid #f8dfc8;
   border-radius:14px;
-  font-size:14px;
-  font-weight:850;
+  font-size:25px;
 }
 
 .question-main {min-width:0;flex:1}
@@ -566,7 +509,7 @@ main {padding:44px 0 70px}
 }
 
 .comment {
-  padding:11px 12px;
+  padding:12px;
   margin:8px 0;
   background:#fff9f3;
   border:1px solid #f5e9dd;
@@ -576,6 +519,37 @@ main {padding:44px 0 70px}
 }
 
 .comment strong {color:var(--navy)}
+
+.comment-header {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:7px;
+}
+
+.comment-avatar {
+  width:33px;
+  height:33px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  background:#fff1e5;
+  border:1px solid #f8dfc8;
+  border-radius:10px;
+  font-size:18px;
+}
+
+.comment-author {font-weight:750;color:var(--navy)}
+.comment-date {color:var(--muted);font-size:11px}
+
+.comment-image {
+  display:block;
+  max-width:min(100%,420px);
+  max-height:320px;
+  margin-top:9px;
+  border-radius:10px;
+  object-fit:contain;
+}
 
 .small-action {
   border:1px solid var(--border);
@@ -591,15 +565,6 @@ main {padding:44px 0 70px}
   color:#d84d45;
   border-color:#f2c4bf;
   background:#fff7f6;
-}
-
-.comment-image {
-  display:block;
-  max-width:min(100%,420px);
-  max-height:320px;
-  margin-top:9px;
-  border-radius:10px;
-  object-fit:contain;
 }
 
 /* FORMULAIRE DE RÉPONSE */
@@ -695,15 +660,8 @@ main {padding:44px 0 70px}
 }
 
 .category-link:last-child {border-bottom:0}
-
-.category-link span {
-  color:var(--orange);
-  font-size:17px;
-  transition:.2s;
-}
-
+.category-link span {color:var(--orange);font-size:17px;transition:.2s}
 .category-link:hover {color:var(--orange)}
-
 .category-link:hover span {transform:translateX(3px)}
 
 .guideline {
@@ -714,7 +672,6 @@ main {padding:44px 0 70px}
 }
 
 .guideline li {margin:9px 0}
-
 .guideline li::marker {color:var(--orange)}
 
 /* ÉTAT VIDE */
@@ -736,12 +693,12 @@ main {padding:44px 0 70px}
   font-size:17px;
 }
 
-/* MODALE */
+/* MODALES */
 
 .modal {
   position:fixed;
   inset:0;
-  z-index:200;
+  z-index:300;
   display:none;
   align-items:center;
   justify-content:center;
@@ -795,10 +752,7 @@ main {padding:44px 0 70px}
   font-size:24px;
 }
 
-.close-btn:hover {
-  color:white;
-  background:var(--navy);
-}
+.close-btn:hover {color:white;background:var(--navy)}
 
 .form-group {margin-bottom:17px}
 
@@ -822,16 +776,192 @@ main {padding:44px 0 70px}
   outline:none;
 }
 
-.form-group textarea {
-  min-height:130px;
-  resize:vertical;
-}
+.form-group textarea {min-height:130px;resize:vertical}
 
 .form-note {
   margin-top:11px;
   color:var(--muted);
   font-size:11px;
 }
+
+.auth-switch {
+  margin-top:17px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+.text-button {
+  padding:0;
+  color:var(--orange);
+  background:none;
+  border:0;
+  font-weight:750;
+}
+
+.text-button:hover {text-decoration:underline}
+
+.role-choice {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.role-option {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:105px;
+  padding:14px;
+  border:2px solid var(--border);
+  border-radius:14px;
+  background:white;
+  color:var(--navy);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.role-option span:first-child {font-size:30px}
+.role-option span:last-child {font-size:12px;font-weight:750}
+
+.role-option.selected {
+  border-color:var(--orange);
+  background:#fff6ee;
+  box-shadow:0 0 0 3px rgba(255,116,23,.08);
+}
+
+.form-message {
+  display:none;
+  padding:11px 13px;
+  margin-bottom:15px;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.form-message.show {display:block}
+.form-message.error {color:#9d2929;background:#fff0ef}
+.form-message.success {color:#17643b;background:#eaf8ef}
+
+/* COMPTE FIXE */
+
+.account-tab {
+  position:fixed;
+  right:0;
+  top:42%;
+  z-index:150;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:48px;
+  min-height:125px;
+  padding:12px 9px;
+  color:white;
+  background:var(--navy);
+  border:0;
+  border-radius:13px 0 0 13px;
+  box-shadow:0 8px 25px rgba(16,47,74,.2);
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  transition:.2s;
+  font-size:13px;
+  font-weight:750;
+}
+
+.account-tab:hover {
+  background:var(--orange);
+  padding-left:13px;
+}
+
+.account-tab .tab-icon {
+  font-size:20px;
+  writing-mode:horizontal-tb;
+  transform:rotate(180deg);
+}
+
+.account-menu {
+  position:fixed;
+  top:50%;
+  right:58px;
+  z-index:160;
+  width:245px;
+  display:none;
+  padding:15px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:0 15px 40px rgba(16,47,74,.18);
+  transform:translateY(-50%);
+}
+
+.account-menu.open {display:block}
+
+.account-summary {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding-bottom:13px;
+  margin-bottom:9px;
+  border-bottom:1px solid var(--border);
+}
+
+.account-avatar {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  background:var(--pale-orange);
+  border-radius:13px;
+  font-size:24px;
+}
+
+.account-name {
+  color:var(--navy);
+  font-size:13px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+
+.account-email {
+  color:var(--muted);
+  font-size:10px;
+  overflow-wrap:anywhere;
+}
+
+.account-menu button {
+  width:100%;
+  padding:11px 10px;
+  color:var(--navy);
+  background:white;
+  border:0;
+  border-radius:9px;
+  text-align:left;
+  font-size:13px;
+  font-weight:650;
+}
+
+.account-menu button:hover {background:#fff1e5;color:var(--orange)}
+.account-menu button.logout {color:#c43d35}
+
+/* MES QUESTIONS */
+
+.my-questions-bar {
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 16px;
+  margin-bottom:18px;
+  background:#fff1e5;
+  border:1px solid #f8dfc8;
+  border-radius:12px;
+}
+
+.my-questions-bar.visible {display:flex}
+
+.my-questions-bar strong {color:var(--navy);font-size:14px}
 
 /* COPYRIGHT */
 
@@ -849,127 +979,56 @@ main {padding:44px 0 70px}
 @media(max-width:980px) {
   .navbar {gap:15px}
   .nav-links {gap:13px}
-
-  .layout {
-    grid-template-columns:minmax(0,1fr) 270px;
-    gap:18px;
-  }
-
+  .layout {grid-template-columns:minmax(0,1fr) 270px;gap:18px}
   .hero-content {gap:20px}
 }
 
 @media(max-width:800px) {
-  .navbar {
-    padding:15px 0;
-    flex-direction:column;
-    gap:17px;
-  }
-
-  .nav-links {
-    width:100%;
-    justify-content:center;
-    gap:12px 18px;
-  }
-
+  .navbar {padding:15px 0;flex-direction:column;gap:17px}
+  .nav-links {width:100%;justify-content:center;gap:12px 18px}
   .hero {padding:45px 0 50px}
-
-  .hero-content {
-    grid-template-columns:1fr;
-    text-align:center;
-  }
-
-  .hero h1,.hero p {
-    margin-left:auto;
-    margin-right:auto;
-  }
-
+  .hero-content {grid-template-columns:1fr;text-align:center}
+  .hero h1,.hero p {margin-left:auto;margin-right:auto}
   .eyebrow {justify-content:center}
-
   .hero-art {min-height:380px}
-
   .layout {grid-template-columns:1fr}
-
-  .sidebar {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:start;
-  }
+  .sidebar {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 }
 
 @media(max-width:520px) {
   .container {width:92%}
-
   .brand-mark {width:46px;height:46px}
   .logo-name {font-size:23px}
-
-  .logo-tagline {
-    font-size:7px;
-    letter-spacing:.5px;
-  }
-
+  .logo-tagline {font-size:7px;letter-spacing:.5px}
   .nav-links {gap:10px 13px}
-
   .nav-links>a:not(.external-icon) {font-size:12px}
-
   .hero {padding:38px 0 42px}
-
   h1 {font-size:35px}
-
   .hero p {font-size:14px}
-
   .hero-art {min-height:330px}
-
-  .leyla-visual {
-    min-height:320px;
-    padding:15px 5px;
-  }
-
+  .leyla-visual {min-height:320px;padding:15px 5px}
   .leyla-frame {max-width:270px}
-
   .leyla-frame img {max-width:245px}
-
-  .floating-icon {
-    width:47px;
-    height:47px;
-    border-radius:14px;
-  }
-
-  .floating-icon svg {
-    width:23px;
-    height:23px;
-  }
-
+  .floating-icon {width:47px;height:47px;border-radius:14px}
+  .floating-icon svg {width:23px;height:23px}
   .icon-question {left:0}
   .icon-answer {right:0}
   .icon-discussion {right:-3px}
   .icon-message {right:2%}
   .icon-check {left:1%}
   .icon-help {left:-3px}
-
   main {padding:32px 0 48px}
-
   .toolbar {flex-direction:column}
-
   .toolbar .btn {width:100%}
-
   .filters {gap:7px}
-
-  .filter {
-    padding:7px 10px;
-    font-size:11px;
-  }
-
+  .filter {padding:7px 10px;font-size:11px}
   .sidebar {grid-template-columns:1fr}
-
   .question-card {padding:16px}
-
   .question-title {font-size:15px}
-
   .modal {padding:12px}
-
-  .modal-panel {
-    max-height:calc(100vh - 24px);
-    padding:20px;
-  }
+  .modal-panel {max-height:calc(100vh - 24px);padding:20px}
+  .account-tab {top:auto;bottom:22px;min-height:105px}
+  .account-menu {top:auto;bottom:22px;right:58px;transform:none}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -984,13 +1043,10 @@ main {padding:44px 0 70px}
 
 <body>
 
-<!-- HEADER -->
-
 <header>
 <div class="container navbar">
 
 <a href="index.html" class="logo" aria-label="Eductik, accueil">
-
 <svg class="brand-mark" viewBox="0 0 100 100">
 <rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
 <circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
@@ -1005,7 +1061,6 @@ main {padding:44px 0 70px}
 <span class="logo-name">educt<span class="brand-i">ı</span>k</span>
 <span class="logo-tagline">TOUT POUR ENSEIGNER, UN CLIC POUR AVANCER !</span>
 </span>
-
 </a>
 
 <nav class="nav-links" aria-label="Navigation principale">
@@ -1019,20 +1074,15 @@ main {padding:44px 0 70px}
 </div>
 </header>
 
-
 <!-- HERO -->
 
 <section class="hero">
 <div class="container hero-content">
 
 <div class="hero-copy">
-
 <span class="eyebrow">Eductik · Communauté pédagogique</span>
 
-<h1>
-Une question ?<br>
-Échangeons ensemble.
-</h1>
+<h1>Une question ?<br>Échangeons ensemble.</h1>
 
 <p>
 Un espace d’entraide dédié aux enseignants de français
@@ -1040,11 +1090,9 @@ pour partager leurs expériences, discuter des démarches
 pédagogiques et échanger autour de l’enseignement
 de la compréhension de l’écrit.
 </p>
-
 </div>
 
 <div class="hero-art">
-
 <div class="leyla-visual">
 
 <div class="floating-icon icon-question" aria-hidden="true">
@@ -1092,10 +1140,7 @@ de la compréhension de l’écrit.
 </div>
 
 <div class="leyla-frame">
-<img
-src="leyla-communaute.jpg"
-alt="Leyla, enseignante de français"
->
+<img src="leyla-communaute.jpg" alt="Leyla, enseignante de français">
 </div>
 
 </div>
@@ -1104,8 +1149,30 @@ alt="Leyla, enseignante de français"
 </div>
 </section>
 
+<!-- COMPTE FIXE -->
 
-<!-- CONTENU PRINCIPAL -->
+<button class="account-tab" id="accountTab" type="button">
+<span class="tab-icon" id="accountTabIcon">♙</span>
+<span id="accountTabText">Mon compte</span>
+</button>
+
+<div class="account-menu" id="accountMenu">
+
+<div class="account-summary">
+<div class="account-avatar" id="menuAvatar">👩🏻‍🏫</div>
+<div>
+<div class="account-name" id="menuName">Mon compte</div>
+<div class="account-email" id="menuEmail"></div>
+</div>
+</div>
+
+<button type="button" id="myQuestionsButton">📚 Mes questions</button>
+<button type="button" id="editProfileButton">✏️ Modifier mon profil</button>
+<button type="button" id="logoutButton" class="logout">↪ Se déconnecter</button>
+
+</div>
+
+<!-- CONTENU -->
 
 <main class="container">
 
@@ -1120,30 +1187,19 @@ la compréhension de l’écrit.
 
 <div class="layout">
 
-<!-- QUESTIONS -->
-
 <section aria-label="Questions de la communauté">
 
 <div class="toolbar">
-
-<input
-class="search"
-type="search"
-id="searchInput"
+<input class="search" type="search" id="searchInput"
 placeholder="Rechercher une question..."
-aria-label="Rechercher une question"
->
+aria-label="Rechercher une question">
 
 <button class="btn btn-orange" id="askButton" type="button">
 ＋ Poser une question
 </button>
-
 </div>
 
-<!-- FILTRES -->
-
 <div class="filters" id="filters">
-
 <button class="filter active" data-category="Toutes" type="button">Toutes</button>
 <button class="filter" data-category="Compréhension écrite" type="button">Compréhension écrite</button>
 <button class="filter" data-category="Compréhension orale" type="button">Compréhension orale</button>
@@ -1151,11 +1207,15 @@ aria-label="Rechercher une question"
 <button class="filter" data-category="Production orale" type="button">Production orale</button>
 <button class="filter" data-category="Grammaire et langue" type="button">Grammaire et langue</button>
 <button class="filter" data-category="Autre" type="button">Autre</button>
+</div>
 
+<div class="my-questions-bar" id="myQuestionsBar">
+<strong>📚 Mes questions</strong>
+<button class="small-action" id="showAllQuestions" type="button">Voir toutes les questions</button>
 </div>
 
 <div class="section-heading">
-<h3>Questions récentes</h3>
+<h3 id="questionsHeading">Questions récentes</h3>
 <span class="meta" id="questionCount">Chargement...</span>
 </div>
 
@@ -1163,53 +1223,39 @@ aria-label="Rechercher une question"
 
 </section>
 
-
-<!-- SIDEBAR -->
-
 <aside class="sidebar">
 
 <div class="side-card">
-
 <h3>Participez à la communauté</h3>
-
 <p>
 Une difficulté dans l’enseignement de la compréhension
 de l’écrit ? Partagez votre expérience et échangez
 avec d’autres enseignants.
 </p>
-
 <p>
 Posez vos questions, proposez des pistes pédagogiques
 et enrichissez les échanges.
 </p>
-
 <button class="btn btn-orange" type="button"
 onclick="document.getElementById('askButton').click()">
 Poser une question
 </button>
-
 </div>
 
 <div class="side-card">
-
 <h3>Thématiques</h3>
-
 <div class="category-list">
-
 <button class="category-link" data-side-category="Compréhension écrite">Compréhension écrite <span>→</span></button>
 <button class="category-link" data-side-category="Compréhension orale">Compréhension orale <span>→</span></button>
 <button class="category-link" data-side-category="Production écrite">Production écrite <span>→</span></button>
 <button class="category-link" data-side-category="Production orale">Production orale <span>→</span></button>
 <button class="category-link" data-side-category="Grammaire et langue">Grammaire et langue <span>→</span></button>
 <button class="category-link" data-side-category="Autre">Autres questions <span>→</span></button>
-
 </div>
 </div>
 
 <div class="side-card">
-
 <h3>Quelques règles</h3>
-
 <ul class="guideline">
 <li>Respecter les autres membres.</li>
 <li>Poser des questions claires et précises.</li>
@@ -1217,38 +1263,99 @@ Poser une question
 <li>Partager des expériences utiles à la communauté.</li>
 <li>Ne pas publier de données personnelles sur les élèves.</li>
 </ul>
-
 </div>
 
 </aside>
-
 </div>
 </main>
 
+<!-- MODALE AUTHENTIFICATION -->
 
-<!-- MODALE -->
-
-<div class="modal" id="questionModal"
-role="dialog" aria-modal="true"
-aria-labelledby="modalTitle" aria-hidden="true">
-
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-hidden="true">
 <div class="modal-panel">
 
 <div class="modal-header">
-<h2 id="modalTitle">Poser une question</h2>
-<button class="close-btn" id="closeModal" type="button" aria-label="Fermer">×</button>
+<h2 id="authTitle">Bienvenue sur Eductik</h2>
+<button class="close-btn" type="button" data-close="authModal">×</button>
 </div>
+
+<div class="form-message" id="authMessage"></div>
+
+<form id="authForm">
+
+<div id="signupFields" style="display:none">
+
+<div class="form-group">
+<label for="signupName">Votre nom et prénom</label>
+<input id="signupName" type="text" maxlength="60" placeholder="Ex. : Amina Benali">
+</div>
+
+<div class="form-group">
+<label>Choisissez votre profil</label>
+
+<div class="role-choice">
+
+<button type="button" class="role-option selected" data-avatar="enseignante">
+<span>👩🏻‍🏫</span>
+<span>Enseignante</span>
+</button>
+
+<button type="button" class="role-option" data-avatar="enseignant">
+<span>👨🏻‍🏫</span>
+<span>Enseignant</span>
+</button>
+
+</div>
+</div>
+
+</div>
+
+<div class="form-group">
+<label for="authEmail">Adresse e-mail</label>
+<input id="authEmail" type="email" required autocomplete="email" placeholder="exemple@email.com">
+</div>
+
+<div class="form-group">
+<label for="authPassword">Mot de passe</label>
+<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Au moins 6 caractères">
+</div>
+
+<button class="btn btn-orange" id="authSubmit" type="submit" style="width:100%">
+Se connecter
+</button>
+
+</form>
+
+<div class="auth-switch">
+<span id="authSwitchText">Vous n'avez pas encore de compte ?</span>
+<button type="button" class="text-button" id="authSwitchButton">Créer un compte</button>
+</div>
+
+<p class="form-note">
+En créant votre compte, vous pourrez participer aux échanges de la communauté Eductik.
+</p>
+
+</div>
+</div>
+
+<!-- MODALE QUESTION -->
+
+<div class="modal" id="questionModal" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="modal-panel">
+
+<div class="modal-header">
+<h2>Poser une question</h2>
+<button class="close-btn" type="button" data-close="questionModal">×</button>
+</div>
+
+<div class="form-message" id="questionMessage"></div>
 
 <form id="questionForm">
 
 <div class="form-group">
-<label for="authorInput">Votre prénom ou nom d’enseignant</label>
-<input id="authorInput" name="author" type="text" maxlength="60" required placeholder="Ex. : Enseignant de français">
-</div>
-
-<div class="form-group">
 <label for="titleInput">Titre de la question</label>
-<input id="titleInput" name="title" type="text" maxlength="140" required placeholder="Ex. : Comment travailler la compréhension de l’écrit en 1AS ?">
+<input id="titleInput" name="title" type="text" maxlength="140" required
+placeholder="Ex. : Comment travailler la compréhension de l’écrit en 1AS ?">
 </div>
 
 <div class="form-group">
@@ -1265,36 +1372,75 @@ aria-labelledby="modalTitle" aria-hidden="true">
 
 <div class="form-group">
 <label for="bodyInput">Votre question</label>
-<textarea id="bodyInput" name="body" maxlength="3000" required placeholder="Expliquez votre question ou la difficulté rencontrée..."></textarea>
+<textarea id="bodyInput" name="body" maxlength="3000" required
+placeholder="Expliquez votre question ou la difficulté rencontrée..."></textarea>
 </div>
 
 <button class="btn btn-orange" type="submit">Publier la question</button>
 
-<p class="form-note">
-Votre question sera publiée dans la communauté Eductik et visible par les autres enseignants.
-</p>
+<p class="form-note">Votre nom et votre profil seront associés automatiquement à votre publication.</p>
 
 </form>
 </div>
 </div>
 
+<!-- MODALE PROFIL -->
+
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="modal-panel">
+
+<div class="modal-header">
+<h2>Modifier mon profil</h2>
+<button class="close-btn" type="button" data-close="profileModal">×</button>
+</div>
+
+<div class="form-message" id="profileMessage"></div>
+
+<form id="profileForm">
+
+<div class="form-group">
+<label for="profileName">Nom et prénom</label>
+<input id="profileName" type="text" maxlength="60" required>
+</div>
+
+<div class="form-group">
+<label>Type de profil</label>
+
+<div class="role-choice">
+
+<button type="button" class="role-option" data-profile-avatar="enseignante">
+<span>👩🏻‍🏫</span>
+<span>Enseignante</span>
+</button>
+
+<button type="button" class="role-option" data-profile-avatar="enseignant">
+<span>👨🏻‍🏫</span>
+<span>Enseignant</span>
+</button>
+
+</div>
+</div>
+
+<button class="btn btn-orange" type="submit" style="width:100%">
+Enregistrer les modifications
+</button>
+
+</form>
+</div>
+</div>
 
 <div class="copyright">
 © 2026 Eductik — Tous droits réservés.
 </div>
 
-
-<!-- JAVASCRIPT -->
-
 <script>
 "use strict";
 
 /* =========================================
-   SUPABASE CONFIGURATION
+   CONFIGURATION SUPABASE
 ========================================= */
 
 const SUPABASE_URL = "https://gxztteylmztlxikhrhwo.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_sDtCL2dhLqT8iZzAkhjegg_K2p7Kz_d";
 
 const supabaseClient = window.supabase.createClient(
@@ -1302,25 +1448,31 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_KEY
 );
 
-
 /* =========================================
    VARIABLES
 ========================================= */
 
+let currentUser = null;
+let currentProfile = null;
 let questions = [];
 let selectedCategory = "Toutes";
-let previouslyFocusedElement = null;
+let selectedAvatar = "enseignante";
+let selectedProfileAvatar = "enseignante";
+let onlyMyQuestions = false;
 
 const questionList = document.getElementById("questionList");
 const questionCount = document.getElementById("questionCount");
 const searchInput = document.getElementById("searchInput");
-const modal = document.getElementById("questionModal");
-const questionForm = document.getElementById("questionForm");
-const authorInput = document.getElementById("authorInput");
 
+const authModal = document.getElementById("authModal");
+const questionModal = document.getElementById("questionModal");
+const profileModal = document.getElementById("profileModal");
+
+const accountTab = document.getElementById("accountTab");
+const accountMenu = document.getElementById("accountMenu");
 
 /* =========================================
-   SECURITY
+   OUTILS
 ========================================= */
 
 function escapeHTML(value) {
@@ -1333,16 +1485,6 @@ function escapeHTML(value) {
     })[char]);
 }
 
-function initials(name) {
-    return String(name || "E")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(part => part[0] || "")
-        .join("")
-        .toUpperCase();
-}
-
 function formatDate(date) {
     if (!date) return "";
 
@@ -1353,9 +1495,460 @@ function formatDate(date) {
     });
 }
 
+function avatarEmoji(type) {
+    return type === "enseignant" ? "👨🏻‍🏫" : "👩🏻‍🏫";
+}
+
+function showMessage(elementId, message, type = "error") {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.className = `form-message show ${type}`;
+}
+
+function hideMessage(elementId) {
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    element.className = "form-message";
+}
+
+function openModal(modalElement) {
+    modalElement.classList.add("open");
+    modalElement.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+}
+
+function closeModal(modalElement) {
+    modalElement.classList.remove("open");
+    modalElement.setAttribute("aria-hidden", "true");
+
+    if (!document.querySelector(".modal.open")) {
+        document.body.classList.remove("modal-open");
+    }
+}
+
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+        const target = document.getElementById(button.dataset.close);
+        if (target) closeModal(target);
+    });
+});
+
+document.querySelectorAll(".modal").forEach(element => {
+    element.addEventListener("click", event => {
+        if (event.target === element) closeModal(element);
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".modal.open").forEach(closeModal);
+    }
+});
 
 /* =========================================
-   LOAD QUESTIONS FROM SUPABASE
+   AUTHENTIFICATION : INTERFACE
+========================================= */
+
+let authMode = "login";
+
+function setAuthMode(mode) {
+    authMode = mode;
+
+    const signup = mode === "signup";
+
+    document.getElementById("authTitle").textContent =
+        signup ? "Créer un compte" : "Bienvenue sur Eductik";
+
+    document.getElementById("signupFields").style.display =
+        signup ? "block" : "none";
+
+    document.getElementById("signupName").required = signup;
+
+    document.getElementById("authSubmit").textContent =
+        signup ? "Créer mon compte" : "Se connecter";
+
+    document.getElementById("authSwitchText").textContent =
+        signup ? "Vous avez déjà un compte ?" : "Vous n'avez pas encore de compte ?";
+
+    document.getElementById("authSwitchButton").textContent =
+        signup ? "Se connecter" : "Créer un compte";
+
+    document.getElementById("authPassword").autocomplete =
+        signup ? "new-password" : "current-password";
+
+    hideMessage("authMessage");
+}
+
+document.getElementById("authSwitchButton").addEventListener("click", () => {
+    setAuthMode(authMode === "login" ? "signup" : "login");
+});
+
+document.querySelectorAll("[data-avatar]").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedAvatar = button.dataset.avatar;
+
+        document.querySelectorAll("[data-avatar]").forEach(option => {
+            option.classList.toggle("selected", option === button);
+        });
+    });
+});
+
+function openAuth(mode = "login") {
+    accountMenu.classList.remove("open");
+    setAuthMode(mode);
+    openModal(authModal);
+}
+
+/* =========================================
+   AUTHENTIFICATION : INSCRIPTION / CONNEXION
+========================================= */
+
+document.getElementById("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("authSubmit");
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+
+    button.disabled = true;
+    button.textContent = "Veuillez patienter...";
+
+    hideMessage("authMessage");
+
+    try {
+
+        if (authMode === "signup") {
+
+            const displayName =
+                document.getElementById("signupName").value.trim();
+
+            if (!displayName) {
+                throw new Error("Veuillez saisir votre nom et prénom.");
+            }
+
+            const { data, error } = await supabaseClient.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: {
+                        display_name: displayName,
+                        avatar_type: selectedAvatar
+                    }
+                }
+            });
+
+            if (error) throw error;
+
+            if (data.session) {
+                currentUser = data.user;
+                await loadCurrentProfile();
+                closeModal(authModal);
+                document.getElementById("authForm").reset();
+                await loadQuestions();
+                alert("Votre compte Eductik a été créé avec succès !");
+            } else {
+                showMessage(
+                    "authMessage",
+                    "Votre compte a été créé. Consultez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.",
+                    "success"
+                );
+            }
+
+        } else {
+
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
+
+            if (error) throw error;
+
+            currentUser = data.user;
+
+            await loadCurrentProfile();
+
+            closeModal(authModal);
+            document.getElementById("authForm").reset();
+
+            await loadQuestions();
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "authMessage",
+            error.message || "Une erreur est survenue. Veuillez réessayer."
+        );
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent =
+            authMode === "signup" ? "Créer mon compte" : "Se connecter";
+
+    }
+});
+
+/* =========================================
+   CHARGEMENT DU PROFIL
+========================================= */
+
+async function loadCurrentProfile() {
+
+    if (!currentUser) {
+        currentProfile = null;
+        updateAccountInterface();
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("id,display_name,role,avatar_type")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Erreur profil:", error);
+    }
+
+    currentProfile = data || {
+        id: currentUser.id,
+        display_name:
+            currentUser.user_metadata?.display_name || "Enseignant(e)",
+        avatar_type:
+            currentUser.user_metadata?.avatar_type || "enseignante"
+    };
+
+    updateAccountInterface();
+}
+
+function updateAccountInterface() {
+
+    const loggedIn = Boolean(currentUser);
+
+    if (!loggedIn) {
+        document.getElementById("accountTabIcon").textContent = "♙";
+        document.getElementById("accountTabText").textContent = "Mon compte";
+        document.getElementById("menuAvatar").textContent = "👤";
+        document.getElementById("menuName").textContent = "Visiteur";
+        document.getElementById("menuEmail").textContent = "";
+        return;
+    }
+
+    const name = currentProfile?.display_name || "Enseignant(e)";
+    const avatar = avatarEmoji(currentProfile?.avatar_type);
+
+    document.getElementById("accountTabIcon").textContent = avatar;
+    document.getElementById("accountTabText").textContent = "Mon espace";
+    document.getElementById("menuAvatar").textContent = avatar;
+    document.getElementById("menuName").textContent = name;
+    document.getElementById("menuEmail").textContent = currentUser.email || "";
+}
+
+/* =========================================
+   MENU COMPTE
+========================================= */
+
+accountTab.addEventListener("click", () => {
+
+    if (!currentUser) {
+        openAuth("login");
+        return;
+    }
+
+    accountMenu.classList.toggle("open");
+});
+
+document.addEventListener("click", event => {
+
+    if (
+        !accountMenu.contains(event.target) &&
+        !accountTab.contains(event.target)
+    ) {
+        accountMenu.classList.remove("open");
+    }
+
+});
+
+/* =========================================
+   DÉCONNEXION
+========================================= */
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+
+    const confirmed = confirm("Voulez-vous vraiment vous déconnecter ?");
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Impossible de se déconnecter.");
+        console.error(error);
+        return;
+    }
+
+    currentUser = null;
+    currentProfile = null;
+    onlyMyQuestions = false;
+
+    accountMenu.classList.remove("open");
+
+    updateAccountInterface();
+    updateMyQuestionsInterface();
+
+    await loadQuestions();
+
+});
+
+/* =========================================
+   MODIFICATION DU PROFIL
+========================================= */
+
+document.getElementById("editProfileButton").addEventListener("click", () => {
+
+    if (!currentUser || !currentProfile) return;
+
+    accountMenu.classList.remove("open");
+
+    document.getElementById("profileName").value =
+        currentProfile.display_name || "";
+
+    selectedProfileAvatar =
+        currentProfile.avatar_type || "enseignante";
+
+    document.querySelectorAll("[data-profile-avatar]").forEach(button => {
+        button.classList.toggle(
+            "selected",
+            button.dataset.profileAvatar === selectedProfileAvatar
+        );
+    });
+
+    hideMessage("profileMessage");
+    openModal(profileModal);
+
+});
+
+document.querySelectorAll("[data-profile-avatar]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedProfileAvatar = button.dataset.profileAvatar;
+
+        document.querySelectorAll("[data-profile-avatar]").forEach(option => {
+            option.classList.toggle("selected", option === button);
+        });
+
+    });
+
+});
+
+document.getElementById("profileForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const name = document.getElementById("profileName").value.trim();
+
+    if (!name) {
+        showMessage("profileMessage", "Veuillez saisir votre nom.");
+        return;
+    }
+
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Enregistrement...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .update({
+                display_name: name,
+                avatar_type: selectedProfileAvatar,
+                updated_at: new Date().toISOString()
+            })
+            .eq("id", currentUser.id)
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        currentProfile = data;
+
+        updateAccountInterface();
+
+        closeModal(profileModal);
+
+        await loadQuestions();
+
+        alert("Votre profil a été modifié avec succès.");
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "profileMessage",
+            error.message || "Impossible de modifier votre profil."
+        );
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Enregistrer les modifications";
+
+    }
+
+});
+
+/* =========================================
+   ACCÈS À MES QUESTIONS
+========================================= */
+
+document.getElementById("myQuestionsButton").addEventListener("click", () => {
+
+    if (!currentUser) return;
+
+    onlyMyQuestions = true;
+    accountMenu.classList.remove("open");
+
+    updateMyQuestionsInterface();
+    renderQuestions();
+
+    document.querySelector(".section-heading").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
+
+document.getElementById("showAllQuestions").addEventListener("click", () => {
+
+    onlyMyQuestions = false;
+
+    updateMyQuestionsInterface();
+    renderQuestions();
+
+});
+
+function updateMyQuestionsInterface() {
+
+    const bar = document.getElementById("myQuestionsBar");
+
+    bar.classList.toggle("visible", onlyMyQuestions);
+
+    document.getElementById("questionsHeading").textContent =
+        onlyMyQuestions ? "Mes questions" : "Questions récentes";
+
+}
+
+/* =========================================
+   CHARGEMENT DES DONNÉES SUPABASE
 ========================================= */
 
 async function loadQuestions() {
@@ -1367,52 +1960,144 @@ async function loadQuestions() {
         </div>
     `;
 
-    const { data, error } = await supabaseClient
-        .from("community_questions")
-        .select(`
-            *,
-            community_comments (*)
-        `)
-        .order("created_at", { ascending: false });
+    try {
 
-    if (error) {
-        console.error("Supabase error:", error);
+        const { data: questionData, error: questionError } =
+            await supabaseClient
+                .from("community_questions")
+                .select("*")
+                .order("created_at", { ascending: false });
+
+        if (questionError) throw questionError;
+
+        const questionRows = questionData || [];
+
+        const questionIds = questionRows.map(item => item.id);
+
+        let replyRows = [];
+        let likeRows = [];
+
+        if (questionIds.length) {
+
+            const { data: replies, error: repliesError } =
+                await supabaseClient
+                    .from("community_replies")
+                    .select("*")
+                    .in("question_id", questionIds)
+                    .order("created_at", { ascending: true });
+
+            if (repliesError) throw repliesError;
+
+            replyRows = replies || [];
+
+            const replyIds = replyRows.map(reply => reply.id);
+
+            if (replyIds.length) {
+
+                const { data: likes, error: likesError } =
+                    await supabaseClient
+                        .from("community_likes")
+                        .select("id,reply_id,user_id")
+                        .in("reply_id", replyIds);
+
+                if (likesError) throw likesError;
+
+                likeRows = likes || [];
+
+            }
+        }
+
+        const userIds = [
+            ...new Set([
+                ...questionRows.map(item => item.user_id),
+                ...replyRows.map(item => item.user_id)
+            ].filter(Boolean))
+        ];
+
+        let profiles = {};
+
+        if (userIds.length) {
+
+            const { data: profileRows, error: profilesError } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("id,display_name,avatar_type")
+                    .in("id", userIds);
+
+            if (profilesError) throw profilesError;
+
+            (profileRows || []).forEach(profile => {
+                profiles[profile.id] = profile;
+            });
+
+        }
+
+        questions = questionRows.map(question => {
+
+            const questionProfile = profiles[question.user_id];
+
+            const replies = replyRows
+                .filter(reply => reply.question_id === question.id)
+                .map(reply => {
+
+                    const profile = profiles[reply.user_id];
+
+                    const replyLikes = likeRows.filter(
+                        like => like.reply_id === reply.id
+                    );
+
+                    return {
+                        id: reply.id,
+                        userId: reply.user_id,
+                        author: profile?.display_name || "Enseignant(e)",
+                        avatar: avatarEmoji(profile?.avatar_type),
+                        text: reply.body || "",
+                        image: reply.image_url || "",
+                        date: formatDate(reply.created_at),
+                        likes: replyLikes.length,
+                        likedByMe: Boolean(
+                            currentUser &&
+                            replyLikes.some(like => like.user_id === currentUser.id)
+                        )
+                    };
+
+                });
+
+            return {
+                id: question.id,
+                userId: question.user_id,
+                author: questionProfile?.display_name || "Enseignant(e)",
+                avatar: avatarEmoji(questionProfile?.avatar_type),
+                title: question.title,
+                category: question.category || "Autre",
+                body: question.body,
+                date: formatDate(question.created_at),
+                comments: replies
+            };
+
+        });
+
+        renderQuestions();
+
+    } catch (error) {
+
+        console.error("Erreur chargement:", error);
 
         questionList.innerHTML = `
             <div class="empty-state">
                 <strong>Impossible de charger les questions</strong>
-                Vérifiez votre connexion et réessayez.
+                ${escapeHTML(error.message || "Vérifiez votre connexion et réessayez.")}
             </div>
         `;
 
         questionCount.textContent = "Erreur de chargement";
-        return;
+
     }
 
-    questions = (data || []).map(question => ({
-        id: question.id,
-        author: question.author,
-        title: question.title,
-        category: question.category,
-        body: question.body,
-        date: formatDate(question.created_at),
-        comments: (question.community_comments || [])
-            .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
-            .map(comment => ({
-                id: comment.id,
-                author: comment.author,
-                text: comment.body || "",
-                image: comment.image_url || "",
-                likes: comment.likes || 0
-            }))
-    }));
-
-    renderQuestions();
 }
 
-
 /* =========================================
-   RENDER QUESTIONS
+   AFFICHAGE DES QUESTIONS
 ========================================= */
 
 function renderQuestions() {
@@ -1425,6 +2110,10 @@ function renderQuestions() {
             selectedCategory === "Toutes" ||
             question.category === selectedCategory;
 
+        const matchesMine =
+            !onlyMyQuestions ||
+            (currentUser && question.userId === currentUser.id);
+
         const searchableText = [
             question.title,
             question.body,
@@ -1432,19 +2121,31 @@ function renderQuestions() {
             question.category
         ].join(" ").toLowerCase();
 
-        return matchesCategory && searchableText.includes(query);
+        return matchesCategory && matchesMine &&
+            searchableText.includes(query);
+
     });
 
     questionCount.textContent =
         `${filtered.length} question${filtered.length !== 1 ? "s" : ""}`;
 
     if (!filtered.length) {
+
         questionList.innerHTML = `
             <div class="empty-state">
-                <strong>Aucune question trouvée</strong>
-                Essayez un autre mot-clé ou choisissez une autre thématique.
+                <strong>${
+                    onlyMyQuestions
+                        ? "Vous n'avez pas encore publié de question"
+                        : "Aucune question trouvée"
+                }</strong>
+                ${
+                    onlyMyQuestions
+                        ? "Vos prochaines publications apparaîtront ici."
+                        : "Essayez un autre mot-clé ou choisissez une autre thématique."
+                }
             </div>
         `;
+
         return;
     }
 
@@ -1455,7 +2156,7 @@ function renderQuestions() {
             <div class="question-top">
 
                 <div class="avatar" aria-hidden="true">
-                    ${escapeHTML(initials(question.author))}
+                    ${question.avatar}
                 </div>
 
                 <div class="question-main">
@@ -1470,6 +2171,7 @@ function renderQuestions() {
                     </div>
 
                 </div>
+
             </div>
 
             <p class="question-text">
@@ -1486,9 +2188,7 @@ function renderQuestions() {
                     💬 ${question.comments.length} réponse(s)
                 </span>
 
-                <span class="meta">
-                    Communauté Eductik
-                </span>
+                <span class="meta">Communauté Eductik</span>
 
             </div>
 
@@ -1498,8 +2198,26 @@ function renderQuestions() {
 
                     <div class="comment">
 
-                        <strong>${escapeHTML(comment.author)}</strong>
-                        · ${escapeHTML(comment.text)}
+                        <div class="comment-header">
+
+                            <div class="comment-avatar">
+                                ${comment.avatar}
+                            </div>
+
+                            <div>
+                                <div class="comment-author">
+                                    ${escapeHTML(comment.author)}
+                                </div>
+                                <div class="comment-date">
+                                    ${escapeHTML(comment.date)}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        ${comment.text ? `
+                            <div>${escapeHTML(comment.text)}</div>
+                        ` : ""}
 
                         ${comment.image ? `
                             <img
@@ -1511,9 +2229,10 @@ function renderQuestions() {
                         ` : ""}
 
                         <button
-                            class="small-action"
+                            class="small-action ${comment.likedByMe ? "liked" : ""}"
                             data-like="${escapeHTML(comment.id)}"
                             type="button"
+                            aria-label="Aimer cette réponse"
                         >
                             ♥ ${comment.likes}
                         </button>
@@ -1522,8 +2241,7 @@ function renderQuestions() {
 
                 `).join("")}
 
-                <form class="reply-form"
-                    data-reply="${escapeHTML(question.id)}">
+                <form class="reply-form" data-reply="${escapeHTML(question.id)}">
 
                     <input
                         name="reply"
@@ -1566,125 +2284,106 @@ function renderQuestions() {
         </article>
 
     `).join("");
-}
 
+}
 
 /* =========================================
-   MODAL
+   OUVRIR FORMULAIRE QUESTION
 ========================================= */
 
-function openModal() {
+document.getElementById("askButton").addEventListener("click", () => {
 
-    previouslyFocusedElement = document.activeElement;
-
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-
-    document.body.classList.add("modal-open");
-
-    setTimeout(() => authorInput.focus(), 50);
-}
-
-function closeModal() {
-
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-
-    document.body.classList.remove("modal-open");
-
-    if (previouslyFocusedElement) {
-        previouslyFocusedElement.focus();
+    if (!currentUser) {
+        openAuth("login");
+        showMessage(
+            "authMessage",
+            "Connectez-vous pour pouvoir publier une question.",
+            "success"
+        );
+        return;
     }
-}
 
-document.getElementById("askButton")
-    .addEventListener("click", openModal);
-
-document.getElementById("closeModal")
-    .addEventListener("click", closeModal);
-
-modal.addEventListener("click", event => {
-    if (event.target === modal) closeModal();
-});
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && modal.classList.contains("open")) {
-        closeModal();
-    }
+    document.getElementById("questionForm").reset();
+    hideMessage("questionMessage");
+    openModal(questionModal);
 
 });
 
-
 /* =========================================
-   PUBLISH QUESTION
+   PUBLIER UNE QUESTION
 ========================================= */
 
-questionForm.addEventListener("submit", async event => {
+document.getElementById("questionForm").addEventListener("submit", async event => {
 
     event.preventDefault();
 
-    const author = document.getElementById("authorInput").value.trim();
+    if (!currentUser) {
+        closeModal(questionModal);
+        openAuth("login");
+        return;
+    }
+
     const title = document.getElementById("titleInput").value.trim();
     const category = document.getElementById("categoryInput").value;
     const body = document.getElementById("bodyInput").value.trim();
 
-    if (!author || !title || !body) {
-        questionForm.reportValidity();
-        return;
-    }
+    if (!title || !body) return;
 
-    const submitButton = questionForm.querySelector(
-        'button[type="submit"]'
-    );
+    const button = event.currentTarget.querySelector('button[type="submit"]');
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Publication...";
+    button.disabled = true;
+    button.textContent = "Publication...";
 
-    const { error } = await supabaseClient
-        .from("community_questions")
-        .insert([{
-            author,
-            title,
-            category,
-            body
-        }]);
+    try {
 
-    submitButton.disabled = false;
-    submitButton.textContent = "Publier la question";
+        const { error } = await supabaseClient
+            .from("community_questions")
+            .insert([{
+                user_id: currentUser.id,
+                title,
+                category,
+                body
+            }]);
 
-    if (error) {
+        if (error) throw error;
+
+        closeModal(questionModal);
+
+        onlyMyQuestions = false;
+        selectedCategory = "Toutes";
+        searchInput.value = "";
+
+        document.querySelectorAll(".filter").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.category === "Toutes"
+            );
+        });
+
+        updateMyQuestionsInterface();
+
+        await loadQuestions();
+
+    } catch (error) {
 
         console.error(error);
 
-        alert(
-            "Une erreur est survenue lors de la publication. " +
-            "Veuillez réessayer."
+        showMessage(
+            "questionMessage",
+            error.message || "Impossible de publier votre question."
         );
 
-        return;
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Publier la question";
+
     }
-
-    questionForm.reset();
-    closeModal();
-
-    selectedCategory = "Toutes";
-    searchInput.value = "";
-
-    document.querySelectorAll(".filter").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.category === "Toutes"
-        );
-    });
-
-    await loadQuestions();
 
 });
 
-
 /* =========================================
-   IMAGE UPLOAD
+   TÉLÉCHARGEMENT DES IMAGES
 ========================================= */
 
 async function uploadCommunityImage(file) {
@@ -1712,7 +2411,7 @@ async function uploadCommunityImage(file) {
             : "jpg";
 
     const fileName =
-        `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+        `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
 
     const { error } = await supabaseClient
         .storage
@@ -1730,11 +2429,11 @@ async function uploadCommunityImage(file) {
         .getPublicUrl(fileName);
 
     return data.publicUrl;
+
 }
 
-
 /* =========================================
-   REPLIES
+   PUBLIER UNE RÉPONSE
 ========================================= */
 
 questionList.addEventListener("submit", async event => {
@@ -1744,6 +2443,16 @@ questionList.addEventListener("submit", async event => {
     if (!form) return;
 
     event.preventDefault();
+
+    if (!currentUser) {
+        openAuth("login");
+        showMessage(
+            "authMessage",
+            "Connectez-vous pour pouvoir répondre aux questions.",
+            "success"
+        );
+        return;
+    }
 
     const questionId = form.dataset.reply;
     const data = new FormData(form);
@@ -1770,10 +2479,10 @@ questionList.addEventListener("submit", async event => {
         }
 
         const { error } = await supabaseClient
-            .from("community_comments")
+            .from("community_replies")
             .insert([{
                 question_id: questionId,
-                author: "Enseignant(e)",
+                user_id: currentUser.id,
                 body: text,
                 image_url: imageUrl
             }]);
@@ -1798,9 +2507,8 @@ questionList.addEventListener("submit", async event => {
 
 });
 
-
 /* =========================================
-   LIKES
+   AIMER / NE PLUS AIMER UNE RÉPONSE
 ========================================= */
 
 questionList.addEventListener("click", async event => {
@@ -1809,108 +2517,177 @@ questionList.addEventListener("click", async event => {
 
     if (!button) return;
 
-    const commentId = button.dataset.like;
+    if (!currentUser) {
+        openAuth("login");
+        showMessage(
+            "authMessage",
+            "Connectez-vous pour aimer une réponse.",
+            "success"
+        );
+        return;
+    }
+
+    const replyId = button.dataset.like;
 
     button.disabled = true;
 
-    const { data, error } = await supabaseClient
-        .from("community_comments")
-        .select("likes")
-        .eq("id", commentId)
-        .single();
+    try {
 
-    if (error) {
+        const { data: existingLike, error: selectError } =
+            await supabaseClient
+                .from("community_likes")
+                .select("id")
+                .eq("reply_id", replyId)
+                .eq("user_id", currentUser.id)
+                .maybeSingle();
+
+        if (selectError) throw selectError;
+
+        if (existingLike) {
+
+            const { error } = await supabaseClient
+                .from("community_likes")
+                .delete()
+                .eq("reply_id", replyId)
+                .eq("user_id", currentUser.id);
+
+            if (error) throw error;
+
+        } else {
+
+            const { error } = await supabaseClient
+                .from("community_likes")
+                .insert([{
+                    reply_id: replyId,
+                    user_id: currentUser.id
+                }]);
+
+            if (error) throw error;
+
+        }
+
+        await loadQuestions();
+
+    } catch (error) {
+
         console.error(error);
+
+        alert(
+            error.message ||
+            "Impossible de modifier votre réaction."
+        );
+
         button.disabled = false;
-        return;
+
     }
-
-    const { error: updateError } = await supabaseClient
-        .from("community_comments")
-        .update({
-            likes: (data.likes || 0) + 1
-        })
-        .eq("id", commentId);
-
-    if (updateError) {
-        console.error(updateError);
-        alert("Impossible d'ajouter votre réaction.");
-        button.disabled = false;
-        return;
-    }
-
-    await loadQuestions();
 
 });
 
-
 /* =========================================
-   FILTERS
+   FILTRES
 ========================================= */
 
-document.getElementById("filters")
-    .addEventListener("click", event => {
+document.getElementById("filters").addEventListener("click", event => {
 
-        const button = event.target.closest("[data-category]");
+    const button = event.target.closest("[data-category]");
 
-        if (!button) return;
+    if (!button) return;
 
-        selectedCategory = button.dataset.category;
+    selectedCategory = button.dataset.category;
+
+    document.querySelectorAll(".filter").forEach(item => {
+        item.classList.toggle("active", item === button);
+    });
+
+    renderQuestions();
+
+});
+
+/* =========================================
+   CATÉGORIES SIDEBAR
+========================================= */
+
+document.querySelectorAll("[data-side-category]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedCategory = button.dataset.sideCategory;
+        onlyMyQuestions = false;
+
+        updateMyQuestionsInterface();
 
         document.querySelectorAll(".filter").forEach(item => {
-            item.classList.toggle("active", item === button);
+            item.classList.toggle(
+                "active",
+                item.dataset.category === selectedCategory
+            );
         });
 
         renderQuestions();
 
-    });
-
-
-/* =========================================
-   SIDEBAR CATEGORIES
-========================================= */
-
-document.querySelectorAll("[data-side-category]")
-    .forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            selectedCategory = button.dataset.sideCategory;
-
-            document.querySelectorAll(".filter").forEach(item => {
-
-                item.classList.toggle(
-                    "active",
-                    item.dataset.category === selectedCategory
-                );
-
-            });
-
-            renderQuestions();
-
-            document.querySelector(".section-heading")
-                .scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
+        document.querySelector(".section-heading").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
 
     });
 
+});
 
 /* =========================================
-   SEARCH
+   RECHERCHE
 ========================================= */
 
 searchInput.addEventListener("input", renderQuestions);
 
-
 /* =========================================
-   INITIALIZATION
+   INITIALISATION
 ========================================= */
 
-loadQuestions();
+async function initializeCommunity() {
+
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+        console.error(error);
+    }
+
+    currentUser = data.session?.user || null;
+
+    if (currentUser) {
+        await loadCurrentProfile();
+    } else {
+        updateAccountInterface();
+    }
+
+    await loadQuestions();
+
+}
+
+/* =========================================
+   ÉCOUTER LES CHANGEMENTS DE SESSION
+========================================= */
+
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+
+    currentUser = session?.user || null;
+
+    if (currentUser) {
+        await loadCurrentProfile();
+    } else {
+        currentProfile = null;
+        updateAccountInterface();
+    }
+
+    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        await loadQuestions();
+    }
+
+});
+
+/* DÉMARRAGE */
+
+initializeCommunity();
 
 </script>
 
