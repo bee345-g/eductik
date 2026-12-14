@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fffaf5">
 
-<title>Communauté | Eductik</title>
+<title>Communauté | eductik</title>
 <meta name="description" content="Un espace d’échange et d’entraide entre enseignants de français.">
 
 <link rel="icon" href="logo.png.png" type="image/png">
@@ -1113,7 +1113,7 @@ main {padding:44px 0 70px}
 <header>
 <div class="container navbar">
 
-<a href="index.html" class="logo" aria-label="Eductik, accueil">
+<a href="index.html" class="logo" aria-label="eductik, accueil">
 <svg class="brand-mark" viewBox="0 0 100 100">
 <rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
 <circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
@@ -1147,7 +1147,7 @@ main {padding:44px 0 70px}
 <div class="container hero-content">
 
 <div class="hero-copy">
-<span class="eyebrow">Eductik · Communauté pédagogique</span>
+<span class="eyebrow">eductik · Communauté pédagogique</span>
 
 <h1>Une question ?<br>Échangeons ensemble.</h1>
 
@@ -1342,7 +1342,7 @@ Poser une question
 <div class="modal-panel">
 
 <div class="modal-header">
-<h2 id="authTitle">Bienvenue sur Eductik</h2>
+<h2 id="authTitle">Bienvenue sur eductik</h2>
 <button class="close-btn" type="button" data-close="authModal">×</button>
 </div>
 
@@ -1407,7 +1407,7 @@ Se connecter
 </div>
 
 <p class="form-note">
-En créant votre compte, vous pourrez participer aux échanges de la communauté Eductik.
+En créant votre compte, vous pourrez participer aux échanges de la communauté eductik.
 </p>
 
 </div>
@@ -1505,7 +1505,7 @@ Enregistrer les modifications
 </div>
 
 <div class="copyright">
-© 2026 Eductik — Tous droits réservés.
+© 2026 eductik — Tous droits réservés.
 </div>
 
 <script>
@@ -1632,7 +1632,7 @@ function setAuthMode(mode) {
     const signup = mode === "signup";
 
     document.getElementById("authTitle").textContent =
-        signup ? "Créer un compte" : "Bienvenue sur Eductik";
+        signup ? "Créer un compte" : "Bienvenue sur eductik";
 
     document.getElementById("signupFields").style.display =
         signup ? "block" : "none";
@@ -1720,7 +1720,7 @@ document.getElementById("authForm").addEventListener("submit", async event => {
                 closeModal(authModal);
                 document.getElementById("authForm").reset();
                 await loadQuestions();
-                alert("Votre compte Eductik a été créé avec succès !");
+                alert("Votre compte eductik a été créé avec succès !");
             } else {
                 showMessage(
                     "authMessage",
@@ -2263,7 +2263,7 @@ function renderQuestions() {
                     💬 ${question.comments.length} réponse(s)
                 </span>
 
-                <span class="meta">Communauté Eductik</span>
+                <span class="meta">Communauté eductik</span>
 
             </div>
 
