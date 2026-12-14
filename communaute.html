@@ -1105,6 +1105,113 @@ main {padding:44px 0 70px}
     height:21px;
     flex-shrink:0;
 }
+ /* EDUCTIK — NAVBAR PROFILE */
+
+.nav-account {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.nav-account-btn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(16,47,74,.15);
+    border-radius: 50%;
+    background: #fffaf5;
+    color: #102f4a;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.nav-account-btn svg {
+    width: 23px;
+    height: 23px;
+}
+
+.nav-account-btn:hover {
+    background: #102f4a;
+    color: white;
+    border-color: #ff7417;
+    transform: translateY(-2px);
+}
+
+.account-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 245px;
+    padding: 12px;
+    background: white;
+    border: 1px solid rgba(16,47,74,.08);
+    border-radius: 17px;
+    box-shadow: 0 12px 35px rgba(16,47,74,.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .25s ease;
+    z-index: 9999;
+}
+
+.account-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.account-menu-header {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px;
+    margin-bottom: 8px;
+    background: #fff4e9;
+    border-radius: 12px;
+}
+
+.account-menu-header strong {
+    color: #102f4a;
+    font-size: 15px;
+}
+
+.account-menu-header span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.account-menu button {
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #102f4a;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.account-menu button:hover {
+    background: #fff4e9;
+    color: #ff7417;
+}
+
+@media(max-width:800px) {
+    .nav-account {
+        margin-left: 5px;
+    }
+
+    .account-menu {
+        right: 0;
+        width: 225px;
+    }
+} 
 </style>
 </head>
 
@@ -1131,11 +1238,37 @@ main {padding:44px 0 70px}
 </a>
 
 <nav class="nav-links" aria-label="Navigation principale">
-<a href="index.html">Accueil</a>
-<a href="niveaux.html">Niveaux</a>
-<a href="ressources.html">Ressources</a>
-<a href="communaute.html" class="active" aria-current="page">Communauté</a>
-<a href="index.html#apropos" class="nav-button">À propos</a>
+    <a href="index.html">Accueil</a>
+    <a href="niveaux.html">Niveaux</a>
+    <a href="ressources.html">Ressources</a>
+    <a href="communaute.html" class="active" aria-current="page">Communauté</a>
+    <a href="index.html#apropos" class="nav-button">À propos</a>
+
+    <!-- COMPTE EDUCTIK -->
+    <div class="nav-account">
+        <button class="nav-account-btn" id="accountTab"
+                type="button" aria-label="Mon profil">
+            <svg viewBox="0 0 24 24" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="8" r="4"
+                        stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4 21C4 16.8 7.4 14 12 14C16.6 14 20 16.8 20 21"
+                      stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round"/>
+            </svg>
+        </button>
+
+        <div class="account-menu" id="accountMenu">
+            <div class="account-menu-header">
+                <strong>Mon profil</strong>
+                <span id="accountUserName">Bienvenue sur eductik</span>
+            </div>
+
+            <button type="button" id="myQuestionsBtn">Mes questions</button>
+            <button type="button" id="editProfileBtn">Modifier mon profil</button>
+            <button type="button" id="logoutBtn">Se déconnecter</button>
+        </div>
+    </div>
 </nav>
 
 </div>
@@ -1803,78 +1936,130 @@ function updateAccountInterface() {
 
     const loggedIn = Boolean(currentUser);
 
+    const accountTab = document.getElementById("accountTab");
+    const accountUserName = document.getElementById("accountUserName");
+    const accountMenu = document.getElementById("accountMenu");
+
+    if (!accountTab) return;
+
     if (!loggedIn) {
-        document.getElementById("accountTabIcon").textContent = "♙";
-        document.getElementById("accountTabText").textContent = "Se connecter";
-        document.getElementById("menuAvatar").textContent = "👤";
-        document.getElementById("menuName").textContent = "Visiteur";
-        document.getElementById("menuEmail").textContent = "";
-        return;
+
+        accountTab.setAttribute("aria-label", "Se connecter");
+
+        if (accountUserName) {
+            accountUserName.textContent = "Bienvenue sur eductik";
+        }
+
+        if (accountMenu) {
+            accountMenu.innerHTML = `
+                <div class="account-menu-header">
+                    <strong>Bienvenue sur eductik</strong>
+                    <span>Connectez-vous pour participer à la communauté.</span>
+                </div>
+
+                <button type="button" id="loginMenuBtn">
+                    Se connecter
+                </button>
+
+                <button type="button" id="signupMenuBtn">
+                    Créer un compte
+                </button>
+            `;
+        }
+
+    } else {
+
+        const name = currentProfile?.display_name || "Enseignant(e)";
+
+        accountTab.setAttribute("aria-label", "Mon profil");
+
+        if (accountUserName) {
+            accountUserName.textContent = name;
+        }
+
+        if (accountMenu) {
+            accountMenu.innerHTML = `
+                <div class="account-menu-header">
+                    <strong>Mon profil</strong>
+                    <span>${name}</span>
+                </div>
+
+                <button type="button" id="myQuestionsBtn">
+                    Mes questions
+                </button>
+
+                <button type="button" id="editProfileBtn">
+                    Modifier mon profil
+                </button>
+
+                <button type="button" id="logoutBtn">
+                    Se déconnecter
+                </button>
+            `;
+        }
     }
-
-    const name = currentProfile?.display_name || "Enseignant(e)";
-    const avatar = avatarEmoji(currentProfile?.avatar_type);
-
-    document.getElementById("accountTabIcon").textContent = avatar;
-    document.getElementById("accountTabText").textContent = "mon espace";
-    document.getElementById("menuAvatar").textContent = avatar;
-    document.getElementById("menuName").textContent = name;
-    document.getElementById("menuEmail").textContent = currentUser.email || "";
 }
 
 /* =========================================
    MENU COMPTE
 ========================================= */
 
-accountTab.addEventListener("click", () => {
+/* =========================================
+   EDUCTIK — MENU PROFIL
+========================================= */
+
+accountTab.addEventListener("click", (event) => {
+
+    event.stopPropagation();
 
     if (!currentUser) {
         openAuth("login");
         return;
     }
 
-    accountMenu.classList.toggle("open");
+    accountMenu.classList.toggle("active");
 });
 
-document.addEventListener("click", event => {
-
-    if (
-        !accountMenu.contains(event.target) &&
-        !accountTab.contains(event.target)
-    ) {
-        accountMenu.classList.remove("open");
-    }
-
+accountMenu.addEventListener("click", (event) => {
+    event.stopPropagation();
 });
 
+document.addEventListener("click", () => {
+    accountMenu.classList.remove("active");
+});
 /* =========================================
-   DÉCONNEXION
+   DÉCONNEXION EDUCTIK
 ========================================= */
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
+document.addEventListener("click", async (event) => {
 
-    const confirmed = confirm("Voulez-vous vraiment vous déconnecter ?");
+    if (event.target.closest("#logoutBtn")) {
 
-    if (!confirmed) return;
+        const confirmed = confirm(
+            "Voulez-vous vraiment vous déconnecter ?"
+        );
 
-    const { error } = await supabaseClient.auth.signOut();
+        if (!confirmed) return;
 
-    if (error) {
-        alert("Impossible de se déconnecter.");
-        console.error(error);
-        return;
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            alert("Impossible de se déconnecter.");
+            console.error(error);
+            return;
+        }
+
+        currentUser = null;
+        currentProfile = null;
+        onlyMyQuestions = false;
+
+        accountMenu.classList.remove("active");
+
+        updateAccountInterface();
+        updateMyQuestionsInterface();
+
+        await loadQuestions();
     }
-
-    currentUser = null;
-    currentProfile = null;
-    onlyMyQuestions = false;
-
-    accountMenu.classList.remove("open");
-
-    updateAccountInterface();
-    updateMyQuestionsInterface();
-
-    await loadQuestions();
 
 });
 
