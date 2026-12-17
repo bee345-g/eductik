@@ -1,14 +1,13 @@
-```javascript
 // ========================================
 // EDUCTIK — FEEDBACK + SUPABASE
 // ========================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
 
     const SUPABASE_URL = "https://gxztteylmztlxikhrhwo.supabase.co";
     const SUPABASE_KEY = "sb_publishable_sDtCL2dhLqT8iZzAkhjegg_K2p7Kz_d";
 
-    // منع إنشاء Feedback أكثر من مرة
+    // Prevent duplicate widget
     if (document.querySelector(".feedback-tab")) return;
 
     // ========================================
@@ -32,52 +31,34 @@ document.addEventListener("DOMContentLoaded", () => {
     widget.className = "feedback-widget";
     widget.setAttribute("aria-label", "Feedback Eductik");
 
-    widget.innerHTML = `
-        <div class="feedback-widget-header">
-            <button
-                type="button"
-                class="feedback-close"
-                aria-label="Fermer"
-            >×</button>
-        </div>
+    widget.innerHTML =
+        '<div class="feedback-widget-header">' +
+            '<button type="button" class="feedback-close" aria-label="Fermer">×</button>' +
+        '</div>' +
 
-        <p class="feedback-intro">
-            Un retour, un bug, une idée ?
-            C'est toi qui fais grandir eductik.
-        </p>
+        '<p class="feedback-intro">' +
+            'Un retour, un bug, une idée ? C\'est toi qui fais grandir eductik.' +
+        '</p>' +
 
-        <form class="feedback-form">
+        '<form class="feedback-form">' +
 
-            <div class="feedback-field">
+            '<div class="feedback-field">' +
+                '<label for="feedback-message">Votre message</label>' +
 
-                <label for="feedback-message">
-                    Votre message
-                </label>
+                '<textarea ' +
+                    'id="feedback-message" ' +
+                    'name="message" ' +
+                    'placeholder="Partagez tes retours ici" ' +
+                    'minlength="5" ' +
+                    'required>' +
+                '</textarea>' +
+            '</div>' +
 
-                <textarea
-                    id="feedback-message"
-                    name="message"
-                    placeholder="Partagez tes retours ici"
-                    minlength="5"
-                    required
-                ></textarea>
+            '<button type="submit" class="feedback-submit">Envoi</button>' +
 
-            </div>
+            '<p class="feedback-status" role="status" aria-live="polite"></p>' +
 
-            <button
-                type="submit"
-                class="feedback-submit"
-            >
-                Envoi
-            </button>
-
-            <p class="feedback-status"
-               role="status"
-               aria-live="polite">
-            </p>
-
-        </form>
-    `;
+        '</form>';
 
     document.body.appendChild(tab);
     document.body.appendChild(widget);
@@ -107,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tab.setAttribute("aria-expanded", "false");
     }
 
-    tab.addEventListener("click", () => {
+    tab.addEventListener("click", function () {
 
         if (widget.classList.contains("active")) {
             closeWidget();
@@ -119,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     closeBtn.addEventListener("click", closeWidget);
 
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             closeWidget();
         }
@@ -129,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // SEND FEEDBACK TO SUPABASE
     // ========================================
 
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -150,13 +131,13 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const response = await fetch(
-                `${SUPABASE_URL}/rest/v1/feedback`,
+                SUPABASE_URL + "/rest/v1/feedback",
                 {
                     method: "POST",
 
                     headers: {
                         "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Authorization": "Bearer " + SUPABASE_KEY,
                         "Content-Type": "application/json",
                         "Prefer": "return=minimal"
                     },
@@ -169,8 +150,13 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             if (!response.ok) {
-                const error = await response.json().catch(() => ({}));
+
+                const error = await response.json().catch(function () {
+                    return {};
+                });
+
                 throw new Error(error.message || "Erreur Supabase");
+
             }
 
             status.textContent =
@@ -180,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             textarea.value = "";
 
-            setTimeout(() => {
+            setTimeout(function () {
                 closeWidget();
                 status.textContent = "";
             }, 2500);
@@ -204,4 +190,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
-```
