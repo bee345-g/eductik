@@ -28,9 +28,7 @@
 
   widget.innerHTML = `
     <div class="feedback-widget-header">
-
-      <h3>Votre avis compte !</h3>
-
+    
       <button
         type="button"
         class="feedback-close"
