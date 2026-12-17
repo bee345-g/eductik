@@ -1,1 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
+    <title>Gestion des retours | Eductik</title>
+
+    <link rel="stylesheet" href="feedback-admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="feedback-admin.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="brand">eductik<span>.</span></a>
+
+        <div class="header-actions">
+            <a href="admin.html" class="back-link">Administration</a>
+            <button id="logoutBtn" class="logout-btn" hidden>Déconnexion</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow">ESPACE ADMINISTRATEUR</span>
+                <h1>Les retours de la communauté</h1>
+                <p>Consultez les messages et les suggestions envoyés par les visiteurs d'Eductik.</p>
+            </div>
+        </section>
+
+        <div id="statusMessage" class="status-message">
+            Chargement...
+        </div>
+
+        <section id="dashboard" hidden>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span class="stat-icon">✉</span>
+                    <div>
+                        <p>Total des messages</p>
+                        <strong id="totalCount">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card unread-stat">
+                    <span class="stat-icon">●</span>
+                    <div>
+                        <p>Non lus</p>
+                        <strong id="unreadCount">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card read-stat">
+                    <span class="stat-icon">✓</span>
+                    <div>
+                        <p>Messages lus</p>
+                        <strong id="readCount">0</strong>
+                    </div>
+                </article>
+
+            </div>
+
+            <section class="messages-section">
+
+                <div class="messages-heading">
+                    <div>
+                        <h2>Boîte de réception</h2>
+                        <p>Les messages reçus depuis le formulaire Feedback.</p>
+                    </div>
+
+                    <button id="refreshBtn" class="refresh-btn">
+                        ↻ Actualiser
+                    </button>
+                </div>
+
+                <nav class="filters">
+                    <button class="filter-btn active" data-filter="all">
+                        Tous
+                    </button>
+
+                    <button class="filter-btn" data-filter="unread">
+                        Non lus
+                    </button>
+
+                    <button class="filter-btn" data-filter="read">
+                        Lus
+                    </button>
+                </nav>
+
+                <div id="feedbackList" class="feedback-list"></div>
+
+            </section>
+
+        </section>
+
+        <section id="loginRequired" class="login-required" hidden>
+            <div class="login-icon">🔐</div>
+            <h2>Connexion administrateur requise</h2>
+            <p>Connectez-vous d'abord à votre espace d'administration Eductik.</p>
+            <a href="admin.html" class="login-link">Accéder à l'administration</a>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Eductik — Toutes vos ressources, un seul lieu.
+    </footer>
+
+</body>
+</html>
