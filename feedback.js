@@ -1,81 +1,33 @@
+```javascript
 /* =====================================
    EDUCTIK — FEEDBACK SYSTEM
 ===================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initFeedback() {
 
-  // Prevent duplicate initialization
-  if (document.getElementById("feedbackWidget")) return;
-
-  // Create Feedback interface
-  document.body.insertAdjacentHTML("beforeend", `
-
-    <button
-      id="feedbackOpen"
-      class="feedback-tab"
-      type="button"
-      aria-label="Donner votre avis">
-      Feedback
-    </button>
-
-    <aside
-      class="feedback-widget"
-      id="feedbackWidget"
-      aria-label="Feedback Eductik"
-      aria-hidden="true">
-
-      <div class="feedback-widget-header">
-
-        <h3>Votre avis compte !</h3>
-
-        <button
-          id="feedbackClose"
-          class="feedback-close"
-          type="button"
-          aria-label="Fermer">
-          &times;
-        </button>
-
-      </div>
-
-      <p>
-        Un retour, un bug, une idée ?
-        C'est toi qui fais grandir Eductik !
-      </p>
-
-      <form id="feedbackForm">
-
-        <div class="feedback-field">
-
-          <label for="feedbackMessage">
-            Votre message
-          </label>
-
-          <textarea
-            id="feedbackMessage"
-            placeholder="Écrivez votre retour ici..."
-            minlength="5"
-            required></textarea>
-
-        </div>
-
-        <button
-          type="submit"
-          class="feedback-submit">
-          Envoyer mon retour
-        </button>
-
-      </form>
-
-    </aside>
-
-  `);
-
-  const button = document.getElementById("feedbackOpen");
   const widget = document.getElementById("feedbackWidget");
   const close = document.getElementById("feedbackClose");
   const form = document.getElementById("feedbackForm");
   const messageField = document.getElementById("feedbackMessage");
+
+  let button = document.getElementById("feedbackOpen");
+
+  // Create the button if it does not exist
+  if (!button) {
+    button = document.createElement("button");
+    button.id = "feedbackOpen";
+    button.className = "feedback-tab";
+    button.type = "button";
+    button.textContent = "Feedback";
+    button.setAttribute("aria-label", "Donner votre avis");
+    document.body.appendChild(button);
+  }
+
+  // Check that the widget exists
+  if (!widget) {
+    console.error("Eductik Feedback: feedbackWidget introuvable.");
+    return;
+  }
 
   function openFeedback() {
     widget.classList.add("active");
@@ -93,39 +45,33 @@ document.addEventListener("DOMContentLoaded", () => {
       : openFeedback();
   });
 
-  close.addEventListener("click", closeFeedback);
+  if (close) {
+    close.addEventListener("click", closeFeedback);
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeFeedback();
   });
 
-  form.addEventListener("submit", async (event) => {
+  if (form && messageField) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-    event.preventDefault();
+      const message = messageField.value.trim();
 
-    const message = messageField.value.trim();
-    const submitButton = form.querySelector(".feedback-submit");
+      if (message.length < 5) {
+        alert("Veuillez écrire un message d'au moins 5 caractères.");
+        return;
+      }
 
-    if (message.length < 5) {
-      alert("Veuillez écrire un message d'au moins 5 caractères.");
-      return;
-    }
+      alert("Le service d'envoi sera configuré prochainement.");
+    });
+  }
+}
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Envoi en cours...";
-
-    try {
-
-      // Service d'envoi à configurer
-      alert("Le service d'envoi doit encore être configuré.");
-
-    } finally {
-
-      submitButton.disabled = false;
-      submitButton.textContent = "Envoyer mon retour";
-
-    }
-
-  });
-
-});
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initFeedback);
+} else {
+  initFeedback();
+}
+```
