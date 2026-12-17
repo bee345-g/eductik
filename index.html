@@ -413,7 +413,23 @@ header {
   border-radius: 18px;
   object-fit: contain;
 }
+    /* EDUCTIK — Leyla Floating Animation */
 
+.about-teacher-image {
+  animation: leylaFloat 4s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+@keyframes leylaFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
   /* FLOATING 3D EDUCATIONAL ICONS */
 
 .floating-icon {
@@ -972,23 +988,6 @@ footer {
   }
 
   .feedback-heading h2 { font-size: 22px; }
-}
-  /* EDUCTIK — Leyla Floating Animation */
-
-.about-teacher-image {
-  animation: leylaFloat 4s ease-in-out infinite;
-  transform-origin: center bottom;
-  will-change: transform;
-}
-
-@keyframes leylaFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-12px) rotate(1deg);
-  }
 }
 </style>
 </head>
