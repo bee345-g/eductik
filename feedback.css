@@ -211,3 +211,50 @@
 .feedback-close {
   margin-left: auto;
 }
+/* COMPACT FEEDBACK POPUP */
+
+.feedback-widget {
+  width: min(310px, calc(100vw - 30px));
+  padding: 19px;
+  border-radius: 17px;
+  bottom: 20px;
+  left: 20px;
+}
+
+.feedback-widget-header {
+  margin-bottom: 7px;
+}
+
+.feedback-widget-header .feedback-close {
+  width: 29px;
+  height: 29px;
+  font-size: 20px;
+}
+
+.feedback-intro {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 13px;
+  font-weight: 800;
+}
+
+.feedback-field textarea {
+  min-height: 95px;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.feedback-submit {
+  padding: 10px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+@media (max-width: 480px) {
+  .feedback-widget {
+    width: calc(100vw - 30px);
+    left: 15px;
+    bottom: 15px;
+    padding: 17px;
+  }
+}
