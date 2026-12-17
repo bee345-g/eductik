@@ -305,36 +305,17 @@ header {
   height: 54px;
   flex-shrink: 0;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 18px;
-  background: linear-gradient(145deg, #ffffff, #fff0df);
-  box-shadow:
-    0 9px 22px rgba(16,47,74,.14),
-    inset 0 2px 5px rgba(255,255,255,.95);
-  overflow: visible;
-}
-
-.visual-item .emoji::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 14px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.8),
-    transparent 65%
-  );
-  pointer-events: none;
+  border-radius: 15px;
+  background: #fffaf5;
+  border: 1px solid rgba(16,47,74,.10);
+  box-shadow: 0 4px 12px rgba(16,47,74,.07);
 }
 
 .visual-item .emoji svg {
-  position: relative;
-  z-index: 1;
   display: block;
-  width: 46px;
-  height: 46px;
-  overflow: visible;
-  filter: drop-shadow(0 4px 3px rgba(16,47,74,.2));
+  width: 38px;
+  height: 38px;
+  filter: none;
 }
 
 .visual-item strong {
@@ -443,22 +424,18 @@ header {
   height: 58px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 18px;
-  background: linear-gradient(145deg, #ffffff, #fff0df);
-  box-shadow:
-    0 9px 22px rgba(16,47,74,.14),
-    inset 0 2px 5px rgba(255,255,255,.95);
+  border: 1px solid rgba(16,47,74,.10);
+  border-radius: 16px;
+  background: #fffaf5;
+  box-shadow: 0 5px 14px rgba(16,47,74,.08);
   animation: iconOrbit 4s ease-in-out infinite;
   pointer-events: none;
 }
 
 .floating-icon svg {
+  width: 37px;
+  height: 37px;
   display: block;
-  width: 39px;
-  height: 39px;
-  overflow: visible;
-  filter: drop-shadow(0 4px 3px rgba(16,47,74,.2));
 }
 .icon-eiffel {
   top: 5%;
@@ -996,6 +973,23 @@ footer {
 
   .feedback-heading h2 { font-size: 22px; }
 }
+  /* EDUCTIK — Leyla Floating Animation */
+
+.about-teacher-image {
+  animation: leylaFloat 4s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+@keyframes leylaFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
 </style>
 </head>
 
@@ -1269,127 +1263,62 @@ footer {
 
 <!-- Eiffel Tower -->
 <div class="floating-icon icon-eiffel" aria-hidden="true">
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="eiffelGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#315c7c"/>
-        <stop offset="100%" stop-color="#102f4a"/>
-      </linearGradient>
-    </defs>
-    <path d="M32 5 L27 23 L19 43 L12 55 H52 L45 43 L37 23 Z"
-      fill="url(#eiffelGrad)" stroke="#102f4a" stroke-width="1.5"/>
-    <path d="M32 5 L32 55 M25 29 H39 M20 43 H44 M15 52 H49"
-      fill="none" stroke="#ffd6a3" stroke-width="2" stroke-linecap="round"/>
-    <path d="M27 23 H37 L32 17 Z" fill="#ff7417"/>
-    <path d="M25 55 L32 43 L39 55" fill="none" stroke="#ff7417" stroke-width="2.5"/>
-    <path d="M29 9 L32 5 L30 22" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".8"/>
+  <svg viewBox="0 0 48 48" fill="none">
+    <path d="M4 12C11 9 18 11 24 15V39C18 35 11 33 4 36V12Z"
+      stroke="#102f4a" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M44 12C37 9 30 11 24 15V39C30 35 37 33 44 36V12Z"
+      stroke="#ff7417" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M24 15V39" stroke="#102f4a" stroke-width="2"/>
   </svg>
 </div>
 
-<!-- Books -->
 <div class="floating-icon icon-books" aria-hidden="true">
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="bookBlue" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#47799b"/>
-        <stop offset="100%" stop-color="#102f4a"/>
-      </linearGradient>
-      <linearGradient id="bookOrange" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffad60"/>
-        <stop offset="100%" stop-color="#ff7417"/>
-      </linearGradient>
-    </defs>
-    <path d="M8 17 Q20 12 31 20 V48 Q19 41 8 46 Z"
-      fill="url(#bookBlue)" stroke="#102f4a" stroke-width="1.5"/>
-    <path d="M56 17 Q44 12 33 20 V48 Q45 41 56 46 Z"
-      fill="url(#bookOrange)" stroke="#e66a15" stroke-width="1.5"/>
-    <path d="M31 20 Q32 17 33 20 V48 Q32 46 31 48 Z" fill="#fffaf5"/>
-    <path d="M13 23 Q21 20 27 24 M13 29 Q21 26 27 30 M37 24 Q45 20 51 23 M37 30 Q45 26 51 29"
-      fill="none" stroke="#fffaf5" stroke-width="2" stroke-linecap="round"/>
-    <path d="M8 17 Q20 12 31 20 M33 20 Q44 12 56 17"
-      fill="none" stroke="#ffffff" stroke-width="2" opacity=".8"/>
+  <svg viewBox="0 0 48 48" fill="none">
+    <path d="M8 10H19C22 10 24 12 24 15V39C22 36 19 35 8 35V10Z"
+      stroke="#102f4a" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M40 10H29C26 10 24 12 24 15V39C26 36 29 35 40 35V10Z"
+      stroke="#ff7417" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M12 17H19M12 23H19M29 17H36M29 23H36"
+      stroke="#102f4a" stroke-width="1.8" stroke-linecap="round"/>
   </svg>
 </div>
 
-<!-- French Flag -->
 <div class="floating-icon icon-france" aria-hidden="true">
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <clipPath id="flagClip">
-        <circle cx="32" cy="32" r="24"/>
-      </clipPath>
-      <linearGradient id="flagShine" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="32" r="25" fill="#ffffff" stroke="#e8e8e8" stroke-width="1.5"/>
-    <g clip-path="url(#flagClip)">
-      <path d="M8 8 H24 V56 H8 Z" fill="#173f8a"/>
-      <path d="M24 8 H40 V56 H24 Z" fill="#ffffff"/>
-      <path d="M40 8 H56 V56 H40 Z" fill="#ed2939"/>
-      <path d="M8 8 Q32 0 56 8 V27 Q32 19 8 27 Z" fill="url(#flagShine)"/>
-    </g>
-    <path d="M14 19 Q32 9 50 19" fill="none" stroke="#ffffff" stroke-width="2" opacity=".7"/>
+  <svg viewBox="0 0 48 48">
+    <rect x="7" y="12" width="11" height="24" rx="2" fill="#244c91"/>
+    <rect x="18" y="12" width="12" height="24" fill="#ffffff" stroke="#e5e5e5"/>
+    <rect x="30" y="12" width="11" height="24" rx="2" fill="#ed2939"/>
   </svg>
 </div>
 
-<!-- Student / Graduation -->
 <div class="floating-icon icon-student" aria-hidden="true">
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#47799b"/>
-        <stop offset="100%" stop-color="#102f4a"/>
-      </linearGradient>
-    </defs>
-    <path d="M7 25 L32 12 L57 25 L32 38 Z"
-      fill="url(#capGrad)" stroke="#102f4a" stroke-width="1.5"/>
-    <path d="M17 31 V42 Q32 53 47 42 V31 L32 39 Z"
-      fill="#315c7c" stroke="#102f4a" stroke-width="1.5"/>
-    <path d="M55 25 V42" stroke="#ff7417" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="55" cy="44" r="3" fill="#ff7417"/>
-    <path d="M19 25 L32 18 L45 25" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".6"/>
+  <svg viewBox="0 0 48 48" fill="none">
+    <path d="M5 18L24 8L43 18L24 28L5 18Z"
+      stroke="#102f4a" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M13 23V32C19 38 29 38 35 32V23"
+      stroke="#102f4a" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M42 19V31" stroke="#ff7417" stroke-width="2.5" stroke-linecap="round"/>
   </svg>
 </div>
 
-<!-- Pencil -->
 <div class="floating-icon icon-pencil" aria-hidden="true">
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="pencilGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffc078"/>
-        <stop offset="100%" stop-color="#ff7417"/>
-      </linearGradient>
-    </defs>
-    <g transform="rotate(-42 32 32)">
-      <rect x="25" y="9" width="14" height="39" rx="3" fill="url(#pencilGrad)" stroke="#d95c0b" stroke-width="1.5"/>
-      <path d="M25 14 H39" stroke="#fffaf5" stroke-width="2" opacity=".8"/>
-      <path d="M25 48 L32 59 L39 48 Z" fill="#f2d1a5" stroke="#c99d70" stroke-width="1"/>
-      <path d="M29 54 L32 59 L35 54 Z" fill="#102f4a"/>
-      <rect x="25" y="9" width="14" height="6" rx="2" fill="#102f4a"/>
-    </g>
+  <svg viewBox="0 0 48 48" fill="none">
+    <path d="M11 34L30 15L36 21L17 40L9 42L11 34Z"
+      stroke="#ff7417" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M27 18L33 24M11 34L17 40"
+      stroke="#102f4a" stroke-width="2"/>
   </svg>
 </div>
 
-<!-- Languages -->
 <div class="floating-icon icon-language" aria-hidden="true">
-  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="letterGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#47799b"/>
-        <stop offset="100%" stop-color="#102f4a"/>
-      </linearGradient>
-    </defs>
-    <text x="7" y="43" font-size="34" font-weight="bold" fill="url(#letterGrad)">A</text>
-    <text x="34" y="27" font-size="20" font-weight="bold" fill="#ff7417">é</text>
-    <text x="35" y="52" font-size="18" font-weight="bold" fill="#102f4a">文</text>
-    <path d="M12 13 Q25 5 43 12" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+  <svg viewBox="0 0 48 48" fill="none">
+    <path d="M7 35L17 11L27 35M11 27H23"
+      stroke="#102f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 17H41M35 12V17M30 24C33 29 37 32 42 34"
+      stroke="#ff7417" stroke-width="2.2" stroke-linecap="round"/>
   </svg>
 </div>
-
-    </div>
-
+      
     <div class="about-content">
 
       <span class="eyebrow">À propos de nous</span>
