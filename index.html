@@ -621,24 +621,28 @@ footer {
 }
 
 /* =====================================
-   EDUCTIK — COMPACT FEEDBACK WIDGET
+   EDUCTIK — FEEDBACK WIDGET
+   ACCUEIL — SIDE PANEL
 ===================================== */
 
 /* FEEDBACK BUTTON */
 
 .feedback-tab {
   position: fixed;
-  z-index: 9998;
-  bottom: 25px;
-  left: 25px;
+  z-index: 10001;
+  top: 50%;
+  right: 0;
+  left: auto;
+  bottom: auto;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 11px 20px;
+  padding: 16px 12px;
+
   border: 1px solid rgba(16,47,74,.12);
-  border-radius: 30px;
+  border-radius: 12px 0 0 12px;
 
   background: var(--navy);
   color: white;
@@ -647,29 +651,38 @@ footer {
   font-size: 13px;
   font-weight: 700;
 
+  writing-mode: vertical-rl;
+
   cursor: pointer;
+
   box-shadow: 0 5px 18px rgba(16,47,74,.16);
 
-  transition: .25s;
+  transform: translateY(-50%);
+  transition: background .25s, padding .25s, transform .25s;
 }
 
 .feedback-tab:hover {
   background: var(--orange);
-  transform: translateY(-3px);
+  padding-right: 16px;
+  transform: translateY(-50%);
 }
 
 
-/* FEEDBACK POPUP */
+/* FEEDBACK SIDE PANEL */
 
 .feedback-widget {
   position: fixed;
-  z-index: 9999;
+  z-index: 10000;
 
-  bottom: 82px;
-  left: 25px;
+  top: 50%;
+  right: 58px;
+  left: auto;
+  bottom: auto;
 
   width: 360px;
-  max-width: calc(100vw - 35px);
+  max-width: calc(100vw - 75px);
+  max-height: 85vh;
+  overflow-y: auto;
 
   padding: 25px 23px 20px;
 
@@ -684,20 +697,25 @@ footer {
   visibility: hidden;
   pointer-events: none;
 
-  transform: translateY(12px) scale(.98);
-  transform-origin: bottom left;
+  transform: translate(25px, -50%);
 
-  transition: opacity .25s, transform .25s, visibility .25s;
+  transform-origin: right center;
+
+  transition:
+    opacity .3s ease,
+    transform .3s ease,
+    visibility .3s;
 }
 
-/* OPEN */
+
+/* OPEN PANEL */
 
 .feedback-widget.active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 
-  transform: translateY(0) scale(1);
+  transform: translate(0, -50%);
 }
 
 
@@ -705,8 +723,8 @@ footer {
 
 .feedback-close {
   position: absolute;
-  top: -15px;
-  right: -13px;
+  top: -12px;
+  right: -10px;
 
   display: grid;
   width: 39px;
@@ -724,6 +742,7 @@ footer {
   font-weight: 400;
 
   cursor: pointer;
+
   box-shadow: 0 3px 10px rgba(16,47,74,.08);
 
   transition: .2s;
@@ -790,28 +809,6 @@ footer {
 }
 
 
-/* EMAIL FIELD */
-
-.feedback-field input {
-  display: block;
-  width: 100%;
-  min-height: 42px;
-
-  padding: 10px 12px;
-
-  border: 1px solid #dcdfe4;
-  border-radius: 10px;
-
-  outline: none;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-}
-
-.feedback-field input:focus {
-  border-color: var(--orange);
-}
-
-
 /* SUBMIT BUTTON */
 
 .feedback-submit {
@@ -852,19 +849,48 @@ footer {
 @media (max-width: 480px) {
 
   .feedback-tab {
-    bottom: 18px;
-    left: 15px;
+    top: 50%;
+    right: 0;
+    left: auto;
+    bottom: auto;
+
+    padding: 13px 10px;
+    border-radius: 12px 0 0 12px;
+
+    font-size: 12px;
+
+    transform: translateY(-50%);
+  }
+
+  .feedback-tab:hover {
+    padding-right: 14px;
+    transform: translateY(-50%);
   }
 
   .feedback-widget {
-    bottom: 75px;
-    left: 12px;
-    width: calc(100vw - 24px);
+    top: 50%;
+    right: 52px;
+    left: auto;
+    bottom: auto;
+
+    width: calc(100vw - 65px);
+    max-width: 360px;
+    max-height: 82vh;
+
     padding: 22px 18px 17px;
+
+    transform: translate(20px, -50%);
+  }
+
+  .feedback-widget.active {
+    transform: translate(0, -50%);
+  }
+
+  .feedback-heading p {
+    font-size: 13px;
   }
 
 }
-
 /* RESPONSIVE */
 
 @media (max-width:850px) {
@@ -1010,7 +1036,7 @@ footer {
 </style>
 </head>
 
-<body>
+<body class="home-page">
 
 <!-- HEADER -->
 
@@ -1429,20 +1455,7 @@ footer {
       ></textarea>
 
     </div>
-
-
-    <div class="feedback-field">
-
-      <input
-        type="email"
-        id="feedbackEmail"
-        name="email"
-        placeholder="Votre adresse e-mail (facultatif)"
-      >
-
-    </div>
-
-
+    
     <button type="submit" class="feedback-submit">
       Envoyer
     </button>
@@ -1464,8 +1477,8 @@ footer {
     new Date().getFullYear();
 
 
- /* =====================================
-   EDUCTIK FEEDBACK WIDGET
+/* =====================================
+   EDUCTIK — FEEDBACK WIDGET
 ===================================== */
 
 const feedbackOpen = document.getElementById("feedbackOpen");
@@ -1486,7 +1499,7 @@ function openFeedback() {
 
   setTimeout(() => {
     document.getElementById("feedbackMessage").focus();
-  }, 200);
+  }, 300);
 
 }
 
@@ -1499,12 +1512,10 @@ function closeFeedback() {
 
   feedbackOpen.setAttribute("aria-expanded", "false");
 
-  feedbackOpen.focus();
-
 }
 
 
-/* BUTTON */
+/* FEEDBACK BUTTON */
 
 feedbackOpen.addEventListener("click", () => {
 
@@ -1522,15 +1533,15 @@ feedbackOpen.addEventListener("click", () => {
 feedbackClose.addEventListener("click", closeFeedback);
 
 
-/* ESCAPE */
+/* ESCAPE KEY */
 
 document.addEventListener("keydown", function(event) {
 
-  if (event.key === "Escape" &&
-      feedbackWidget.classList.contains("active")) {
-
+  if (
+    event.key === "Escape" &&
+    feedbackWidget.classList.contains("active")
+  ) {
     closeFeedback();
-
   }
 
 });
@@ -1546,10 +1557,6 @@ feedbackForm.addEventListener("submit", function(event) {
     .getElementById("feedbackMessage")
     .value.trim();
 
-  const senderEmail = document
-    .getElementById("feedbackEmail")
-    .value.trim();
-
   if (message.length < 5) {
 
     alert("Veuillez écrire un message d'au moins 5 caractères.");
@@ -1562,9 +1569,8 @@ feedbackForm.addEventListener("submit", function(event) {
 
   const body =
     "Bonjour eductik,\n\n" +
-    "Message :\n" + message + "\n\n" +
-    "Adresse e-mail : " +
-    (senderEmail || "Non renseignée") +
+    "Message :\n" +
+    message +
     "\n\nEnvoyé depuis le site eductik.";
 
   const mailtoLink =
@@ -1575,7 +1581,6 @@ feedbackForm.addEventListener("submit", function(event) {
   window.location.href = mailtoLink;
 
 });
-
 </script>
 
 <script src="external-links.js" defer></script>
