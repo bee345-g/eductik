@@ -1337,29 +1337,6 @@ Poser une question
 
 <div id="signupFields" style="display:none">
 
-<div class="form-group">
-<label for="signupName">Votre nom et prénom</label>
-<input id="signupName" type="text" maxlength="60" placeholder="Ex. : Amina Benali">
-</div>
-
-<div class="form-group">
-<label>Choisissez votre profil</label>
-
-<div class="role-choice">
-
-<button type="button" class="role-option selected" data-avatar="enseignante">
-<span>👩🏻‍🏫</span>
-<span>Enseignante</span>
-</button>
-
-<button type="button" class="role-option" data-avatar="enseignant">
-<span>👨🏻‍🏫</span>
-<span>Enseignant</span>
-</button>
-
-</div>
-</div>
-
 </div>
 
 <div class="form-group">
@@ -1411,13 +1388,7 @@ En créant votre compte, vous pourrez participer aux échanges de la communauté
 <div class="form-message" id="questionMessage"></div>
 
 <form id="questionForm">
-
-<div class="form-group">
-<label for="titleInput">Titre de la question</label>
-<input id="titleInput" name="title" type="text" maxlength="140" required
-placeholder="Ex. : Comment travailler la compréhension de l’écrit en 1AS ?">
-</div>
-
+  
 <div class="form-group">
 <label for="categoryInput">Thématique</label>
 <select id="categoryInput" name="category" required>
@@ -1462,30 +1433,12 @@ placeholder="Expliquez votre question ou la difficulté rencontrée..."></textar
 <label for="profileName">Nom et prénom</label>
 <input id="profileName" type="text" maxlength="60" required>
 </div>
-
-<div class="form-group">
-<label>Type de profil</label>
-
-<div class="role-choice">
-
-<button type="button" class="role-option" data-profile-avatar="enseignante">
-<span>👩🏻‍🏫</span>
-<span>Enseignante</span>
-</button>
-
-<button type="button" class="role-option" data-profile-avatar="enseignant">
-<span>👨🏻‍🏫</span>
-<span>Enseignant</span>
-</button>
-
-</div>
-</div>
-
+  
 <button class="btn btn-orange" type="submit" style="width:100%">
 Enregistrer les modifications
 </button>
-
 </form>
+  
 </div>
 </div>
 
@@ -2330,25 +2283,7 @@ function renderQuestions() {
                         ${comment.text ? `
                             <div>${escapeHTML(comment.text)}</div>
                         ` : ""}
-
-                        ${comment.image ? `
-                            <img
-                                class="comment-image"
-                                src="${escapeHTML(comment.image)}"
-                                alt="Image partagée dans la réponse"
-                                loading="lazy"
-                            >
-                        ` : ""}
-
-                        <button
-                            class="small-action ${comment.likedByMe ? "liked" : ""}"
-                            data-like="${escapeHTML(comment.id)}"
-                            type="button"
-                            aria-label="Aimer cette réponse"
-                        >
-                            ♥ ${comment.likes}
-                        </button>
-
+                        
                     </div>
 
                 `).join("")}
@@ -2361,30 +2296,6 @@ function renderQuestions() {
                         placeholder="Écrivez une réponse…"
                         aria-label="Votre réponse"
                     >
-
-                    <label class="image-upload" title="Ajouter une image">
-
-                        <svg viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                            <rect x="3" y="3" width="18" height="18" rx="3"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <path d="M21 15l-5-5L5 21"/>
-
-                        </svg>
-
-                        <input
-                            name="image"
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                        >
-
-                    </label>
-
                     <button class="small-action" type="submit">
                         Répondre
                     </button>
