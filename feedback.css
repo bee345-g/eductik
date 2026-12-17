@@ -190,3 +190,24 @@
     padding: 12px 9px;
   }
 }
+/* Feedback introduction — Bold */
+.feedback-intro {
+  font-weight: 800;
+  color: #102f4a;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* Close button — Right side */
+.feedback-widget-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.feedback-close {
+  margin-left: auto;
+}
