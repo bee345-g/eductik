@@ -594,38 +594,7 @@ main {padding:44px 0 70px}
   border-radius:10px;
   outline:none;
 }
-
-.image-upload {
-  position:relative;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  width:39px;
-  height:39px;
-  color:var(--navy);
-  background:#fff1e5;
-  border:1px solid #f5d9c0;
-  border-radius:11px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.image-upload:hover {
-  color:white;
-  background:var(--orange);
-  border-color:var(--orange);
-}
-
-.image-upload svg {width:20px;height:20px}
-
-.image-upload input {
-  position:absolute;
-  width:1px;
-  height:1px;
-  opacity:0;
-  pointer-events:none;
-}
-
+  
 /* SIDEBAR */
 
 .sidebar {display:grid;gap:17px}
@@ -2011,7 +1980,7 @@ function updateMyQuestionsInterface() {
         onlyMyQuestions ? "Mes questions" : "Questions récentes";
 
 }
-
+  
 /* =========================================
    CHARGEMENT DES DONNÉES SUPABASE
 ========================================= */
@@ -2027,9 +1996,10 @@ async function loadQuestions() {
 
     try {
 
+        // 1. Charger les questions
         const { data: questionData, error: questionError } =
             await supabaseClient
-                .from("community_questions")
+                .from("questions")
                 .select("*")
                 .order("created_at", { ascending: false });
 
@@ -2039,14 +2009,14 @@ async function loadQuestions() {
 
         const questionIds = questionRows.map(item => item.id);
 
+        // 2. Charger les commentaires
         let replyRows = [];
-        let likeRows = [];
 
         if (questionIds.length) {
 
             const { data: replies, error: repliesError } =
                 await supabaseClient
-                    .from("community_replies")
+                    .from("comments")
                     .select("*")
                     .in("question_id", questionIds)
                     .order("created_at", { ascending: true });
@@ -2055,23 +2025,9 @@ async function loadQuestions() {
 
             replyRows = replies || [];
 
-            const replyIds = replyRows.map(reply => reply.id);
-
-            if (replyIds.length) {
-
-                const { data: likes, error: likesError } =
-                    await supabaseClient
-                        .from("community_likes")
-                        .select("id,reply_id,user_id")
-                        .in("reply_id", replyIds);
-
-                if (likesError) throw likesError;
-
-                likeRows = likes || [];
-
-            }
         }
 
+        // 3. Récupérer les identifiants des utilisateurs
         const userIds = [
             ...new Set([
                 ...questionRows.map(item => item.user_id),
@@ -2079,6 +2035,7 @@ async function loadQuestions() {
             ].filter(Boolean))
         ];
 
+        // 4. Charger les profils
         let profiles = {};
 
         if (userIds.length) {
@@ -2086,7 +2043,7 @@ async function loadQuestions() {
             const { data: profileRows, error: profilesError } =
                 await supabaseClient
                     .from("profiles")
-                    .select("id,display_name,avatar_type")
+                    .select("id,display_name")
                     .in("id", userIds);
 
             if (profilesError) throw profilesError;
@@ -2097,6 +2054,7 @@ async function loadQuestions() {
 
         }
 
+        // 5. Préparer les questions et leurs commentaires
         questions = questionRows.map(question => {
 
             const questionProfile = profiles[question.user_id];
@@ -2107,23 +2065,12 @@ async function loadQuestions() {
 
                     const profile = profiles[reply.user_id];
 
-                    const replyLikes = likeRows.filter(
-                        like => like.reply_id === reply.id
-                    );
-
                     return {
                         id: reply.id,
                         userId: reply.user_id,
                         author: profile?.display_name || "Enseignant(e)",
-                        avatar: avatarEmoji(profile?.avatar_type),
                         text: reply.body || "",
-                        image: reply.image_url || "",
-                        date: formatDate(reply.created_at),
-                        likes: replyLikes.length,
-                        likedByMe: Boolean(
-                            currentUser &&
-                            replyLikes.some(like => like.user_id === currentUser.id)
-                        )
+                        date: formatDate(reply.created_at)
                     };
 
                 });
@@ -2132,16 +2079,15 @@ async function loadQuestions() {
                 id: question.id,
                 userId: question.user_id,
                 author: questionProfile?.display_name || "Enseignant(e)",
-                avatar: avatarEmoji(questionProfile?.avatar_type),
-                title: question.title,
-                category: question.category || "Autre",
-                body: question.body,
+                competency: question.competency || "Autre",
+                body: question.body || "",
                 date: formatDate(question.created_at),
                 comments: replies
             };
 
         });
 
+        // 6. Afficher les questions
         renderQuestions();
 
     } catch (error) {
@@ -2160,7 +2106,6 @@ async function loadQuestions() {
     }
 
 }
-
 /* =========================================
    AFFICHAGE DES QUESTIONS
 ========================================= */
@@ -2309,7 +2254,6 @@ function renderQuestions() {
     `).join("");
 
 }
-
 /* =========================================
    OUVRIR FORMULAIRE QUESTION
 ========================================= */
@@ -2318,11 +2262,13 @@ document.getElementById("askButton").addEventListener("click", () => {
 
     if (!currentUser) {
         openAuth("login");
+
         showMessage(
             "authMessage",
             "Connectez-vous pour pouvoir publier une question.",
             "success"
         );
+
         return;
     }
 
@@ -2331,6 +2277,7 @@ document.getElementById("askButton").addEventListener("click", () => {
     openModal(questionModal);
 
 });
+
 
 /* =========================================
    PUBLIER UNE QUESTION
@@ -2346,11 +2293,16 @@ document.getElementById("questionForm").addEventListener("submit", async event =
         return;
     }
 
-    const title = document.getElementById("titleInput").value.trim();
-    const category = document.getElementById("categoryInput").value;
+    const competency = document.getElementById("categoryInput").value;
     const body = document.getElementById("bodyInput").value.trim();
 
-    if (!title || !body) return;
+    if (!competency || !body) {
+        showMessage(
+            "questionMessage",
+            "Veuillez choisir une compétence et écrire votre question."
+        );
+        return;
+    }
 
     const button = event.currentTarget.querySelector('button[type="submit"]');
 
@@ -2360,12 +2312,11 @@ document.getElementById("questionForm").addEventListener("submit", async event =
     try {
 
         const { error } = await supabaseClient
-            .from("community_questions")
+            .from("questions")
             .insert([{
                 user_id: currentUser.id,
-                title,
-                category,
-                body
+                competency: competency,
+                body: body
             }]);
 
         if (error) throw error;
@@ -2404,7 +2355,7 @@ document.getElementById("questionForm").addEventListener("submit", async event =
     }
 
 });
-
+  
 /* =========================================
    TÉLÉCHARGEMENT DES IMAGES
 ========================================= */
@@ -2454,7 +2405,6 @@ async function uploadCommunityImage(file) {
     return data.publicUrl;
 
 }
-
 /* =========================================
    PUBLIER UNE RÉPONSE
 ========================================= */
@@ -2469,22 +2419,23 @@ questionList.addEventListener("submit", async event => {
 
     if (!currentUser) {
         openAuth("login");
+
         showMessage(
             "authMessage",
             "Connectez-vous pour pouvoir répondre aux questions.",
             "success"
         );
+
         return;
     }
 
     const questionId = form.dataset.reply;
-    const data = new FormData(form);
 
-    const text = String(data.get("reply") || "").trim();
-    const file = data.get("image");
+    const text = form.querySelector('[name="reply"]')
+        .value.trim();
 
-    if (!text && (!file || !file.size)) {
-        alert("Écrivez une réponse ou ajoutez une image.");
+    if (!text) {
+        alert("Veuillez écrire une réponse.");
         return;
     }
 
@@ -2495,19 +2446,12 @@ questionList.addEventListener("submit", async event => {
 
     try {
 
-        let imageUrl = null;
-
-        if (file && file.size) {
-            imageUrl = await uploadCommunityImage(file);
-        }
-
         const { error } = await supabaseClient
-            .from("community_replies")
+            .from("comments")
             .insert([{
                 question_id: questionId,
                 user_id: currentUser.id,
-                body: text,
-                image_url: imageUrl
+                body: text
             }]);
 
         if (error) throw error;
@@ -2529,83 +2473,7 @@ questionList.addEventListener("submit", async event => {
     }
 
 });
-
-/* =========================================
-   AIMER / NE PLUS AIMER UNE RÉPONSE
-========================================= */
-
-questionList.addEventListener("click", async event => {
-
-    const button = event.target.closest("[data-like]");
-
-    if (!button) return;
-
-    if (!currentUser) {
-        openAuth("login");
-        showMessage(
-            "authMessage",
-            "Connectez-vous pour aimer une réponse.",
-            "success"
-        );
-        return;
-    }
-
-    const replyId = button.dataset.like;
-
-    button.disabled = true;
-
-    try {
-
-        const { data: existingLike, error: selectError } =
-            await supabaseClient
-                .from("community_likes")
-                .select("id")
-                .eq("reply_id", replyId)
-                .eq("user_id", currentUser.id)
-                .maybeSingle();
-
-        if (selectError) throw selectError;
-
-        if (existingLike) {
-
-            const { error } = await supabaseClient
-                .from("community_likes")
-                .delete()
-                .eq("reply_id", replyId)
-                .eq("user_id", currentUser.id);
-
-            if (error) throw error;
-
-        } else {
-
-            const { error } = await supabaseClient
-                .from("community_likes")
-                .insert([{
-                    reply_id: replyId,
-                    user_id: currentUser.id
-                }]);
-
-            if (error) throw error;
-
-        }
-
-        await loadQuestions();
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert(
-            error.message ||
-            "Impossible de modifier votre réaction."
-        );
-
-        button.disabled = false;
-
-    }
-
-});
-
+  
 /* =========================================
    FILTRES
 ========================================= */
