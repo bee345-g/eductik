@@ -35,7 +35,7 @@
   padding-right: 16px;
 }
 
-/* POPUP — BOTTOM LEFT CORNER */
+/* POPUP — BOTTOM LEFT */
 
 .feedback-widget {
   position: fixed;
@@ -56,7 +56,10 @@
   pointer-events: none;
 
   transform: translateY(20px);
-  transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+  transition:
+    opacity .3s ease,
+    transform .3s ease,
+    visibility .3s ease;
 }
 
 .feedback-widget.active {
@@ -128,11 +131,9 @@
   min-height: 125px;
   padding: 13px;
   box-sizing: border-box;
-
   border: 1px solid #dce5e9;
   border-radius: 11px;
   outline: none;
-
   background: #fff;
   color: #243b4b;
   font-family: Arial, sans-serif;
