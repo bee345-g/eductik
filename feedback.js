@@ -1,99 +1,149 @@
-(() => {
-  "use strict";
+```javascript
+// ========================================
+// EDUCTIK — Feedback Widget + Supabase
+// ========================================
 
-  if (document.getElementById("feedbackWidget")) return;
+document.addEventListener("DOMContentLoaded", () => {
 
-  const openBtn = document.createElement("button");
-  openBtn.type = "button";
-  openBtn.className = "feedback-tab";
-  openBtn.id = "feedbackOpen";
-  openBtn.textContent = "Feedback";
-  openBtn.setAttribute("aria-label", "Ouvrir ou fermer le feedback");
-  openBtn.setAttribute("aria-expanded", "false");
+    const SUPABASE_URL = "https://gxztteylmztlxikhrhwo.supabase.co";
 
-  const widget = document.createElement("div");
-  widget.className = "feedback-widget";
-  widget.id = "feedbackWidget";
-  widget.setAttribute("aria-hidden", "true");
+    const SUPABASE_KEY = "sb_publishable_sDtCL2dhLqT8iZzAkhjegg_K2p7Kz_d";
 
-  widget.innerHTML = `
-    <div class="feedback-widget-header">
-      <button
-        type="button"
-        class="feedback-close"
-        id="feedbackClose"
-        aria-label="Fermer"
-      >×</button>
-    </div>
+    // Feedback button
+    const tab = document.createElement("button");
+    tab.className = "feedback-tab";
+    tab.type = "button";
+    tab.textContent = "Feedback";
+    tab.setAttribute("aria-label", "Donner votre avis");
 
-    <p class="feedback-intro">
-      Un retour, un bug, une idée ?
-      C'est toi qui fais grandir eductik.
-    </p>
+    // Feedback popup
+    const widget = document.createElement("div");
+    widget.className = "feedback-widget";
+    widget.style.display = "none";
 
-    <form id="feedbackForm">
+    widget.innerHTML = `
+        <div class="feedback-header">
+            <button type="button" class="feedback-close" aria-label="Fermer">×</button>
+        </div>
 
-      <div class="feedback-field">
-        <textarea
-          id="feedbackMessage"
-          placeholder="Partagez tes retours ici"
-          minlength="5"
-          maxlength="2000"
-          required
-        ></textarea>
-      </div>
+        <div class="feedback-content">
+            <p class="feedback-intro">
+                Un retour, un bug, une idée ? C'est toi qui fais grandir eductik.
+            </p>
 
-      <button type="submit" class="feedback-submit">
-        Envoi
-      </button>
+            <form class="feedback-form">
+                <label for="feedback-message">Votre message</label>
 
-    </form>
-  `;
+                <textarea
+                    id="feedback-message"
+                    name="message"
+                    placeholder="Partagez tes retours ici"
+                    minlength="5"
+                    required
+                ></textarea>
 
-  document.body.append(openBtn, widget);
+                <button type="submit" class="feedback-submit">
+                    Envoi
+                </button>
 
-  const closeBtn = widget.querySelector("#feedbackClose");
-  const form = widget.querySelector("#feedbackForm");
-  const messageInput = widget.querySelector("#feedbackMessage");
+                <p class="feedback-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    `;
 
-  function openFeedback() {
-    widget.classList.add("active");
-    widget.setAttribute("aria-hidden", "false");
-    openBtn.setAttribute("aria-expanded", "true");
-  }
+    document.body.appendChild(tab);
+    document.body.appendChild(widget);
 
-  function closeFeedback() {
-    widget.classList.remove("active");
-    widget.setAttribute("aria-hidden", "true");
-    openBtn.setAttribute("aria-expanded", "false");
-  }
+    const closeBtn = widget.querySelector(".feedback-close");
+    const form = widget.querySelector(".feedback-form");
+    const textarea = widget.querySelector("#feedback-message");
+    const submitBtn = widget.querySelector(".feedback-submit");
+    const status = widget.querySelector(".feedback-status");
 
-  openBtn.addEventListener("click", () => {
-    if (widget.classList.contains("active")) {
-      closeFeedback();
-    } else {
-      openFeedback();
-    }
-  });
+    // Open / close popup
+    function toggleWidget() {
+        const isOpen = widget.style.display === "block";
 
-  closeBtn.addEventListener("click", closeFeedback);
+        widget.style.display = isOpen ? "none" : "block";
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeFeedback();
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const message = messageInput.value.trim();
-
-    if (message.length < 5) {
-      alert("Veuillez écrire un message d'au moins 5 caractères.");
-      return;
+        if (!isOpen) {
+            textarea.focus();
+        }
     }
 
-    alert("Merci pour votre retour !");
-  });
+    tab.addEventListener("click", toggleWidget);
 
-  console.log("EDUCTIK FEEDBACK : initialisé.");
-})();
+    closeBtn.addEventListener("click", () => {
+        widget.style.display = "none";
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            widget.style.display = "none";
+        }
+    });
+
+    // Submit feedback to Supabase
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const message = textarea.value.trim();
+
+        if (message.length < 5) {
+            status.textContent = "Votre message doit contenir au moins 5 caractères.";
+            status.style.color = "#c0392b";
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi...";
+        status.textContent = "";
+
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/rest/v1/feedback`,
+                {
+                    method: "POST",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        page_url: window.location.href
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.message || "Erreur lors de l'envoi.");
+            }
+
+            status.textContent = "Merci ! Votre retour a bien été envoyé.";
+            status.style.color = "#16834a";
+
+            textarea.value = "";
+
+            setTimeout(() => {
+                widget.style.display = "none";
+                status.textContent = "";
+            }, 2500);
+
+        } catch (error) {
+            console.error("Eductik Feedback Error:", error);
+
+            status.textContent =
+                "Une erreur est survenue. Veuillez réessayer.";
+            status.style.color = "#c0392b";
+
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Envoi";
+        }
+    });
+
+});
+```
