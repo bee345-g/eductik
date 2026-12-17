@@ -3327,55 +3327,6 @@ initializeCommunity();
 </script>
 
 <script src="external-links.js" defer></script>
-<!-- EDUCTIK FEEDBACK -->
-
-<button type="button" class="feedback-tab" id="feedbackOpen">
-  Feedback
-</button>
-
-<div class="feedback-widget" id="feedbackWidget">
-
-  <div class="feedback-widget-header">
-    <h3>Votre avis compte !</h3>
-    <button type="button" class="feedback-close" id="feedbackClose">×</button>
-  </div>
-
-  <p>Partagez vos suggestions pour améliorer eductik.</p>
-
-  <form id="feedbackForm">
-
-    <div class="feedback-field">
-      <label for="feedbackType">Type de retour</label>
-
-      <select id="feedbackType" required>
-        <option value="">Choisissez une catégorie</option>
-        <option>Suggestion</option>
-        <option>Problème technique</option>
-        <option>Ressource pédagogique</option>
-        <option>Avis général</option>
-      </select>
-    </div>
-
-    <div class="feedback-field">
-      <label for="feedbackMessage">Votre message</label>
-
-      <textarea
-        id="feedbackMessage"
-        placeholder="Écrivez votre message..."
-        minlength="5"
-        maxlength="2000"
-        required
-      ></textarea>
-    </div>
-
-    <button type="submit" class="feedback-submit">
-      Envoyer mon avis →
-    </button>
-
-  </form>
-
-</div>
-
 <script src="feedback.js" defer></script>
 </body>
 </html>
