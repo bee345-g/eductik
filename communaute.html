@@ -386,43 +386,50 @@ h1 {
     align-items:center;
     justify-content:center;
 }
-
-.leyla-visual {
-    position:relative;
-    width:100%;
-    min-height:400px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:25px;
+    .leyla-visual {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
 }
-
 .leyla-frame {
-    position:relative;
-    z-index:2;
-    width:100%;
-    max-width:360px;
-    animation:gentleFloat 4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 360px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    animation: gentleFloat 4s ease-in-out infinite;
 }
-
 .leyla-frame img {
-    display:block;
-    width:100%;
-    max-width:320px;
-    height:auto;
-    margin:auto;
-    object-fit:contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    object-fit: contain;
 }
-
 @keyframes gentleFloat {
-    0%,100% {
-        transform:translateY(0);
+    0%, 100% {
+        transform: translateY(0);
     }
     50% {
-        transform:translateY(-9px);
+        transform: translateY(-9px);
     }
 }
-
+    
 .floating-icon {
     position:absolute;
     z-index:4;
