@@ -621,230 +621,248 @@ footer {
 }
 
 /* =====================================
-   EDUCTIK FEEDBACK
+   EDUCTIK — COMPACT FEEDBACK WIDGET
 ===================================== */
 
-/* SIDE BUTTON */
+/* FEEDBACK BUTTON */
 
 .feedback-tab {
   position: fixed;
   z-index: 9998;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  display: flex;
+  bottom: 25px;
+  left: 25px;
+
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 16px 12px;
-  border: none;
-  border-radius: 12px 0 0 12px;
-  background: linear-gradient(145deg, #102f4a, #1b4968);
-  color: #fff;
+
+  padding: 11px 20px;
+  border: 1px solid rgba(16,47,74,.12);
+  border-radius: 30px;
+
+  background: var(--navy);
+  color: white;
+
   font-family: Arial, Helvetica, sans-serif;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .3px;
-  writing-mode: vertical-rl;
+  font-weight: 700;
+
   cursor: pointer;
-  box-shadow: 0 5px 20px rgba(16,47,74,.23);
-  transition: background .25s, padding .25s, box-shadow .25s;
+  box-shadow: 0 5px 18px rgba(16,47,74,.16);
+
+  transition: .25s;
 }
 
 .feedback-tab:hover {
-  padding-right: 17px;
-  background: linear-gradient(145deg, #ff7417, #f49a55);
-  box-shadow: 0 7px 23px rgba(255,116,23,.3);
+  background: var(--orange);
+  transform: translateY(-3px);
 }
 
-.feedback-tab svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
 
-/* OVERLAY */
+/* FEEDBACK POPUP */
 
-.feedback-overlay {
+.feedback-widget {
   position: fixed;
   z-index: 9999;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(7,31,49,.58);
-  backdrop-filter: blur(5px);
+
+  bottom: 82px;
+  left: 25px;
+
+  width: 360px;
+  max-width: calc(100vw - 35px);
+
+  padding: 25px 23px 20px;
+
+  border: 1px solid #f1dfc9;
+  border-radius: 17px;
+
+  background: #fffdf9;
+
+  box-shadow: 0 8px 35px rgba(16,47,74,.15);
+
   opacity: 0;
   visibility: hidden;
-  transition: opacity .25s, visibility .25s;
+  pointer-events: none;
+
+  transform: translateY(12px) scale(.98);
+  transform-origin: bottom left;
+
+  transition: opacity .25s, transform .25s, visibility .25s;
 }
 
-.feedback-overlay.active {
+/* OPEN */
+
+.feedback-widget.active {
   opacity: 1;
   visibility: visible;
-}
+  pointer-events: auto;
 
-/* MODAL */
-
-.feedback-modal {
-  position: relative;
-  width: min(100%, 460px);
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 32px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 25px;
-  background: linear-gradient(145deg, #fff, #fffaf5);
-  box-shadow: 0 20px 60px rgba(7,31,49,.25);
-  transform: translateY(18px) scale(.97);
-  transition: transform .25s;
-}
-
-.feedback-overlay.active .feedback-modal {
   transform: translateY(0) scale(1);
 }
 
+
+/* CLOSE BUTTON */
+
 .feedback-close {
   position: absolute;
-  top: 15px;
-  right: 16px;
+  top: -15px;
+  right: -13px;
+
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 39px;
+  height: 39px;
+
   place-items: center;
-  border: none;
+
+  border: 1px solid #f1dfc9;
   border-radius: 50%;
-  background: #edf4f7;
+
+  background: white;
   color: var(--navy);
-  font-size: 22px;
+
+  font-size: 25px;
+  font-weight: 400;
+
   cursor: pointer;
+  box-shadow: 0 3px 10px rgba(16,47,74,.08);
+
   transition: .2s;
 }
 
 .feedback-close:hover {
-  background: var(--peach);
+  background: var(--orange);
+  color: white;
   transform: rotate(90deg);
 }
 
+
+/* HEADING */
+
 .feedback-heading {
-  margin-bottom: 23px;
-  padding-right: 25px;
-}
-
-.feedback-icon {
-  display: grid;
-  width: 52px;
-  height: 52px;
   margin-bottom: 15px;
-  place-items: center;
-  border-radius: 17px;
-  background: linear-gradient(145deg, #fff0df, #ffd6a3);
-  color: var(--navy);
-}
-
-.feedback-icon svg {
-  width: 27px;
-  height: 27px;
-}
-
-.feedback-heading h2 {
-  margin-bottom: 7px;
-  color: var(--navy);
-  font-size: 25px;
-  line-height: 1.3;
+  padding-right: 15px;
 }
 
 .feedback-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.feedback-field { margin-bottom: 17px; }
-
-.feedback-field label {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.feedback-field select,
-.feedback-field textarea,
-.feedback-field input {
-  display: block;
-  width: 100%;
-  border: 1px solid #dce5e9;
-  border-radius: 12px;
-  outline: none;
-  background: #fff;
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #9b8062;
   font-size: 14px;
-  transition: border-color .2s, box-shadow .2s;
+  font-weight: 700;
+  line-height: 1.8;
 }
 
-.feedback-field select,
-.feedback-field input {
-  min-height: 45px;
-  padding: 10px 13px;
+
+/* TEXTAREA */
+
+.feedback-field {
+  margin-bottom: 15px;
 }
 
 .feedback-field textarea {
+  display: block;
+  width: 100%;
   min-height: 125px;
+
   padding: 13px;
+
+  border: 1px solid #dcdfe4;
+  border-radius: 11px;
+
+  outline: none;
+
+  background: #fff;
+  color: var(--text);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+
   resize: vertical;
-  line-height: 1.6;
+
+  transition: .2s;
 }
 
-.feedback-field select:focus,
-.feedback-field textarea:focus,
+.feedback-field textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,116,23,.10);
+}
+
+.feedback-field textarea::placeholder {
+  color: #89939b;
+}
+
+
+/* EMAIL FIELD */
+
+.feedback-field input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #dcdfe4;
+  border-radius: 10px;
+
+  outline: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
 .feedback-field input:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(255,116,23,.12);
 }
 
-.feedback-field textarea::placeholder,
-.feedback-field input::placeholder {
-  color: #9aa8b0;
-}
+
+/* SUBMIT BUTTON */
 
 .feedback-submit {
-  display: flex;
+  display: block;
   width: 100%;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+  min-height: 47px;
+
   border: none;
-  border-radius: 13px;
-  background: linear-gradient(110deg, #102f4a, #1d506e);
-  color: #fff;
+  border-radius: 10px;
+
+  background: var(--navy);
+  color: white;
+
   font-size: 14px;
   font-weight: 800;
+
   cursor: pointer;
-  box-shadow: 0 7px 17px rgba(16,47,74,.17);
   transition: .25s;
 }
 
 .feedback-submit:hover {
-  background: linear-gradient(110deg, #ff7417, #f49a55);
-  transform: translateY(-2px);
-  box-shadow: 0 9px 20px rgba(255,116,23,.2);
+  background: var(--orange);
 }
 
-.feedback-submit svg {
-  width: 18px;
-  height: 18px;
-}
+
+/* FOOTNOTE */
 
 .feedback-note {
   margin-top: 12px;
-  color: #82909a;
+  color: #a49a8c;
   font-size: 11px;
   text-align: center;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+  .feedback-tab {
+    bottom: 18px;
+    left: 15px;
+  }
+
+  .feedback-widget {
+    bottom: 75px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    padding: 22px 18px 17px;
+  }
+
 }
 
 /* RESPONSIVE */
@@ -1353,159 +1371,90 @@ footer {
 
 </div>
 
-<!-- =====================================
-     FEEDBACK BUTTON
-===================================== -->
+<!-- EDUCTIK FEEDBACK BUTTON -->
 
 <button
   type="button"
   class="feedback-tab"
   id="feedbackOpen"
-  aria-label="Donner votre avis sur eductik"
   aria-haspopup="dialog"
-  aria-controls="feedbackOverlay"
+  aria-controls="feedbackWidget"
+  aria-expanded="false"
 >
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path
-      d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <path
-      d="M8 11h8M8 14.5h5"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-    />
-  </svg>
-
   Feedback
 </button>
 
-<!-- FEEDBACK WINDOW -->
+
+<!-- FEEDBACK POPUP -->
 
 <div
-  class="feedback-overlay"
-  id="feedbackOverlay"
-  aria-hidden="true"
+  class="feedback-widget"
+  id="feedbackWidget"
+  role="dialog"
+  aria-modal="false"
+  aria-label="Votre avis sur eductik"
 >
-  <div
-    class="feedback-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="feedbackTitle"
+
+  <button
+    type="button"
+    class="feedback-close"
+    id="feedbackClose"
+    aria-label="Fermer"
   >
+    ×
+  </button>
 
-    <button
-      type="button"
-      class="feedback-close"
-      id="feedbackClose"
-      aria-label="Fermer"
-    >
-      ×
-    </button>
 
-    <div class="feedback-heading">
+  <div class="feedback-heading">
 
-      <div class="feedback-icon">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M8 11h8M8 14.5h5"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-          />
-        </svg>
-      </div>
+    <p>
+      Un retour, un bug, une idée ?
+      C'est vous qui faites grandir eductik.
+    </p>
 
-      <h2 id="feedbackTitle">Votre avis compte !</h2>
+  </div>
 
-      <p>
-        Aidez-nous à améliorer eductik. Partagez vos suggestions,
-        vos remarques ou signalez un problème.
-      </p>
+
+  <form id="feedbackForm">
+
+    <div class="feedback-field">
+
+      <textarea
+        id="feedbackMessage"
+        name="message"
+        placeholder="Partagez vos retours ici."
+        required
+        minlength="5"
+        maxlength="2000"
+      ></textarea>
 
     </div>
 
-    <form id="feedbackForm">
 
-      <div class="feedback-field">
-        <label for="feedbackType">Type de retour</label>
+    <div class="feedback-field">
 
-        <select id="feedbackType" name="type" required>
-          <option value="">Choisissez une catégorie</option>
-          <option value="Suggestion">Suggestion</option>
-          <option value="Problème technique">Problème technique</option>
-          <option value="Ressource pédagogique">Ressource pédagogique</option>
-          <option value="Avis général">Avis général</option>
-          <option value="Autre">Autre</option>
-        </select>
-      </div>
+      <input
+        type="email"
+        id="feedbackEmail"
+        name="email"
+        placeholder="Votre adresse e-mail (facultatif)"
+      >
 
-      <div class="feedback-field">
-        <label for="feedbackMessage">Votre message</label>
+    </div>
 
-        <textarea
-          id="feedbackMessage"
-          name="message"
-          placeholder="Écrivez votre avis ou votre suggestion ici..."
-          required
-          minlength="5"
-          maxlength="2000"
-        ></textarea>
-      </div>
 
-      <div class="feedback-field">
-        <label for="feedbackEmail">
-          Votre adresse e-mail (facultatif)
-        </label>
+    <button type="submit" class="feedback-submit">
+      Envoyer
+    </button>
 
-        <input
-          type="email"
-          id="feedbackEmail"
-          name="email"
-          placeholder="exemple@email.com"
-        >
-      </div>
 
-      <button type="submit" class="feedback-submit">
-        Envoyer mon avis
+    <p class="feedback-note">
+      Merci de contribuer à l'amélioration d'eductik !
+    </p>
 
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M22 2 11 13"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="m22 2-7 20-4-9-9-4 20-7Z"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
+  </form>
 
-      <p class="feedback-note">
-        Merci de contribuer à l'amélioration d'eductik !
-      </p>
-
-    </form>
-
-  </div>
 </div>
-
 <!-- JAVASCRIPT -->
 
 <script>
@@ -1515,102 +1464,117 @@ footer {
     new Date().getFullYear();
 
 
-  /* FEEDBACK */
+ /* =====================================
+   EDUCTIK FEEDBACK WIDGET
+===================================== */
 
-  const feedbackOpen = document.getElementById("feedbackOpen");
-  const feedbackClose = document.getElementById("feedbackClose");
-  const feedbackOverlay = document.getElementById("feedbackOverlay");
-  const feedbackForm = document.getElementById("feedbackForm");
+const feedbackOpen = document.getElementById("feedbackOpen");
+const feedbackClose = document.getElementById("feedbackClose");
+const feedbackWidget = document.getElementById("feedbackWidget");
+const feedbackForm = document.getElementById("feedbackForm");
 
-  const feedbackEmailAddress = "eductik213@gmail.com";
+const feedbackEmailAddress = "eductik213@gmail.com";
 
 
-  /* OUVRIR LA FENÊTRE */
+/* OPEN */
 
-  function openFeedback() {
-    feedbackOverlay.classList.add("active");
-    feedbackOverlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+function openFeedback() {
 
-    setTimeout(function() {
-      document.getElementById("feedbackType").focus();
-    }, 150);
+  feedbackWidget.classList.add("active");
+
+  feedbackOpen.setAttribute("aria-expanded", "true");
+
+  setTimeout(() => {
+    document.getElementById("feedbackMessage").focus();
+  }, 200);
+
+}
+
+
+/* CLOSE */
+
+function closeFeedback() {
+
+  feedbackWidget.classList.remove("active");
+
+  feedbackOpen.setAttribute("aria-expanded", "false");
+
+  feedbackOpen.focus();
+
+}
+
+
+/* BUTTON */
+
+feedbackOpen.addEventListener("click", () => {
+
+  if (feedbackWidget.classList.contains("active")) {
+    closeFeedback();
+  } else {
+    openFeedback();
   }
 
+});
 
-  /* FERMER LA FENÊTRE */
 
-  function closeFeedback() {
-    feedbackOverlay.classList.remove("active");
-    feedbackOverlay.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    feedbackOpen.focus();
+/* CLOSE BUTTON */
+
+feedbackClose.addEventListener("click", closeFeedback);
+
+
+/* ESCAPE */
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape" &&
+      feedbackWidget.classList.contains("active")) {
+
+    closeFeedback();
+
   }
 
-
-  /* CLIC SUR LE BOUTON */
-
-  feedbackOpen.addEventListener("click", openFeedback);
+});
 
 
-  /* BOUTON FERMER */
+/* SEND FEEDBACK */
 
-  feedbackClose.addEventListener("click", closeFeedback);
+feedbackForm.addEventListener("submit", function(event) {
 
+  event.preventDefault();
 
-  /* FERMER EN CLIQUANT À L'EXTÉRIEUR */
+  const message = document
+    .getElementById("feedbackMessage")
+    .value.trim();
 
-  feedbackOverlay.addEventListener("click", function(event) {
-    if (event.target === feedbackOverlay) {
-      closeFeedback();
-    }
-  });
+  const senderEmail = document
+    .getElementById("feedbackEmail")
+    .value.trim();
 
+  if (message.length < 5) {
 
-  /* FERMER AVEC ÉCHAP */
+    alert("Veuillez écrire un message d'au moins 5 caractères.");
 
-  document.addEventListener("keydown", function(event) {
-    if (
-      event.key === "Escape" &&
-      feedbackOverlay.classList.contains("active")
-    ) {
-      closeFeedback();
-    }
-  });
+    return;
 
+  }
 
-  /* ENVOYER LE FEEDBACK PAR E-MAIL */
+  const subject = "Feedback - eductik";
 
-  feedbackForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+  const body =
+    "Bonjour eductik,\n\n" +
+    "Message :\n" + message + "\n\n" +
+    "Adresse e-mail : " +
+    (senderEmail || "Non renseignée") +
+    "\n\nEnvoyé depuis le site eductik.";
 
-    const type = document.getElementById("feedbackType").value.trim();
-    const message = document.getElementById("feedbackMessage").value.trim();
-    const senderEmail = document.getElementById("feedbackEmail").value.trim();
+  const mailtoLink =
+    "mailto:" + feedbackEmailAddress +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
 
-    if (!type || message.length < 5) {
-      alert("Veuillez choisir une catégorie et écrire votre message.");
-      return;
-    }
+  window.location.href = mailtoLink;
 
-    const subject = "Feedback eductik - " + type;
-
-    const body =
-      "Bonjour eductik,\n\n" +
-      "Type de retour : " + type + "\n\n" +
-      "Message :\n" + message + "\n\n" +
-      "Adresse e-mail du visiteur : " +
-      (senderEmail || "Non renseignée") +
-      "\n\n" +
-      "Envoyé depuis le site eductik.";
-
-    const mailtoLink =
-      "mailto:" + feedbackEmailAddress +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-
-    window.location.href = mailtoLink;
-  });
+});
 
 </script>
 
