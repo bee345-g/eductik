@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fffaf5">
 
 <title>Communauté | eductik</title>
+
 <meta name="description" content="Un espace d’échange et d’entraide entre enseignants de français.">
 
 <link rel="icon" href="logo.png.png" type="image/png">
@@ -15,927 +17,1029 @@
 
 <style>
 :root {
-  --navy:#102f4a;
-  --navy-deep:#0b263d;
-  --orange:#ff7417;
-  --peach:#ffd6a3;
-  --cream:#fffaf5;
-  --text:#243b4b;
-  --muted:#61717d;
-  --white:#fff;
-  --pale-orange:#fff1e5;
-  --border:#eee3d9;
-  --shadow:0 12px 32px rgba(16,47,74,.09);
+    --navy:#102f4a;
+    --navy-deep:#0b263d;
+    --orange:#ff7417;
+    --peach:#ffd6a3;
+    --cream:#fffaf5;
+    --text:#243b4b;
+    --muted:#61717d;
+    --white:#fff;
+    --pale-orange:#fff1e5;
+    --border:#eee3d9;
+    --shadow:0 12px 32px rgba(16,47,74,.09);
 }
 
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
 
 body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:var(--cream);
-  line-height:1.7;
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.7;
 }
 
-body.modal-open {overflow:hidden}
-a {color:inherit;text-decoration:none}
-button,input,textarea,select {font:inherit}
-button {cursor:pointer}
+body.modal-open {
+    overflow:hidden;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+button,input,textarea,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
 
 .container {
-  width:min(1120px,90%);
-  margin:auto;
+    width:min(1120px,90%);
+    margin:auto;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 
 header {
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(255,250,245,.97);
-  box-shadow:0 3px 18px rgba(16,47,74,.07);
-  backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,250,245,.97);
+    box-shadow:0 3px 18px rgba(16,47,74,.07);
+    backdrop-filter:blur(10px);
 }
 
 .navbar {
-  min-height:92px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:28px;
+    min-height:92px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:28px;
 }
 
 .logo {
-  display:inline-flex;
-  align-items:center;
-  gap:12px;
-  flex-shrink:0;
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
 }
 
-.brand-mark {width:54px;height:54px;flex-shrink:0}
+.brand-mark {
+    width:54px;
+    height:54px;
+    flex-shrink:0;
+}
 
 .logo-copy {
-  display:flex;
-  flex-direction:column;
-  line-height:1.1;
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
 }
 
 .logo-name {
-  color:var(--navy);
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:-1px;
+    color:var(--navy);
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:-1px;
 }
 
-.brand-i {position:relative;display:inline-block}
-
 .brand-i {
-  position: relative;
-  display: inline-block;
+    position:relative;
+    display:inline-block;
 }
 
 .brand-i::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-8deg);
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background-color: var(--orange);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 85% 85%;
+    content:"";
+    position:absolute;
+    top:-4px;
+    left:50%;
+    transform:translateX(-50%) rotate(-8deg);
+    width:10px;
+    height:10px;
+    border-radius:2px;
+    background-color:var(--orange);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:85% 85%;
 }
 
 .logo-tagline {
-  margin-top:5px;
-  color:var(--navy);
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:1.2px;
-  text-transform:uppercase;
+    margin-top:5px;
+    color:var(--navy);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
 }
 
 .nav-links {
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  flex-wrap:wrap;
-  gap:23px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:23px;
 }
 
 .nav-links>a:not(.external-icon) {
-  color:var(--navy);
-  font-size:14px;
-  font-weight:700;
-  transition:.2s;
+    color:var(--navy);
+    font-size:14px;
+    font-weight:700;
+    transition:.2s;
 }
 
 .nav-links>a:not(.external-icon):hover,
-.nav-links>a.active:not(.nav-button) {color:var(--orange)}
+.nav-links>a.active:not(.nav-button) {
+    color:var(--orange);
+}
 
 .nav-links .nav-button {
-  padding:11px 18px;
-  border-radius:30px;
-  background:var(--navy);
-  color:#fff!important;
+    padding:11px 18px;
+    border-radius:30px;
+    background:var(--navy);
+    color:#fff!important;
 }
 
 .nav-links .nav-button:hover {
-  background:var(--orange);
-  color:white;
-  transform:translateY(-2px);
+    background:var(--orange);
+    transform:translateY(-2px);
 }
 
-/* BOUTONS */
+/* ================= COMPTE ================= */
+
+.nav-account {
+    position:relative;
+    display:flex;
+    align-items:center;
+    flex-shrink:0;
+}
+
+.nav-account-btn {
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1.5px solid rgba(16,47,74,.15);
+    border-radius:50%;
+    background:#fffaf5;
+    color:var(--navy);
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.nav-account-btn svg {
+    width:23px;
+    height:23px;
+}
+
+.nav-account-btn:hover {
+    background:var(--navy);
+    color:white;
+    border-color:var(--orange);
+    transform:translateY(-2px);
+}
+
+.account-menu {
+    position:absolute;
+    top:calc(100% + 12px);
+    right:0;
+    width:245px;
+    padding:12px;
+    background:white;
+    border:1px solid rgba(16,47,74,.08);
+    border-radius:17px;
+    box-shadow:0 12px 35px rgba(16,47,74,.15);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(10px);
+    transition:.25s ease;
+    z-index:9999;
+}
+
+.account-menu.active {
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.account-menu-header {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    padding:13px;
+    margin-bottom:8px;
+    background:#fff4e9;
+    border-radius:12px;
+}
+
+.account-menu-header strong {
+    color:var(--navy);
+    font-size:15px;
+}
+
+.account-menu-header span {
+    color:#718096;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.account-menu button {
+    width:100%;
+    padding:11px 12px;
+    border:none;
+    border-radius:9px;
+    background:transparent;
+    color:var(--navy);
+    text-align:left;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.account-menu button:hover {
+    background:#fff4e9;
+    color:var(--orange);
+}
+
+/* ================= BOUTONS ================= */
 
 .btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:12px 19px;
-  border:1px solid transparent;
-  border-radius:12px;
-  font-weight:750;
-  font-size:14px;
-  transition:.2s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:12px 19px;
+    border:1px solid transparent;
+    border-radius:12px;
+    font-weight:750;
+    font-size:14px;
+    transition:.2s;
 }
 
-.btn:hover {transform:translateY(-2px)}
-.btn:disabled {opacity:.6;cursor:not-allowed;transform:none}
+.btn:hover {
+    transform:translateY(-2px);
+}
+
+.btn:disabled {
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+}
 
 .btn-orange {
-  color:white;
-  background:var(--orange);
-  box-shadow:0 7px 18px rgba(255,116,23,.19);
+    color:white;
+    background:var(--orange);
+    box-shadow:0 7px 18px rgba(255,116,23,.19);
 }
 
-.btn-orange:hover {background:#e9630b}
+.btn-orange:hover {
+    background:#e9630b;
+}
 
 .btn-outline {
-  color:var(--navy);
-  background:white;
-  border-color:var(--border);
+    color:var(--navy);
+    background:white;
+    border-color:var(--border);
 }
 
-/* HERO */
+/* ================= HERO ================= */
 
 .hero {
-  position:relative;
-  overflow:hidden;
-  padding:62px 0 68px;
-  background:
-    radial-gradient(circle at 85% 15%,rgba(255,214,163,.42),transparent 27%),
-    linear-gradient(135deg,#fff1e5,#fffaf5 70%);
+    position:relative;
+    overflow:hidden;
+    padding:62px 0 68px;
+    background:
+        radial-gradient(circle at 85% 15%,rgba(255,214,163,.42),transparent 27%),
+        linear-gradient(135deg,#fff1e5,#fffaf5 70%);
 }
 
 .hero::before {
-  content:"";
-  position:absolute;
-  right:-120px;
-  bottom:-220px;
-  width:430px;
-  height:430px;
-  border:1px solid rgba(255,116,23,.12);
-  border-radius:50%;
-  pointer-events:none;
+    content:"";
+    position:absolute;
+    right:-120px;
+    bottom:-220px;
+    width:430px;
+    height:430px;
+    border:1px solid rgba(255,116,23,.12);
+    border-radius:50%;
+    pointer-events:none;
 }
 
 .hero-content {
-  position:relative;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:35px;
+    position:relative;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:35px;
 }
 
 .eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:var(--orange);
-  font-size:12px;
-  font-weight:850;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:850;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
 }
 
 .eyebrow::before {
-  content:"";
-  width:25px;
-  height:2px;
-  background:var(--orange);
+    content:"";
+    width:25px;
+    height:2px;
+    background:var(--orange);
 }
 
 h1 {
-  max-width:560px;
-  margin:17px 0;
-  color:var(--navy);
-  font-size:clamp(34px,4.5vw,49px);
-  line-height:1.15;
-  letter-spacing:-1.5px;
+    max-width:560px;
+    margin:17px 0;
+    color:var(--navy);
+    font-size:clamp(34px,4.5vw,49px);
+    line-height:1.15;
+    letter-spacing:-1.5px;
 }
 
 .hero p {
-  max-width:520px;
-  margin:0 0 26px;
-  color:var(--muted);
-  font-size:16px;
+    max-width:520px;
+    margin:0 0 26px;
+    color:var(--muted);
+    font-size:16px;
 }
 
 .hero-art {
-  position:relative;
-  min-height:430px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+    position:relative;
+    min-height:430px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .leyla-visual {
-  position:relative;
-  width:100%;
-  min-height:400px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
+    position:relative;
+    width:100%;
+    min-height:400px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
 }
 
 .leyla-frame {
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:360px;
-  animation:gentleFloat 4s ease-in-out infinite;
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:360px;
+    animation:gentleFloat 4s ease-in-out infinite;
 }
 
 .leyla-frame img {
-  display:block;
-  width:100%;
-  max-width:320px;
-  height:auto;
-  margin:auto;
-  object-fit:contain;
+    display:block;
+    width:100%;
+    max-width:320px;
+    height:auto;
+    margin:auto;
+    object-fit:contain;
 }
 
 @keyframes gentleFloat {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-9px)}
+    0%,100% {
+        transform:translateY(0);
+    }
+    50% {
+        transform:translateY(-9px);
+    }
 }
 
 .floating-icon {
-  position:absolute;
-  z-index:4;
-  width:62px;
-  height:62px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid rgba(255,255,255,.95);
-  border-radius:19px;
-  background:linear-gradient(145deg,#fff,#fff0df);
-  box-shadow:0 10px 24px rgba(16,47,74,.15),inset 0 2px 5px rgba(255,255,255,.95);
-  animation:iconFloat 4s ease-in-out infinite;
-  pointer-events:none;
+    position:absolute;
+    z-index:4;
+    width:62px;
+    height:62px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(255,255,255,.95);
+    border-radius:19px;
+    background:linear-gradient(145deg,#fff,#fff0df);
+    box-shadow:0 10px 24px rgba(16,47,74,.15),inset 0 2px 5px rgba(255,255,255,.95);
+    animation:iconFloat 4s ease-in-out infinite;
+    pointer-events:none;
 }
 
 .floating-icon svg {
-  width:30px;
-  height:30px;
-  fill:none;
-  stroke:var(--navy);
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+    width:30px;
+    height:30px;
+    fill:none;
+    stroke:var(--navy);
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
 
-.floating-icon.orange svg {stroke:var(--orange)}
+.floating-icon.orange svg {
+    stroke:var(--orange);
+}
 
 @keyframes iconFloat {
-  0%,100% {transform:translateY(0) rotate(-7deg)}
-  50% {transform:translateY(-13px) rotate(7deg)}
+    0%,100% {
+        transform:translateY(0) rotate(-7deg);
+    }
+    50% {
+        transform:translateY(-13px) rotate(7deg);
+    }
 }
 
-.icon-question {top:5%;left:6%}
-.icon-answer {top:10%;right:5%;animation-delay:.6s}
-.icon-discussion {top:43%;right:0;animation-delay:1.2s}
-.icon-message {bottom:7%;right:9%;animation-delay:.3s}
-.icon-check {bottom:9%;left:7%;animation-delay:1.5s}
-.icon-help {top:43%;left:0;animation-delay:.9s}
+.icon-question {
+    top:5%;
+    left:6%;
+}
 
-/* CONTENU */
+.icon-answer {
+    top:10%;
+    right:5%;
+    animation-delay:.6s;
+}
 
-main {padding:44px 0 70px}
-.welcome {margin-bottom:28px}
+.icon-discussion {
+    top:43%;
+    right:0;
+    animation-delay:1.2s;
+}
+
+.icon-message {
+    bottom:7%;
+    right:9%;
+    animation-delay:.3s;
+}
+
+.icon-check {
+    bottom:9%;
+    left:7%;
+    animation-delay:1.5s;
+}
+
+.icon-help {
+    top:43%;
+    left:0;
+    animation-delay:.9s;
+}
+
+/* ================= CONTENU ================= */
+
+main {
+    padding:44px 0 70px;
+}
+
+.welcome {
+    margin-bottom:28px;
+}
 
 .welcome h2 {
-  margin:0 0 5px;
-  color:var(--navy);
-  font-size:clamp(23px,3vw,29px);
+    margin:0 0 5px;
+    color:var(--navy);
+    font-size:clamp(23px,3vw,29px);
 }
 
 .welcome p {
-  margin:0;
-  color:var(--muted);
-  font-size:15px;
+    margin:0;
+    color:var(--muted);
+    font-size:15px;
 }
 
 .layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 305px;
-  align-items:start;
-  gap:26px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 305px;
+    align-items:start;
+    gap:26px;
 }
 
-/* RECHERCHE */
+/* ================= RECHERCHE ================= */
 
 .toolbar {
-  display:flex;
-  align-items:stretch;
-  gap:12px;
-  margin-bottom:17px;
+    display:flex;
+    align-items:stretch;
+    gap:12px;
+    margin-bottom:17px;
 }
 
 .search {
-  width:100%;
-  min-width:0;
-  padding:13px 16px;
-  color:var(--text);
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  outline:none;
+    width:100%;
+    min-width:0;
+    padding:13px 16px;
+    color:var(--text);
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    outline:none;
 }
 
 .search:focus,
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-  border-color:var(--orange);
-  outline:none;
-  box-shadow:0 0 0 4px rgba(255,116,23,.1);
+    border-color:var(--orange);
+    outline:none;
+    box-shadow:0 0 0 4px rgba(255,116,23,.1);
 }
 
-/* FILTRES */
+/* ================= FILTRES ================= */
 
 .filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:25px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:25px;
 }
 
 .filter {
-  padding:8px 13px;
-  color:var(--muted);
-  background:white;
-  border:1px solid var(--border);
-  border-radius:30px;
-  font-size:12px;
-  font-weight:650;
-  transition:.2s;
+    padding:8px 13px;
+    color:var(--muted);
+    background:white;
+    border:1px solid var(--border);
+    border-radius:30px;
+    font-size:12px;
+    font-weight:650;
+    transition:.2s;
 }
 
 .filter:hover {
-  color:var(--navy);
-  border-color:var(--peach);
-  background:#fff4e9;
+    color:var(--navy);
+    border-color:var(--peach);
+    background:#fff4e9;
 }
 
 .filter.active {
-  color:white;
-  background:var(--navy);
-  border-color:var(--navy);
+    color:white;
+    background:var(--navy);
+    border-color:var(--navy);
 }
 
-/* QUESTIONS */
+/* ================= QUESTIONS ================= */
 
 .section-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:20px 0 15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:20px 0 15px;
 }
 
 .section-heading h3 {
-  margin:0;
-  color:var(--navy);
-  font-size:20px;
+    margin:0;
+    color:var(--navy);
+    font-size:20px;
 }
 
-.meta {color:var(--muted);font-size:12px}
+.meta {
+    color:var(--muted);
+    font-size:12px;
+}
 
-.question-list {display:grid;gap:15px}
+.question-list {
+    display:grid;
+    gap:15px;
+}
 
 .question-card {
-  padding:21px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  box-shadow:0 3px 12px rgba(16,47,74,.025);
-  transition:.2s;
+    padding:21px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    box-shadow:0 3px 12px rgba(16,47,74,.025);
+    transition:.2s;
 }
 
 .question-card:hover {
-  border-color:#f3c79e;
-  box-shadow:var(--shadow);
-  transform:translateY(-2px);
+    border-color:#f3c79e;
+    box-shadow:var(--shadow);
+    transform:translateY(-2px);
 }
 
 .question-top {
-  display:flex;
-  align-items:flex-start;
-  gap:13px;
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
 }
 
 .avatar {
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  width:45px;
-  height:45px;
-  color:var(--navy);
-  background:var(--pale-orange);
-  border:1px solid #f8dfc8;
-  border-radius:14px;
-  font-size:25px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    width:45px;
+    height:45px;
+    color:var(--navy);
+    background:var(--pale-orange);
+    border:1px solid #f8dfc8;
+    border-radius:14px;
+    font-size:25px;
 }
 
-.question-main {min-width:0;flex:1}
+.question-main {
+    min-width:0;
+    flex:1;
+}
 
 .question-title {
-  margin:1px 0 5px;
-  color:var(--navy);
-  font-size:17px;
-  line-height:1.45;
-  overflow-wrap:anywhere;
+    margin:1px 0 5px;
+    color:var(--navy);
+    font-size:17px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
 }
 
 .question-text {
-  margin:15px 0;
-  color:#536777;
-  font-size:14px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+    margin:15px 0;
+    color:#536777;
+    font-size:14px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
 
 .tag {
-  display:inline-flex;
-  align-items:center;
-  padding:5px 10px;
-  color:#a64b0b;
-  background:#fff1e5;
-  border:1px solid #f8dfc8;
-  border-radius:7px;
-  font-size:11px;
-  font-weight:750;
+    display:inline-flex;
+    align-items:center;
+    padding:5px 10px;
+    color:#a64b0b;
+    background:#fff1e5;
+    border:1px solid #f8dfc8;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:750;
 }
 
 .question-footer {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:15px;
-  padding-top:13px;
-  border-top:1px solid #f2ece6;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:15px;
+    padding-top:13px;
+    border-top:1px solid #f2ece6;
 }
 
-.reply-count {color:var(--muted);font-size:12px}
+.reply-count {
+    color:var(--muted);
+    font-size:12px;
+}
 
 .discussion {
-  margin-top:14px;
-  padding-top:12px;
-  border-top:1px solid #f2ece6;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid #f2ece6;
 }
 
 .comment {
-  padding:12px;
-  margin:8px 0;
-  background:#fff9f3;
-  border:1px solid #f5e9dd;
-  border-radius:10px;
-  font-size:13px;
-  overflow-wrap:anywhere;
+    padding:12px;
+    margin:8px 0;
+    background:#fff9f3;
+    border:1px solid #f5e9dd;
+    border-radius:10px;
+    font-size:13px;
+    overflow-wrap:anywhere;
 }
 
-.comment strong {color:var(--navy)}
-
 .comment-header {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin-bottom:7px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:7px;
 }
 
 .comment-avatar {
-  width:33px;
-  height:33px;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  background:#fff1e5;
-  border:1px solid #f8dfc8;
-  border-radius:10px;
-  font-size:18px;
+    width:33px;
+    height:33px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    background:#fff1e5;
+    border:1px solid #f8dfc8;
+    border-radius:10px;
+    font-size:18px;
 }
 
-.comment-author {font-weight:750;color:var(--navy)}
-.comment-date {color:var(--muted);font-size:11px}
+.comment-author {
+    font-weight:750;
+    color:var(--navy);
+}
 
-.comment-image {
-  display:block;
-  max-width:min(100%,420px);
-  max-height:320px;
-  margin-top:9px;
-  border-radius:10px;
-  object-fit:contain;
+.comment-date {
+    color:var(--muted);
+    font-size:11px;
 }
 
 .small-action {
-  border:1px solid var(--border);
-  background:white;
-  color:var(--navy);
-  border-radius:20px;
-  padding:7px 11px;
-  font-size:12px;
+    border:1px solid var(--border);
+    background:white;
+    color:var(--navy);
+    border-radius:20px;
+    padding:7px 11px;
+    font-size:12px;
 }
 
-.small-action:hover,
-.small-action.liked {
-  color:#d84d45;
-  border-color:#f2c4bf;
-  background:#fff7f6;
+.small-action:hover {
+    color:var(--orange);
+    border-color:#f2c4bf;
+    background:#fff7f6;
 }
 
-/* FORMULAIRE DE RÉPONSE */
+/* ================= RÉPONSES ================= */
 
 .reply-form {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin-top:12px;
-  flex-wrap:wrap;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:12px;
+    flex-wrap:wrap;
 }
 
 .reply-form input[name="reply"] {
-  flex:1;
-  min-width:0;
-  padding:10px 12px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
+    flex:1;
+    min-width:0;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
 }
-  
-/* SIDEBAR */
 
-.sidebar {display:grid;gap:17px}
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    display:grid;
+    gap:17px;
+}
 
 .side-card {
-  padding:21px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  box-shadow:0 4px 15px rgba(16,47,74,.025);
+    padding:21px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    box-shadow:0 4px 15px rgba(16,47,74,.025);
 }
 
 .side-card h3 {
-  margin:0 0 9px;
-  color:var(--navy);
-  font-size:17px;
+    margin:0 0 9px;
+    color:var(--navy);
+    font-size:17px;
 }
 
 .side-card p {
-  margin:0 0 16px;
-  color:var(--muted);
-  font-size:13px;
+    margin:0 0 16px;
+    color:var(--muted);
+    font-size:13px;
 }
 
-.category-list {display:grid}
+.category-list {
+    display:grid;
+}
 
 .category-link {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  width:100%;
-  padding:11px 0;
-  color:var(--text);
-  background:transparent;
-  border:0;
-  border-bottom:1px solid #f2ece6;
-  text-align:left;
-  font-size:12px;
-  transition:.2s;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    width:100%;
+    padding:11px 0;
+    color:var(--text);
+    background:transparent;
+    border:0;
+    border-bottom:1px solid #f2ece6;
+    text-align:left;
+    font-size:12px;
+    transition:.2s;
 }
 
-.category-link:last-child {border-bottom:0}
-.category-link span {color:var(--orange);font-size:17px;transition:.2s}
-.category-link:hover {color:var(--orange)}
-.category-link:hover span {transform:translateX(3px)}
+.category-link:last-child {
+    border-bottom:0;
+}
+
+.category-link span {
+    color:var(--orange);
+    font-size:17px;
+    transition:.2s;
+}
+
+.category-link:hover {
+    color:var(--orange);
+}
+
+.category-link:hover span {
+    transform:translateX(3px);
+}
 
 .guideline {
-  margin:0;
-  padding-left:19px;
-  color:var(--muted);
-  font-size:12px;
+    margin:0;
+    padding-left:19px;
+    color:var(--muted);
+    font-size:12px;
 }
 
-.guideline li {margin:9px 0}
-.guideline li::marker {color:var(--orange)}
+.guideline li {
+    margin:9px 0;
+}
 
-/* ÉTAT VIDE */
+.guideline li::marker {
+    color:var(--orange);
+}
+
+/* ================= ÉTAT VIDE ================= */
 
 .empty-state {
-  padding:38px 22px;
-  color:var(--muted);
-  background:white;
-  border:1px dashed #e9c7a8;
-  border-radius:17px;
-  text-align:center;
-  font-size:14px;
+    padding:38px 22px;
+    color:var(--muted);
+    background:white;
+    border:1px dashed #e9c7a8;
+    border-radius:17px;
+    text-align:center;
+    font-size:14px;
 }
 
 .empty-state strong {
-  display:block;
-  margin-bottom:6px;
-  color:var(--navy);
-  font-size:17px;
+    display:block;
+    margin-bottom:6px;
+    color:var(--navy);
+    font-size:17px;
 }
 
-/* MODALES */
+/* ================= MODALES ================= */
 
 .modal {
-  position:fixed;
-  inset:0;
-  z-index:300;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  overflow-y:auto;
-  padding:20px;
-  background:rgba(7,29,46,.67);
-  backdrop-filter:blur(5px);
+    position:fixed;
+    inset:0;
+    z-index:300;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    overflow-y:auto;
+    padding:20px;
+    background:rgba(7,29,46,.67);
+    backdrop-filter:blur(5px);
 }
 
-.modal.open {display:flex}
+.modal.open {
+    display:flex;
+}
 
 .modal-panel {
-  width:min(560px,100%);
-  max-height:calc(100vh - 40px);
-  overflow-y:auto;
-  padding:26px;
-  background:white;
-  border-radius:22px;
-  box-shadow:0 25px 80px rgba(0,0,0,.25);
-  animation:modalAppear .22s ease;
+    width:min(560px,100%);
+    max-height:calc(100vh - 40px);
+    overflow-y:auto;
+    padding:26px;
+    background:white;
+    border-radius:22px;
+    box-shadow:0 25px 80px rgba(0,0,0,.25);
+    animation:modalAppear .22s ease;
 }
 
 @keyframes modalAppear {
-  from {opacity:0;transform:translateY(10px)}
-  to {opacity:1;transform:translateY(0)}
+    from {
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .modal-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:22px;
 }
 
 .modal-header h2 {
-  margin:0;
-  color:var(--navy);
-  font-size:24px;
+    margin:0;
+    color:var(--navy);
+    font-size:24px;
 }
 
 .close-btn {
-  display:grid;
-  place-items:center;
-  width:39px;
-  height:39px;
-  color:var(--navy);
-  background:#fff1e5;
-  border:0;
-  border-radius:11px;
-  font-size:24px;
+    display:grid;
+    place-items:center;
+    width:39px;
+    height:39px;
+    color:var(--navy);
+    background:#fff1e5;
+    border:0;
+    border-radius:11px;
+    font-size:24px;
 }
 
-.close-btn:hover {color:white;background:var(--navy)}
+.close-btn:hover {
+    color:white;
+    background:var(--navy);
+}
 
-.form-group {margin-bottom:17px}
+/* ================= FORMULAIRES ================= */
+
+.form-group {
+    margin-bottom:17px;
+}
 
 .form-group label {
-  display:block;
-  margin-bottom:7px;
-  color:var(--navy);
-  font-size:13px;
-  font-weight:750;
+    display:block;
+    margin-bottom:7px;
+    color:var(--navy);
+    font-size:13px;
+    font-weight:750;
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
-  width:100%;
-  padding:12px 13px;
-  color:var(--text);
-  background:#fffdfb;
-  border:1px solid var(--border);
-  border-radius:11px;
-  outline:none;
+    width:100%;
+    padding:12px 13px;
+    color:var(--text);
+    background:#fffdfb;
+    border:1px solid var(--border);
+    border-radius:11px;
+    outline:none;
 }
 
-.form-group textarea {min-height:130px;resize:vertical}
+.form-group textarea {
+    min-height:130px;
+    resize:vertical;
+}
 
 .form-note {
-  margin-top:11px;
-  color:var(--muted);
-  font-size:11px;
+    margin-top:11px;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .auth-switch {
-  margin-top:17px;
-  color:var(--muted);
-  font-size:13px;
-  text-align:center;
+    margin-top:17px;
+    color:var(--muted);
+    font-size:13px;
+    text-align:center;
 }
 
 .text-button {
-  padding:0;
-  color:var(--orange);
-  background:none;
-  border:0;
-  font-weight:750;
+    padding:0;
+    color:var(--orange);
+    background:none;
+    border:0;
+    font-weight:750;
 }
 
-.text-button:hover {text-decoration:underline}
-
-.role-choice {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.role-option {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  min-height:105px;
-  padding:14px;
-  border:2px solid var(--border);
-  border-radius:14px;
-  background:white;
-  color:var(--navy);
-  cursor:pointer;
-  transition:.2s;
-}
-
-.role-option span:first-child {font-size:30px}
-.role-option span:last-child {font-size:12px;font-weight:750}
-
-.role-option.selected {
-  border-color:var(--orange);
-  background:#fff6ee;
-  box-shadow:0 0 0 3px rgba(255,116,23,.08);
+.text-button:hover {
+    text-decoration:underline;
 }
 
 .form-message {
-  display:none;
-  padding:11px 13px;
-  margin-bottom:15px;
-  border-radius:10px;
-  font-size:13px;
+    display:none;
+    padding:11px 13px;
+    margin-bottom:15px;
+    border-radius:10px;
+    font-size:13px;
 }
 
-.form-message.show {display:block}
-.form-message.error {color:#9d2929;background:#fff0ef}
-.form-message.success {color:#17643b;background:#eaf8ef}
-
-/* MES QUESTIONS */
-
-.my-questions-bar {
-  display:none;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:13px 16px;
-  margin-bottom:18px;
-  background:#fff1e5;
-  border:1px solid #f8dfc8;
-  border-radius:12px;
+.form-message.show {
+    display:block;
 }
 
-.my-questions-bar.visible {display:flex}
-
-.my-questions-bar strong {color:var(--navy);font-size:14px}
-
-/* COPYRIGHT */
-
-.copyright {
-  padding:20px 0;
-  color:var(--muted);
-  background:var(--cream);
-  border-top:1px solid #f0e6dd;
-  font-size:12px;
-  text-align:center;
+.form-message.error {
+    color:#9d2929;
+    background:#fff0ef;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:980px) {
-  .navbar {gap:15px}
-  .nav-links {gap:13px}
-  .layout {grid-template-columns:minmax(0,1fr) 270px;gap:18px}
-  .hero-content {gap:20px}
+.form-message.success {
+    color:#17643b;
+    background:#eaf8ef;
 }
 
-@media(max-width:800px) {
-  .navbar {padding:15px 0;flex-direction:column;gap:17px}
-  .nav-links {width:100%;justify-content:center;gap:12px 18px}
-  .hero {padding:45px 0 50px}
-  .hero-content {grid-template-columns:1fr;text-align:center}
-  .hero h1,.hero p {margin-left:auto;margin-right:auto}
-  .eyebrow {justify-content:center}
-  .hero-art {min-height:380px}
-  .layout {grid-template-columns:1fr}
-  .sidebar {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-}
+/* ================= GOOGLE ================= */
 
-@media(max-width:520px) {
-  .container {width:92%}
-  .brand-mark {width:46px;height:46px}
-  .logo-name {font-size:23px}
-  .logo-tagline {font-size:7px;letter-spacing:.5px}
-  .nav-links {gap:10px 13px}
-  .nav-links>a:not(.external-icon) {font-size:12px}
-  .hero {padding:38px 0 42px}
-  h1 {font-size:35px}
-  .hero p {font-size:14px}
-  .hero-art {min-height:330px}
-  .leyla-visual {min-height:320px;padding:15px 5px}
-  .leyla-frame {max-width:270px}
-  .leyla-frame img {max-width:245px}
-  .floating-icon {width:47px;height:47px;border-radius:14px}
-  .floating-icon svg {width:23px;height:23px}
-  .icon-question {left:0}
-  .icon-answer {right:0}
-  .icon-discussion {right:-3px}
-  .icon-message {right:2%}
-  .icon-check {left:1%}
-  .icon-help {left:-3px}
-  main {padding:32px 0 48px}
-  .toolbar {flex-direction:column}
-  .toolbar .btn {width:100%}
-  .filters {gap:7px}
-  .filter {padding:7px 10px;font-size:11px}
-  .sidebar {grid-template-columns:1fr}
-  .question-card {padding:16px}
-  .question-title {font-size:15px}
-  .modal {padding:12px}
-  .modal-panel {max-height:calc(100vh - 24px);padding:20px}
-  .account-tab {top:auto;bottom:22px;min-height:105px}
-  .account-menu {top:auto;bottom:22px;right:58px;transform:none}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
-  }
-}
-  .google-login {
+.google-login {
     width:100%;
     min-height:49px;
-
     display:flex;
     align-items:center;
     justify-content:center;
     gap:12px;
-
     margin-top:15px;
     padding:11px 16px;
-
     color:#263746;
     background:#fff;
-
     border:1px solid #dfe4e8;
     border-radius:12px;
-
     font-size:14px;
     font-weight:750;
-
     transition:.2s;
 }
 
@@ -945,165 +1049,340 @@ main {padding:44px 0 70px}
     box-shadow:0 4px 13px rgba(16,47,74,.08);
 }
 
+.google-login:disabled {
+    opacity:.6;
+    cursor:wait;
+}
+
 .google-login svg {
     width:21px;
     height:21px;
     flex-shrink:0;
 }
- /* EDUCTIK — NAVBAR PROFILE */
 
-.nav-account {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+/* ================= MES QUESTIONS ================= */
+
+.my-questions-bar {
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:13px 16px;
+    margin-bottom:18px;
+    background:#fff1e5;
+    border:1px solid #f8dfc8;
+    border-radius:12px;
 }
 
-.nav-account-btn {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1.5px solid rgba(16,47,74,.15);
-    border-radius: 50%;
-    background: #fffaf5;
-    color: #102f4a;
-    cursor: pointer;
-    transition: .3s ease;
+.my-questions-bar.visible {
+    display:flex;
 }
 
-.nav-account-btn svg {
-    width: 23px;
-    height: 23px;
+.my-questions-bar strong {
+    color:var(--navy);
+    font-size:14px;
 }
 
-.nav-account-btn:hover {
-    background: #102f4a;
-    color: white;
-    border-color: #ff7417;
-    transform: translateY(-2px);
+/* ================= COPYRIGHT ================= */
+
+.copyright {
+    padding:20px 0;
+    color:var(--muted);
+    background:var(--cream);
+    border-top:1px solid #f0e6dd;
+    font-size:12px;
+    text-align:center;
 }
 
-.account-menu {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    width: 245px;
-    padding: 12px;
-    background: white;
-    border: 1px solid rgba(16,47,74,.08);
-    border-radius: 17px;
-    box-shadow: 0 12px 35px rgba(16,47,74,.15);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: .25s ease;
-    z-index: 9999;
-}
+/* ================= RESPONSIVE ================= */
 
-.account-menu.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
+@media(max-width:980px) {
+    .navbar {
+        gap:15px;
+    }
 
-.account-menu-header {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 13px;
-    margin-bottom: 8px;
-    background: #fff4e9;
-    border-radius: 12px;
-}
+    .nav-links {
+        gap:13px;
+    }
 
-.account-menu-header strong {
-    color: #102f4a;
-    font-size: 15px;
-}
+    .layout {
+        grid-template-columns:minmax(0,1fr) 270px;
+        gap:18px;
+    }
 
-.account-menu-header span {
-    color: #718096;
-    font-size: 12px;
-}
-
-.account-menu button {
-    width: 100%;
-    padding: 11px 12px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: #102f4a;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.account-menu button:hover {
-    background: #fff4e9;
-    color: #ff7417;
+    .hero-content {
+        gap:20px;
+    }
 }
 
 @media(max-width:800px) {
+    .navbar {
+        padding:15px 0;
+        flex-direction:column;
+        gap:17px;
+    }
+
+    .nav-links {
+        width:100%;
+        justify-content:center;
+        gap:12px 18px;
+    }
+
+    .hero {
+        padding:45px 0 50px;
+    }
+
+    .hero-content {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero h1,
+    .hero p {
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .eyebrow {
+        justify-content:center;
+    }
+
+    .hero-art {
+        min-height:380px;
+    }
+
+    .layout {
+        grid-template-columns:1fr;
+    }
+
+    .sidebar {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        align-items:start;
+    }
+
     .nav-account {
-        margin-left: 5px;
+        margin-left:5px;
     }
 
     .account-menu {
-        right: 0;
-        width: 225px;
+        right:0;
+        width:225px;
     }
-} 
+}
+
+@media(max-width:520px) {
+    .container {
+        width:92%;
+    }
+
+    .brand-mark {
+        width:46px;
+        height:46px;
+    }
+
+    .logo-name {
+        font-size:23px;
+    }
+
+    .logo-tagline {
+        font-size:7px;
+        letter-spacing:.5px;
+    }
+
+    .nav-links {
+        gap:10px 13px;
+    }
+
+    .nav-links>a:not(.external-icon) {
+        font-size:12px;
+    }
+
+    .hero {
+        padding:38px 0 42px;
+    }
+
+    h1 {
+        font-size:35px;
+    }
+
+    .hero p {
+        font-size:14px;
+    }
+
+    .hero-art {
+        min-height:330px;
+    }
+
+    .leyla-visual {
+        min-height:320px;
+        padding:15px 5px;
+    }
+
+    .leyla-frame {
+        max-width:270px;
+    }
+
+    .leyla-frame img {
+        max-width:245px;
+    }
+
+    .floating-icon {
+        width:47px;
+        height:47px;
+        border-radius:14px;
+    }
+
+    .floating-icon svg {
+        width:23px;
+        height:23px;
+    }
+
+    .icon-question {
+        left:0;
+    }
+
+    .icon-answer {
+        right:0;
+    }
+
+    .icon-discussion {
+        right:-3px;
+    }
+
+    .icon-message {
+        right:2%;
+    }
+
+    .icon-check {
+        left:1%;
+    }
+
+    .icon-help {
+        left:-3px;
+    }
+
+    main {
+        padding:32px 0 48px;
+    }
+
+    .toolbar {
+        flex-direction:column;
+    }
+
+    .toolbar .btn {
+        width:100%;
+    }
+
+    .filters {
+        gap:7px;
+    }
+
+    .filter {
+        padding:7px 10px;
+        font-size:11px;
+    }
+
+    .sidebar {
+        grid-template-columns:1fr;
+    }
+
+    .question-card {
+        padding:16px;
+    }
+
+    .question-title {
+        font-size:15px;
+    }
+
+    .modal {
+        padding:12px;
+    }
+
+    .modal-panel {
+        max-height:calc(100vh - 24px);
+        padding:20px;
+    }
+
+    .account-menu {
+        top:auto;
+        bottom:22px;
+        right:58px;
+        transform:none;
+    }
+
+    .account-menu.active {
+        transform:none;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:auto!important;
+        animation:none!important;
+        transition:none!important;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- ================= HEADER ================= -->
+
 <header>
+
 <div class="container navbar">
 
 <a href="index.html" class="logo" aria-label="eductik, accueil">
+
 <svg class="brand-mark" viewBox="0 0 100 100">
-<rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
-<circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
-<rect x="4" y="54" width="42" height="42" rx="10" fill="#ffd6a3"/>
-<g transform="rotate(-9 72 75)">
-<rect x="51" y="54" width="42" height="42" rx="10" fill="#ff7417"/>
-<path d="M61 75l8 8 16-19" fill="none" stroke="#fffaf5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+    <rect x="4" y="4" width="42" height="42" rx="10" fill="#102f4a"/>
+    <circle cx="72" cy="25" r="21" fill="#ffd6a3"/>
+    <rect x="4" y="54" width="42" height="42" rx="10" fill="#ffd6a3"/>
+    <g transform="rotate(-9 72 75)">
+        <rect x="51" y="54" width="42" height="42" rx="10" fill="#ff7417"/>
+        <path d="M61 75l8 8 16-19" fill="none" stroke="#fffaf5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
 </svg>
 
 <span class="logo-copy">
-<span class="logo-name">educt<span class="brand-i">ı</span>k</span>
-<span class="logo-tagline">TOUT POUR ENSEIGNER, UN CLIC POUR AVANCER !</span>
+    <span class="logo-name">educt<span class="brand-i">ı</span>k</span>
+    <span class="logo-tagline">TOUT POUR ENSEIGNER, UN CLIC POUR AVANCER !</span>
 </span>
+
 </a>
 
 <nav class="nav-links" aria-label="Navigation principale">
+
     <a href="index.html">Accueil</a>
     <a href="niveaux.html">Niveaux</a>
     <a href="ressources.html">Ressources</a>
     <a href="communaute.html" class="active" aria-current="page">Communauté</a>
     <a href="index.html#apropos" class="nav-button">À propos</a>
 
-    <!-- COMPTE EDUCTIK -->
     <div class="nav-account">
+
         <button class="nav-account-btn" id="accountTab"
                 type="button" aria-label="Mon profil">
+
             <svg viewBox="0 0 24 24" fill="none"
                  xmlns="http://www.w3.org/2000/svg">
+
                 <circle cx="12" cy="8" r="4"
                         stroke="currentColor" stroke-width="1.8"/>
+
                 <path d="M4 21C4 16.8 7.4 14 12 14C16.6 14 20 16.8 20 21"
                       stroke="currentColor" stroke-width="1.8"
                       stroke-linecap="round"/>
+
             </svg>
+
         </button>
 
         <div class="account-menu" id="accountMenu">
+
             <div class="account-menu-header">
                 <strong>Mon profil</strong>
                 <span id="accountUserName">Bienvenue sur eductik</span>
@@ -1112,308 +1391,475 @@ main {padding:44px 0 70px}
             <button type="button" id="myQuestionsBtn">Mes questions</button>
             <button type="button" id="editProfileBtn">Modifier mon profil</button>
             <button type="button" id="logoutBtn">Se déconnecter</button>
+
         </div>
+
     </div>
+
 </nav>
 
 </div>
 </header>
 
-<!-- HERO -->
+<!-- ================= HERO ================= -->
 
 <section class="hero">
+
 <div class="container hero-content">
 
-<div class="hero-copy">
-<span class="eyebrow">eductik · Communauté pédagogique</span>
+    <div class="hero-copy">
 
-<h1>Une question ?<br>Échangeons ensemble.</h1>
+        <span class="eyebrow">eductik · Communauté pédagogique</span>
 
-<p>
-Un espace d’entraide dédié aux enseignants de français
-pour partager leurs expériences, discuter des démarches
-pédagogiques et échanger autour de l’enseignement
-de la compréhension de l’écrit.
-</p>
-</div>
+        <h1>Une question ?<br>Échangeons ensemble.</h1>
 
-<div class="hero-art">
-<div class="leyla-visual">
+        <p>
+            Un espace d’entraide dédié aux enseignants de français
+            pour partager leurs expériences, discuter des démarches
+            pédagogiques et échanger autour de l’enseignement
+            de la compréhension de l’écrit.
+        </p>
 
-<div class="floating-icon icon-question" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.1 1-2 1.4-2 3"/>
-<path d="M12 17.5h.01"/>
-</svg>
-</div>
+    </div>
 
-<div class="floating-icon icon-answer orange" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<path d="M4 5h16v12H9l-5 4z"/>
-<path d="m8 11 2.5 2.5L16 8"/>
-</svg>
-</div>
+    <div class="hero-art">
 
-<div class="floating-icon icon-discussion" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-3.7A7.2 7.2 0 0 1 4 12c0-4.2 3.6-7.5 8-7.5s8 2.8 8 7Z"/>
-<path d="M8 12h.01M12 12h.01M16 12h.01"/>
-</svg>
-</div>
+        <div class="leyla-visual">
 
-<div class="floating-icon icon-message orange" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<path d="M4 5h16v12H9l-5 4z"/>
-<path d="M8 9h8M8 13h5"/>
-</svg>
-</div>
+            <div class="floating-icon icon-question" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-1.1 1-2 1.4-2 3"/>
+                    <path d="M12 17.5h.01"/>
+                </svg>
+            </div>
 
-<div class="floating-icon icon-check" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<path d="m7.5 12 3 3 6-6"/>
-</svg>
-</div>
+            <div class="floating-icon icon-answer orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5h16v12H9l-5 4z"/>
+                    <path d="m8 11 2.5 2.5L16 8"/>
+                </svg>
+            </div>
 
-<div class="floating-icon icon-help orange" aria-hidden="true">
-<svg viewBox="0 0 24 24">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-<circle cx="9" cy="7" r="4"/>
-<path d="M20 8v6M17 11h6"/>
-</svg>
-</div>
+            <div class="floating-icon icon-discussion" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.2-3.7A7.2 7.2 0 0 1 4 12c0-4.2 3.6-7.5 8-7.5s8 2.8 8 7Z"/>
+                    <path d="M8 12h.01M12 12h.01M16 12h.01"/>
+                </svg>
+            </div>
 
-<div class="leyla-frame">
-<img src="leyla-communaute.jpg" alt="Leyla, enseignante de français">
-</div>
+            <div class="floating-icon icon-message orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5h16v12H9l-5 4z"/>
+                    <path d="M8 9h8M8 13h5"/>
+                </svg>
+            </div>
 
-</div>
-</div>
+            <div class="floating-icon icon-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m7.5 12 3 3 6-6"/>
+                </svg>
+            </div>
+
+            <div class="floating-icon icon-help orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M20 8v6M17 11h6"/>
+                </svg>
+            </div>
+
+            <div class="leyla-frame">
+                <img src="leyla-communaute.jpg" alt="Leyla, enseignante de français">
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 </section>
-<!-- CONTENU -->
+
+<!-- ================= CONTENU ================= -->
 
 <main class="container">
 
 <section class="welcome">
-<h2>La parole aux enseignants</h2>
-<p>
-Échangeons autour des stratégies de lecture,
-des activités et des démarches pour enseigner
-la compréhension de l’écrit.
-</p>
+
+    <h2>La parole aux enseignants</h2>
+
+    <p>
+        Échangeons autour des stratégies de lecture,
+        des activités et des démarches pour enseigner
+        la compréhension de l’écrit.
+    </p>
+
 </section>
 
 <div class="layout">
 
 <section aria-label="Questions de la communauté">
 
-<div class="toolbar">
-<input class="search" type="search" id="searchInput"
-placeholder="Rechercher une question..."
-aria-label="Rechercher une question">
+    <div class="toolbar">
 
-<button class="btn btn-orange" id="askButton" type="button">
-＋ Poser une question
-</button>
-</div>
+        <input
+            class="search"
+            type="search"
+            id="searchInput"
+            placeholder="Rechercher une question..."
+            aria-label="Rechercher une question"
+        >
 
-<div class="filters" id="filters">
-<button class="filter active" data-category="Toutes" type="button">Toutes</button>
-<button class="filter" data-category="Compréhension écrite" type="button">Compréhension écrite</button>
-<button class="filter" data-category="Compréhension orale" type="button">Compréhension orale</button>
-<button class="filter" data-category="Production écrite" type="button">Production écrite</button>
-<button class="filter" data-category="Production orale" type="button">Production orale</button>
-<button class="filter" data-category="Grammaire et langue" type="button">Grammaire et langue</button>
-<button class="filter" data-category="Autre" type="button">Autre</button>
-</div>
+        <button class="btn btn-orange" id="askButton" type="button">
+            ＋ Poser une question
+        </button>
 
-<div class="my-questions-bar" id="myQuestionsBar">
-<strong>📚 Mes questions</strong>
-<button class="small-action" id="showAllQuestions" type="button">Voir toutes les questions</button>
-</div>
+    </div>
 
-<div class="section-heading">
-<h3 id="questionsHeading">Questions récentes</h3>
-<span class="meta" id="questionCount">Chargement...</span>
-</div>
+    <div class="filters" id="filters">
 
-<div class="question-list" id="questionList"></div>
+        <button class="filter active" data-category="Toutes" type="button">Toutes</button>
+
+        <button class="filter" data-category="Compréhension écrite" type="button">
+            Compréhension écrite
+        </button>
+
+        <button class="filter" data-category="Compréhension orale" type="button">
+            Compréhension orale
+        </button>
+
+        <button class="filter" data-category="Production écrite" type="button">
+            Production écrite
+        </button>
+
+        <button class="filter" data-category="Production orale" type="button">
+            Production orale
+        </button>
+
+        <button class="filter" data-category="Grammaire et langue" type="button">
+            Grammaire et langue
+        </button>
+
+        <button class="filter" data-category="Autre" type="button">
+            Autre
+        </button>
+
+    </div>
+
+    <div class="my-questions-bar" id="myQuestionsBar">
+
+        <strong>📚 Mes questions</strong>
+
+        <button class="small-action" id="showAllQuestions" type="button">
+            Voir toutes les questions
+        </button>
+
+    </div>
+
+    <div class="section-heading">
+
+        <h3 id="questionsHeading">Questions récentes</h3>
+
+        <span class="meta" id="questionCount">Chargement...</span>
+
+    </div>
+
+    <div class="question-list" id="questionList"></div>
 
 </section>
 
+<!-- ================= SIDEBAR ================= -->
+
 <aside class="sidebar">
 
-<div class="side-card">
-<h3>Participez à la communauté</h3>
-<p>
-Une difficulté dans l’enseignement de la compréhension
-de l’écrit ? Partagez votre expérience et échangez
-avec d’autres enseignants.
-</p>
-<p>
-Posez vos questions, proposez des pistes pédagogiques
-et enrichissez les échanges.
-</p>
-<button class="btn btn-orange" type="button"
-onclick="document.getElementById('askButton').click()">
-Poser une question
-</button>
-</div>
+    <div class="side-card">
 
-<div class="side-card">
-<h3>Thématiques</h3>
-<div class="category-list">
-<button class="category-link" data-side-category="Compréhension écrite">Compréhension écrite <span>→</span></button>
-<button class="category-link" data-side-category="Compréhension orale">Compréhension orale <span>→</span></button>
-<button class="category-link" data-side-category="Production écrite">Production écrite <span>→</span></button>
-<button class="category-link" data-side-category="Production orale">Production orale <span>→</span></button>
-<button class="category-link" data-side-category="Grammaire et langue">Grammaire et langue <span>→</span></button>
-<button class="category-link" data-side-category="Autre">Autres questions <span>→</span></button>
-</div>
-</div>
+        <h3>Participez à la communauté</h3>
 
-<div class="side-card">
-<h3>Quelques règles</h3>
-<ul class="guideline">
-<li>Respecter les autres membres.</li>
-<li>Poser des questions claires et précises.</li>
-<li>Privilégier les échanges pédagogiques constructifs.</li>
-<li>Partager des expériences utiles à la communauté.</li>
-<li>Ne pas publier de données personnelles sur les élèves.</li>
-</ul>
-</div>
+        <p>
+            Une difficulté dans l’enseignement de la compréhension
+            de l’écrit ? Partagez votre expérience et échangez
+            avec d’autres enseignants.
+        </p>
+
+        <p>
+            Posez vos questions, proposez des pistes pédagogiques
+            et enrichissez les échanges.
+        </p>
+
+        <button class="btn btn-orange" type="button"
+                onclick="document.getElementById('askButton').click()">
+            Poser une question
+        </button>
+
+    </div>
+
+    <div class="side-card">
+
+        <h3>Thématiques</h3>
+
+        <div class="category-list">
+
+            <button class="category-link" data-side-category="Compréhension écrite">
+                Compréhension écrite <span>→</span>
+            </button>
+
+            <button class="category-link" data-side-category="Compréhension orale">
+                Compréhension orale <span>→</span>
+            </button>
+
+            <button class="category-link" data-side-category="Production écrite">
+                Production écrite <span>→</span>
+            </button>
+
+            <button class="category-link" data-side-category="Production orale">
+                Production orale <span>→</span>
+            </button>
+
+            <button class="category-link" data-side-category="Grammaire et langue">
+                Grammaire et langue <span>→</span>
+            </button>
+
+            <button class="category-link" data-side-category="Autre">
+                Autres questions <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="side-card">
+
+        <h3>Quelques règles</h3>
+
+        <ul class="guideline">
+            <li>Respecter les autres membres.</li>
+            <li>Poser des questions claires et précises.</li>
+            <li>Privilégier les échanges pédagogiques constructifs.</li>
+            <li>Partager des expériences utiles à la communauté.</li>
+            <li>Ne pas publier de données personnelles sur les élèves.</li>
+        </ul>
+
+    </div>
 
 </aside>
+
 </div>
 </main>
 
-<!-- MODALE AUTHENTIFICATION -->
+<!-- ================= MODALE AUTHENTIFICATION ================= -->
 
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-hidden="true">
+
 <div class="modal-panel">
 
-<div class="modal-header">
-<h2 id="authTitle">Bienvenue sur eductik</h2>
-<button class="close-btn" type="button" data-close="authModal">×</button>
+    <div class="modal-header">
+
+        <h2 id="authTitle">Bienvenue sur eductik</h2>
+
+        <button class="close-btn" type="button" data-close="authModal">×</button>
+
+    </div>
+
+    <div class="form-message" id="authMessage"></div>
+
+    <form id="authForm">
+
+        <div id="signupFields" style="display:none">
+
+            <div class="form-group">
+
+                <label for="signupName">Nom et prénom</label>
+
+                <input
+                    id="signupName"
+                    type="text"
+                    maxlength="60"
+                    autocomplete="name"
+                    placeholder="Votre nom et prénom"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="authEmail">Adresse e-mail</label>
+
+            <input
+                id="authEmail"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="exemple@email.com"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="authPassword">Mot de passe</label>
+
+            <input
+                id="authPassword"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="Au moins 6 caractères"
+            >
+
+        </div>
+
+        <button class="btn btn-orange" id="authSubmit"
+                type="submit" style="width:100%">
+            Se connecter
+        </button>
+
+    </form>
+
+    <button type="button" class="google-login" id="googleLoginButton">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
+            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
+            <path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/>
+            <path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+        </svg>
+
+        Continuer avec Google
+
+    </button>
+
+    <div class="auth-switch">
+
+        <span id="authSwitchText">Vous n'avez pas encore de compte ?</span>
+
+        <button type="button" class="text-button" id="authSwitchButton">
+            Créer un compte
+        </button>
+
+    </div>
+
+    <p class="form-note">
+        En créant votre compte, vous pourrez participer aux échanges
+        de la communauté eductik.
+    </p>
+
+</div>
 </div>
 
-<div class="form-message" id="authMessage"></div>
-
-<form id="authForm">
-
-<div id="signupFields" style="display:none">
-
-</div>
-
-<div class="form-group">
-<label for="authEmail">Adresse e-mail</label>
-<input id="authEmail" type="email" required autocomplete="email" placeholder="exemple@email.com">
-</div>
-
-<div class="form-group">
-<label for="authPassword">Mot de passe</label>
-<input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Au moins 6 caractères">
-</div>
-
-<button class="btn btn-orange" id="authSubmit" type="submit" style="width:100%">
-Se connecter
-</button>
-
-</form>
-<button type="button" class="google-login" id="googleLoginButton">
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
-        <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
-        <path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/>
-        <path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/>
-    </svg>
-    Continuer avec Google
-</button>
-<div class="auth-switch">
-<span id="authSwitchText">Vous n'avez pas encore de compte ?</span>
-<button type="button" class="text-button" id="authSwitchButton">Créer un compte</button>
-</div>
-
-<p class="form-note">
-En créant votre compte, vous pourrez participer aux échanges de la communauté eductik.
-</p>
-
-</div>
-</div>
-
-<!-- MODALE QUESTION -->
+<!-- ================= MODALE QUESTION ================= -->
 
 <div class="modal" id="questionModal" role="dialog" aria-modal="true" aria-hidden="true">
+
 <div class="modal-panel">
 
-<div class="modal-header">
-<h2>Poser une question</h2>
-<button class="close-btn" type="button" data-close="questionModal">×</button>
+    <div class="modal-header">
+
+        <h2>Poser une question</h2>
+
+        <button class="close-btn" type="button" data-close="questionModal">×</button>
+
+    </div>
+
+    <div class="form-message" id="questionMessage"></div>
+
+    <form id="questionForm">
+
+        <div class="form-group">
+
+            <label for="categoryInput">Thématique</label>
+
+            <select id="categoryInput" name="category" required>
+
+                <option value="Compréhension écrite">Compréhension écrite</option>
+                <option value="Compréhension orale">Compréhension orale</option>
+                <option value="Production écrite">Production écrite</option>
+                <option value="Production orale">Production orale</option>
+                <option value="Grammaire et langue">Grammaire et langue</option>
+                <option value="Autre">Autre</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="bodyInput">Votre question</label>
+
+            <textarea
+                id="bodyInput"
+                name="body"
+                maxlength="3000"
+                required
+                placeholder="Expliquez votre question ou la difficulté rencontrée..."
+            ></textarea>
+
+        </div>
+
+        <button class="btn btn-orange" type="submit">
+            Publier la question
+        </button>
+
+        <p class="form-note">
+            Votre nom et votre profil seront associés automatiquement à votre publication.
+        </p>
+
+    </form>
+
+</div>
 </div>
 
-<div class="form-message" id="questionMessage"></div>
-
-<form id="questionForm">
-  
-<div class="form-group">
-<label for="categoryInput">Thématique</label>
-<select id="categoryInput" name="category" required>
-<option value="Compréhension écrite">Compréhension écrite</option>
-<option value="Compréhension orale">Compréhension orale</option>
-<option value="Production écrite">Production écrite</option>
-<option value="Production orale">Production orale</option>
-<option value="Grammaire et langue">Grammaire et langue</option>
-<option value="Autre">Autre</option>
-</select>
-</div>
-
-<div class="form-group">
-<label for="bodyInput">Votre question</label>
-<textarea id="bodyInput" name="body" maxlength="3000" required
-placeholder="Expliquez votre question ou la difficulté rencontrée..."></textarea>
-</div>
-
-<button class="btn btn-orange" type="submit">Publier la question</button>
-
-<p class="form-note">Votre nom et votre profil seront associés automatiquement à votre publication.</p>
-
-</form>
-</div>
-</div>
-
-<!-- MODALE PROFIL -->
+<!-- ================= MODALE PROFIL ================= -->
 
 <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+
 <div class="modal-panel">
 
-<div class="modal-header">
-<h2>Modifier mon profil</h2>
-<button class="close-btn" type="button" data-close="profileModal">×</button>
+    <div class="modal-header">
+
+        <h2>Modifier mon profil</h2>
+
+        <button class="close-btn" type="button" data-close="profileModal">×</button>
+
+    </div>
+
+    <div class="form-message" id="profileMessage"></div>
+
+    <form id="profileForm">
+
+        <div class="form-group">
+
+            <label for="profileName">Nom et prénom</label>
+
+            <input
+                id="profileName"
+                type="text"
+                maxlength="60"
+                required
+            >
+
+        </div>
+
+        <button class="btn btn-orange" type="submit" style="width:100%">
+            Enregistrer les modifications
+        </button>
+
+    </form>
+
+</div>
 </div>
 
-<div class="form-message" id="profileMessage"></div>
-
-<form id="profileForm">
-
-<div class="form-group">
-<label for="profileName">Nom et prénom</label>
-<input id="profileName" type="text" maxlength="60" required>
-</div>
-  
-<button class="btn btn-orange" type="submit" style="width:100%">
-Enregistrer les modifications
-</button>
-</form>
-  
-</div>
-</div>
+<!-- ================= COPYRIGHT ================= -->
 
 <div class="copyright">
-© 2026 eductik — Tous droits réservés.
+    © 2026 eductik — Tous droits réservés.
 </div>
+
+<!-- ================= JAVASCRIPT ================= -->
 
 <script>
 "use strict";
@@ -1423,6 +1869,7 @@ Enregistrer les modifications
 ========================================= */
 
 const SUPABASE_URL = "https://gxztteylmztlxikhrhwo.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_sDtCL2dhLqT8iZzAkhjegg_K2p7Kz_d";
 
 const supabaseClient = window.supabase.createClient(
@@ -1438,9 +1885,8 @@ let currentUser = null;
 let currentProfile = null;
 let questions = [];
 let selectedCategory = "Toutes";
-let selectedAvatar = "enseignante";
-let selectedProfileAvatar = "enseignante";
 let onlyMyQuestions = false;
+let authMode = "login";
 
 const questionList = document.getElementById("questionList");
 const questionCount = document.getElementById("questionCount");
@@ -1458,6 +1904,7 @@ const accountMenu = document.getElementById("accountMenu");
 ========================================= */
 
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -1465,75 +1912,109 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#039;"
     })[char]);
+
 }
 
 function formatDate(date) {
+
     if (!date) return "";
 
     return new Date(date).toLocaleDateString("fr-FR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+        day:"numeric",
+        month:"long",
+        year:"numeric"
     });
-}
 
-function avatarEmoji(type) {
-    return type === "enseignant" ? "👨🏻‍🏫" : "👩🏻‍🏫";
 }
 
 function showMessage(elementId, message, type = "error") {
+
     const element = document.getElementById(elementId);
+
+    if (!element) return;
+
     element.textContent = message;
     element.className = `form-message show ${type}`;
+
 }
 
 function hideMessage(elementId) {
+
     const element = document.getElementById(elementId);
+
+    if (!element) return;
+
     element.textContent = "";
     element.className = "form-message";
+
 }
 
+/* =========================================
+   MODALES
+========================================= */
+
 function openModal(modalElement) {
+
     modalElement.classList.add("open");
+
     modalElement.setAttribute("aria-hidden", "false");
+
     document.body.classList.add("modal-open");
+
 }
 
 function closeModal(modalElement) {
+
     modalElement.classList.remove("open");
+
     modalElement.setAttribute("aria-hidden", "true");
 
     if (!document.querySelector(".modal.open")) {
         document.body.classList.remove("modal-open");
     }
+
 }
 
 document.querySelectorAll("[data-close]").forEach(button => {
+
     button.addEventListener("click", () => {
+
         const target = document.getElementById(button.dataset.close);
+
         if (target) closeModal(target);
+
     });
+
 });
 
-document.querySelectorAll(".modal").forEach(element => {
-    element.addEventListener("click", event => {
-        if (event.target === element) closeModal(element);
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            closeModal(modal);
+        }
+
     });
+
 });
 
 document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
+
         document.querySelectorAll(".modal.open").forEach(closeModal);
+
     }
+
 });
 
 /* =========================================
    AUTHENTIFICATION : INTERFACE
 ========================================= */
 
-let authMode = "login";
-
 function setAuthMode(mode) {
+
     authMode = mode;
 
     const signup = mode === "signup";
@@ -1550,7 +2031,9 @@ function setAuthMode(mode) {
         signup ? "Créer mon compte" : "Se connecter";
 
     document.getElementById("authSwitchText").textContent =
-        signup ? "Vous avez déjà un compte ?" : "Vous n'avez pas encore de compte ?";
+        signup
+            ? "Vous avez déjà un compte ?"
+            : "Vous n'avez pas encore de compte ?";
 
     document.getElementById("authSwitchButton").textContent =
         signup ? "Se connecter" : "Créer un compte";
@@ -1559,40 +2042,302 @@ function setAuthMode(mode) {
         signup ? "new-password" : "current-password";
 
     hideMessage("authMessage");
+
 }
 
-document.getElementById("authSwitchButton").addEventListener("click", () => {
+document.getElementById("authSwitchButton")
+.addEventListener("click", () => {
+
     setAuthMode(authMode === "login" ? "signup" : "login");
-});
 
-document.querySelectorAll("[data-avatar]").forEach(button => {
-    button.addEventListener("click", () => {
-        selectedAvatar = button.dataset.avatar;
-
-        document.querySelectorAll("[data-avatar]").forEach(option => {
-            option.classList.toggle("selected", option === button);
-        });
-    });
 });
 
 function openAuth(mode = "login") {
-    accountMenu.classList.remove("open");
+
+    accountMenu.classList.remove("active");
+
     setAuthMode(mode);
+
     openModal(authModal);
+
 }
 
 /* =========================================
-   AUTHENTIFICATION : INSCRIPTION / CONNEXION
+   PROFIL UTILISATEUR
 ========================================= */
 
-document.getElementById("authForm").addEventListener("submit", async event => {
+async function loadCurrentProfile() {
+
+    if (!currentUser) {
+
+        currentProfile = null;
+
+        updateAccountInterface();
+
+        return;
+    }
+
+    const metadataName =
+        currentUser.user_metadata?.display_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.email?.split("@")[0] ||
+        "Enseignant(e)";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("id,display_name")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (data) {
+
+            currentProfile = data;
+
+        } else {
+
+            const { data: newProfile, error: insertError } =
+                await supabaseClient
+                    .from("profiles")
+                    .upsert({
+                        id:currentUser.id,
+                        display_name:metadataName
+                    })
+                    .select("id,display_name")
+                    .single();
+
+            if (insertError) throw insertError;
+
+            currentProfile = newProfile;
+
+        }
+
+    } catch (error) {
+
+        console.error("Erreur profil :", error);
+
+        currentProfile = {
+            id:currentUser.id,
+            display_name:metadataName
+        };
+
+    }
+
+    updateAccountInterface();
+
+}
+
+/* =========================================
+   INTERFACE DU COMPTE
+========================================= */
+
+function updateAccountInterface() {
+
+    const loggedIn = Boolean(currentUser);
+
+    accountMenu.classList.remove("active");
+
+    if (!loggedIn) {
+
+        accountTab.setAttribute("aria-label", "Se connecter");
+
+        accountMenu.innerHTML = `
+
+            <div class="account-menu-header">
+
+                <strong>Bienvenue sur eductik</strong>
+
+                <span>
+                    Connectez-vous pour participer à la communauté.
+                </span>
+
+            </div>
+
+            <button type="button" data-account-action="login">
+                Se connecter
+            </button>
+
+            <button type="button" data-account-action="signup">
+                Créer un compte
+            </button>
+
+        `;
+
+    } else {
+
+        const name =
+            currentProfile?.display_name || "Enseignant(e)";
+
+        accountTab.setAttribute("aria-label", "Mon profil");
+
+        accountMenu.innerHTML = `
+
+            <div class="account-menu-header">
+
+                <strong>Mon profil</strong>
+
+                <span>${escapeHTML(name)}</span>
+
+            </div>
+
+            <button type="button" data-account-action="questions">
+                Mes questions
+            </button>
+
+            <button type="button" data-account-action="profile">
+                Modifier mon profil
+            </button>
+
+            <button type="button" data-account-action="logout">
+                Se déconnecter
+            </button>
+
+        `;
+
+    }
+
+}
+
+/* =========================================
+   MENU COMPTE
+========================================= */
+
+accountTab.addEventListener("click", event => {
+
+    event.stopPropagation();
+
+    if (!currentUser) {
+
+        openAuth("login");
+
+        return;
+    }
+
+    accountMenu.classList.toggle("active");
+
+});
+
+accountMenu.addEventListener("click", event => {
+
+    event.stopPropagation();
+
+});
+
+document.addEventListener("click", () => {
+
+    accountMenu.classList.remove("active");
+
+});
+
+/* =========================================
+   ACTIONS DU MENU
+========================================= */
+
+accountMenu.addEventListener("click", async event => {
+
+    const button = event.target.closest("[data-account-action]");
+
+    if (!button) return;
+
+    const action = button.dataset.accountAction;
+
+    accountMenu.classList.remove("active");
+
+    if (action === "login") {
+
+        openAuth("login");
+
+    }
+
+    if (action === "signup") {
+
+        openAuth("signup");
+
+    }
+
+    if (action === "questions") {
+
+        onlyMyQuestions = true;
+
+        updateMyQuestionsInterface();
+
+        renderQuestions();
+
+        document.querySelector(".section-heading").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    }
+
+    if (action === "profile") {
+
+        if (!currentUser || !currentProfile) return;
+
+        document.getElementById("profileName").value =
+            currentProfile.display_name || "";
+
+        hideMessage("profileMessage");
+
+        openModal(profileModal);
+
+    }
+
+    if (action === "logout") {
+
+        const confirmed = confirm(
+            "Voulez-vous vraiment vous déconnecter ?"
+        );
+
+        if (!confirmed) return;
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+
+            console.error(error);
+
+            alert("Impossible de se déconnecter.");
+
+            return;
+        }
+
+        currentUser = null;
+        currentProfile = null;
+        onlyMyQuestions = false;
+
+        updateAccountInterface();
+
+        updateMyQuestionsInterface();
+
+        await loadQuestions();
+
+    }
+
+});
+
+/* =========================================
+   INSCRIPTION ET CONNEXION
+========================================= */
+
+document.getElementById("authForm")
+.addEventListener("submit", async event => {
+
     event.preventDefault();
 
     const button = document.getElementById("authSubmit");
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
+
+    const email = document.getElementById("authEmail")
+        .value.trim();
+
+    const password = document.getElementById("authPassword")
+        .value;
 
     button.disabled = true;
+
     button.textContent = "Veuillez patienter...";
 
     hideMessage("authMessage");
@@ -1605,43 +2350,60 @@ document.getElementById("authForm").addEventListener("submit", async event => {
                 document.getElementById("signupName").value.trim();
 
             if (!displayName) {
+
                 throw new Error("Veuillez saisir votre nom et prénom.");
+
             }
 
-            const { data, error } = await supabaseClient.auth.signUp({
-                email,
-                password,
-                options: {
-                    data: {
-                        display_name: displayName,
-                        avatar_type: selectedAvatar
+            const { data, error } =
+                await supabaseClient.auth.signUp({
+
+                    email,
+                    password,
+
+                    options: {
+                        data: {
+                            display_name:displayName
+                        }
                     }
-                }
-            });
+
+                });
 
             if (error) throw error;
 
-            if (data.session) {
+            if (data.session && data.user) {
+
                 currentUser = data.user;
+
                 await loadCurrentProfile();
+
                 closeModal(authModal);
+
                 document.getElementById("authForm").reset();
+
                 await loadQuestions();
+
                 alert("Votre compte eductik a été créé avec succès !");
+
             } else {
+
                 showMessage(
                     "authMessage",
                     "Votre compte a été créé. Consultez votre boîte e-mail pour confirmer votre adresse, puis connectez-vous.",
                     "success"
                 );
+
             }
 
         } else {
 
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
-                email,
-                password
-            });
+            const { data, error } =
+                await supabaseClient.auth.signInWithPassword({
+
+                    email,
+                    password
+
+                });
 
             if (error) throw error;
 
@@ -1650,9 +2412,11 @@ document.getElementById("authForm").addEventListener("submit", async event => {
             await loadCurrentProfile();
 
             closeModal(authModal);
+
             document.getElementById("authForm").reset();
 
             await loadQuestions();
+
         }
 
     } catch (error) {
@@ -1667,172 +2431,12 @@ document.getElementById("authForm").addEventListener("submit", async event => {
     } finally {
 
         button.disabled = false;
+
         button.textContent =
-            authMode === "signup" ? "Créer mon compte" : "Se connecter";
+            authMode === "signup"
+                ? "Créer mon compte"
+                : "Se connecter";
 
-    }
-});
-
-/* =========================================
-   CHARGEMENT DU PROFIL
-========================================= */
-
-async function loadCurrentProfile() {
-
-    if (!currentUser) {
-        currentProfile = null;
-        updateAccountInterface();
-        return;
-    }
-
-    const { data, error } = await supabaseClient
-        .from("profiles")
-        .select("id,display_name,role,avatar_type")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-    if (error) {
-        console.error("Erreur profil:", error);
-    }
-
-    currentProfile = data || {
-        id: currentUser.id,
-        display_name:
-            currentUser.user_metadata?.display_name || "Enseignant(e)",
-        avatar_type:
-            currentUser.user_metadata?.avatar_type || "enseignante"
-    };
-
-    updateAccountInterface();
-}
-
-function updateAccountInterface() {
-
-    const loggedIn = Boolean(currentUser);
-
-    const accountTab = document.getElementById("accountTab");
-    const accountUserName = document.getElementById("accountUserName");
-    const accountMenu = document.getElementById("accountMenu");
-
-    if (!accountTab) return;
-
-    if (!loggedIn) {
-
-        accountTab.setAttribute("aria-label", "Se connecter");
-
-        if (accountUserName) {
-            accountUserName.textContent = "Bienvenue sur eductik";
-        }
-
-        if (accountMenu) {
-            accountMenu.innerHTML = `
-                <div class="account-menu-header">
-                    <strong>Bienvenue sur eductik</strong>
-                    <span>Connectez-vous pour participer à la communauté.</span>
-                </div>
-
-                <button type="button" id="loginMenuBtn">
-                    Se connecter
-                </button>
-
-                <button type="button" id="signupMenuBtn">
-                    Créer un compte
-                </button>
-            `;
-        }
-
-    } else {
-
-        const name = currentProfile?.display_name || "Enseignant(e)";
-
-        accountTab.setAttribute("aria-label", "Mon profil");
-
-        if (accountUserName) {
-            accountUserName.textContent = name;
-        }
-
-        if (accountMenu) {
-            accountMenu.innerHTML = `
-                <div class="account-menu-header">
-                    <strong>Mon profil</strong>
-                    <span>${name}</span>
-                </div>
-
-                <button type="button" id="myQuestionsBtn">
-                    Mes questions
-                </button>
-
-                <button type="button" id="editProfileBtn">
-                    Modifier mon profil
-                </button>
-
-                <button type="button" id="logoutBtn">
-                    Se déconnecter
-                </button>
-            `;
-        }
-    }
-}
-
-/* =========================================
-   MENU COMPTE
-========================================= */
-
-/* =========================================
-   EDUCTIK — MENU PROFIL
-========================================= */
-
-accountTab.addEventListener("click", (event) => {
-
-    event.stopPropagation();
-
-    if (!currentUser) {
-        openAuth("login");
-        return;
-    }
-
-    accountMenu.classList.toggle("active");
-});
-
-accountMenu.addEventListener("click", (event) => {
-    event.stopPropagation();
-});
-
-document.addEventListener("click", () => {
-    accountMenu.classList.remove("active");
-});
-/* =========================================
-   DÉCONNEXION EDUCTIK
-========================================= */
-
-document.addEventListener("click", async (event) => {
-
-    if (event.target.closest("#logoutBtn")) {
-
-        const confirmed = confirm(
-            "Voulez-vous vraiment vous déconnecter ?"
-        );
-
-        if (!confirmed) return;
-
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) {
-            alert("Impossible de se déconnecter.");
-            console.error(error);
-            return;
-        }
-
-        currentUser = null;
-        currentProfile = null;
-        onlyMyQuestions = false;
-
-        accountMenu.classList.remove("active");
-
-        updateAccountInterface();
-        updateMyQuestionsInterface();
-
-        await loadQuestions();
     }
 
 });
@@ -1841,78 +2445,62 @@ document.addEventListener("click", async (event) => {
    MODIFICATION DU PROFIL
 ========================================= */
 
-document.getElementById("editProfileButton").addEventListener("click", () => {
-
-    if (!currentUser || !currentProfile) return;
-
-    accountMenu.classList.remove("open");
-
-    document.getElementById("profileName").value =
-        currentProfile.display_name || "";
-
-    selectedProfileAvatar =
-        currentProfile.avatar_type || "enseignante";
-
-    document.querySelectorAll("[data-profile-avatar]").forEach(button => {
-        button.classList.toggle(
-            "selected",
-            button.dataset.profileAvatar === selectedProfileAvatar
-        );
-    });
-
-    hideMessage("profileMessage");
-    openModal(profileModal);
-
-});
-
-document.querySelectorAll("[data-profile-avatar]").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        selectedProfileAvatar = button.dataset.profileAvatar;
-
-        document.querySelectorAll("[data-profile-avatar]").forEach(option => {
-            option.classList.toggle("selected", option === button);
-        });
-
-    });
-
-});
-
-document.getElementById("profileForm").addEventListener("submit", async event => {
+document.getElementById("profileForm")
+.addEventListener("submit", async event => {
 
     event.preventDefault();
 
     if (!currentUser) return;
 
-    const name = document.getElementById("profileName").value.trim();
+    const name = document.getElementById("profileName")
+        .value.trim();
 
     if (!name) {
-        showMessage("profileMessage", "Veuillez saisir votre nom.");
+
+        showMessage(
+            "profileMessage",
+            "Veuillez saisir votre nom et prénom."
+        );
+
         return;
     }
 
-    const button = event.currentTarget.querySelector('button[type="submit"]');
+    const button = event.currentTarget
+        .querySelector('button[type="submit"]');
 
     button.disabled = true;
+
     button.textContent = "Enregistrement...";
 
     try {
 
         const { data, error } = await supabaseClient
             .from("profiles")
-            .update({
-                display_name: name,
-                avatar_type: selectedProfileAvatar,
-                updated_at: new Date().toISOString()
+            .upsert({
+
+                id:currentUser.id,
+                display_name:name
+
             })
-            .eq("id", currentUser.id)
-            .select()
+            .select("id,display_name")
             .single();
 
         if (error) throw error;
 
         currentProfile = data;
+
+        const { error: metadataError } =
+            await supabaseClient.auth.updateUser({
+
+                data: {
+                    display_name:name
+                }
+
+            });
+
+        if (metadataError) {
+            console.error("Erreur mise à jour metadata :", metadataError);
+        }
 
         updateAccountInterface();
 
@@ -1934,6 +2522,7 @@ document.getElementById("profileForm").addEventListener("submit", async event =>
     } finally {
 
         button.disabled = false;
+
         button.textContent = "Enregistrer les modifications";
 
     }
@@ -1941,31 +2530,16 @@ document.getElementById("profileForm").addEventListener("submit", async event =>
 });
 
 /* =========================================
-   ACCÈS À MES QUESTIONS
+   MES QUESTIONS
 ========================================= */
 
-document.getElementById("myQuestionsButton").addEventListener("click", () => {
-
-    if (!currentUser) return;
-
-    onlyMyQuestions = true;
-    accountMenu.classList.remove("open");
-
-    updateMyQuestionsInterface();
-    renderQuestions();
-
-    document.querySelector(".section-heading").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-});
-
-document.getElementById("showAllQuestions").addEventListener("click", () => {
+document.getElementById("showAllQuestions")
+.addEventListener("click", () => {
 
     onlyMyQuestions = false;
 
     updateMyQuestionsInterface();
+
     renderQuestions();
 
 });
@@ -1980,28 +2554,34 @@ function updateMyQuestionsInterface() {
         onlyMyQuestions ? "Mes questions" : "Questions récentes";
 
 }
-  
+
 /* =========================================
-   CHARGEMENT DES DONNÉES SUPABASE
+   CHARGEMENT DES QUESTIONS
 ========================================= */
 
 async function loadQuestions() {
 
     questionList.innerHTML = `
+
         <div class="empty-state">
+
             <strong>Chargement...</strong>
+
             Veuillez patienter.
+
         </div>
+
     `;
 
     try {
 
-        // 1. Charger les questions
-        const { data: questionData, error: questionError } =
+        /* Charger les questions */
+
+        const { data:questionData, error:questionError } =
             await supabaseClient
                 .from("questions")
                 .select("*")
-                .order("created_at", { ascending: false });
+                .order("created_at", {ascending:false});
 
         if (questionError) throw questionError;
 
@@ -2009,17 +2589,18 @@ async function loadQuestions() {
 
         const questionIds = questionRows.map(item => item.id);
 
-        // 2. Charger les commentaires
+        /* Charger les commentaires */
+
         let replyRows = [];
 
         if (questionIds.length) {
 
-            const { data: replies, error: repliesError } =
+            const { data:replies, error:repliesError } =
                 await supabaseClient
                     .from("comments")
                     .select("*")
                     .in("question_id", questionIds)
-                    .order("created_at", { ascending: true });
+                    .order("created_at", {ascending:true});
 
             if (repliesError) throw repliesError;
 
@@ -2027,20 +2608,27 @@ async function loadQuestions() {
 
         }
 
-        // 3. Récupérer les identifiants des utilisateurs
+        /* Récupérer les utilisateurs */
+
         const userIds = [
+
             ...new Set([
+
                 ...questionRows.map(item => item.user_id),
+
                 ...replyRows.map(item => item.user_id)
+
             ].filter(Boolean))
+
         ];
 
-        // 4. Charger les profils
+        /* Charger les profils */
+
         let profiles = {};
 
         if (userIds.length) {
 
-            const { data: profileRows, error: profilesError } =
+            const { data:profileRows, error:profilesError } =
                 await supabaseClient
                     .from("profiles")
                     .select("id,display_name")
@@ -2049,12 +2637,15 @@ async function loadQuestions() {
             if (profilesError) throw profilesError;
 
             (profileRows || []).forEach(profile => {
+
                 profiles[profile.id] = profile;
+
             });
 
         }
 
-        // 5. Préparer les questions et leurs commentaires
+        /* Préparer les données */
+
         questions = questionRows.map(question => {
 
             const questionProfile = profiles[question.user_id];
@@ -2066,39 +2657,57 @@ async function loadQuestions() {
                     const profile = profiles[reply.user_id];
 
                     return {
-                        id: reply.id,
-                        userId: reply.user_id,
-                        author: profile?.display_name || "Enseignant(e)",
-                        text: reply.body || "",
-                        date: formatDate(reply.created_at)
+
+                        id:reply.id,
+
+                        userId:reply.user_id,
+
+                        author:profile?.display_name || "Enseignant(e)",
+
+                        text:reply.body || "",
+
+                        date:formatDate(reply.created_at)
+
                     };
 
                 });
 
             return {
-                id: question.id,
-                userId: question.user_id,
-                author: questionProfile?.display_name || "Enseignant(e)",
-                competency: question.competency || "Autre",
-                body: question.body || "",
-                date: formatDate(question.created_at),
-                comments: replies
+
+                id:question.id,
+
+                userId:question.user_id,
+
+                author:questionProfile?.display_name || "Enseignant(e)",
+
+                competency:question.competency || "Autre",
+
+                body:question.body || "",
+
+                date:formatDate(question.created_at),
+
+                comments:replies
+
             };
 
         });
 
-        // 6. Afficher les questions
         renderQuestions();
 
     } catch (error) {
 
-        console.error("Erreur chargement:", error);
+        console.error("Erreur chargement :", error);
 
         questionList.innerHTML = `
+
             <div class="empty-state">
+
                 <strong>Impossible de charger les questions</strong>
+
                 ${escapeHTML(error.message || "Vérifiez votre connexion et réessayez.")}
+
             </div>
+
         `;
 
         questionCount.textContent = "Erreur de chargement";
@@ -2106,6 +2715,7 @@ async function loadQuestions() {
     }
 
 }
+
 /* =========================================
    AFFICHAGE DES QUESTIONS
 ========================================= */
@@ -2118,20 +2728,24 @@ function renderQuestions() {
 
         const matchesCategory =
             selectedCategory === "Toutes" ||
-            question.category === selectedCategory;
+            question.competency === selectedCategory;
 
         const matchesMine =
             !onlyMyQuestions ||
             (currentUser && question.userId === currentUser.id);
 
         const searchableText = [
-            question.title,
+
             question.body,
+
             question.author,
-            question.category
+
+            question.competency
+
         ].join(" ").toLowerCase();
 
-        return matchesCategory && matchesMine &&
+        return matchesCategory &&
+            matchesMine &&
             searchableText.includes(query);
 
     });
@@ -2142,21 +2756,31 @@ function renderQuestions() {
     if (!filtered.length) {
 
         questionList.innerHTML = `
+
             <div class="empty-state">
-                <strong>${
-                    onlyMyQuestions
-                        ? "Vous n'avez pas encore publié de question"
-                        : "Aucune question trouvée"
-                }</strong>
+
+                <strong>
+
+                    ${
+                        onlyMyQuestions
+                            ? "Vous n'avez pas encore publié de question"
+                            : "Aucune question trouvée"
+                    }
+
+                </strong>
+
                 ${
                     onlyMyQuestions
                         ? "Vos prochaines publications apparaîtront ici."
                         : "Essayez un autre mot-clé ou choisissez une autre thématique."
                 }
+
             </div>
+
         `;
 
         return;
+
     }
 
     questionList.innerHTML = filtered.map(question => `
@@ -2166,18 +2790,17 @@ function renderQuestions() {
             <div class="question-top">
 
                 <div class="avatar" aria-hidden="true">
-                    ${question.avatar}
+                    👩🏻‍🏫
                 </div>
 
                 <div class="question-main">
 
                     <h4 class="question-title">
-                        ${escapeHTML(question.title)}
+                        ${escapeHTML(question.author)}
                     </h4>
 
                     <div class="meta">
-                        ${escapeHTML(question.author)}
-                        · ${escapeHTML(question.date)}
+                        ${escapeHTML(question.date)}
                     </div>
 
                 </div>
@@ -2189,7 +2812,7 @@ function renderQuestions() {
             </p>
 
             <span class="tag">
-                ${escapeHTML(question.category)}
+                ${escapeHTML(question.competency)}
             </span>
 
             <div class="question-footer">
@@ -2198,49 +2821,59 @@ function renderQuestions() {
                     💬 ${question.comments.length} réponse(s)
                 </span>
 
-                <span class="meta">Communauté eductik</span>
+                <span class="meta">
+                    Communauté eductik
+                </span>
 
             </div>
 
             <div class="discussion">
 
-                ${question.comments.map(comment => `
+                ${
+                    question.comments.map(comment => `
 
-                    <div class="comment">
+                        <div class="comment">
 
-                        <div class="comment-header">
+                            <div class="comment-header">
 
-                            <div class="comment-avatar">
-                                ${comment.avatar}
+                                <div class="comment-avatar">
+                                    👩🏻‍🏫
+                                </div>
+
+                                <div>
+
+                                    <div class="comment-author">
+                                        ${escapeHTML(comment.author)}
+                                    </div>
+
+                                    <div class="comment-date">
+                                        ${escapeHTML(comment.date)}
+                                    </div>
+
+                                </div>
+
                             </div>
 
                             <div>
-                                <div class="comment-author">
-                                    ${escapeHTML(comment.author)}
-                                </div>
-                                <div class="comment-date">
-                                    ${escapeHTML(comment.date)}
-                                </div>
+                                ${escapeHTML(comment.text)}
                             </div>
 
                         </div>
 
-                        ${comment.text ? `
-                            <div>${escapeHTML(comment.text)}</div>
-                        ` : ""}
-                        
-                    </div>
+                    `).join("")
+                }
 
-                `).join("")}
-
-                <form class="reply-form" data-reply="${escapeHTML(question.id)}">
+                <form class="reply-form"
+                      data-reply="${escapeHTML(question.id)}">
 
                     <input
                         name="reply"
                         maxlength="500"
+                        required
                         placeholder="Écrivez une réponse…"
                         aria-label="Votre réponse"
                     >
+
                     <button class="small-action" type="submit">
                         Répondre
                     </button>
@@ -2254,13 +2887,16 @@ function renderQuestions() {
     `).join("");
 
 }
+
 /* =========================================
-   OUVRIR FORMULAIRE QUESTION
+   OUVRIR LE FORMULAIRE QUESTION
 ========================================= */
 
-document.getElementById("askButton").addEventListener("click", () => {
+document.getElementById("askButton")
+.addEventListener("click", () => {
 
     if (!currentUser) {
+
         openAuth("login");
 
         showMessage(
@@ -2270,43 +2906,58 @@ document.getElementById("askButton").addEventListener("click", () => {
         );
 
         return;
+
     }
 
     document.getElementById("questionForm").reset();
+
     hideMessage("questionMessage");
+
     openModal(questionModal);
 
 });
-
 
 /* =========================================
    PUBLIER UNE QUESTION
 ========================================= */
 
-document.getElementById("questionForm").addEventListener("submit", async event => {
+document.getElementById("questionForm")
+.addEventListener("submit", async event => {
 
     event.preventDefault();
 
     if (!currentUser) {
+
         closeModal(questionModal);
+
         openAuth("login");
+
         return;
+
     }
 
-    const competency = document.getElementById("categoryInput").value;
-    const body = document.getElementById("bodyInput").value.trim();
+    const competency =
+        document.getElementById("categoryInput").value;
+
+    const body =
+        document.getElementById("bodyInput").value.trim();
 
     if (!competency || !body) {
+
         showMessage(
             "questionMessage",
             "Veuillez choisir une compétence et écrire votre question."
         );
+
         return;
+
     }
 
-    const button = event.currentTarget.querySelector('button[type="submit"]');
+    const button = event.currentTarget
+        .querySelector('button[type="submit"]');
 
     button.disabled = true;
+
     button.textContent = "Publication...";
 
     try {
@@ -2314,9 +2965,13 @@ document.getElementById("questionForm").addEventListener("submit", async event =
         const { error } = await supabaseClient
             .from("questions")
             .insert([{
-                user_id: currentUser.id,
-                competency: competency,
-                body: body
+
+                user_id:currentUser.id,
+
+                competency:competency,
+
+                body:body
+
             }]);
 
         if (error) throw error;
@@ -2324,14 +2979,18 @@ document.getElementById("questionForm").addEventListener("submit", async event =
         closeModal(questionModal);
 
         onlyMyQuestions = false;
+
         selectedCategory = "Toutes";
+
         searchInput.value = "";
 
         document.querySelectorAll(".filter").forEach(button => {
+
             button.classList.toggle(
                 "active",
                 button.dataset.category === "Toutes"
             );
+
         });
 
         updateMyQuestionsInterface();
@@ -2350,61 +3009,13 @@ document.getElementById("questionForm").addEventListener("submit", async event =
     } finally {
 
         button.disabled = false;
+
         button.textContent = "Publier la question";
 
     }
 
 });
-  
-/* =========================================
-   TÉLÉCHARGEMENT DES IMAGES
-========================================= */
 
-async function uploadCommunityImage(file) {
-
-    if (!file) return null;
-
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-        throw new Error("Format d'image non accepté.");
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-        throw new Error("L'image ne doit pas dépasser 5 Mo.");
-    }
-
-    const extension = file.type === "image/png"
-        ? "png"
-        : file.type === "image/webp"
-            ? "webp"
-            : "jpg";
-
-    const fileName =
-        `${currentUser.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
-
-    const { error } = await supabaseClient
-        .storage
-        .from("community-images")
-        .upload(fileName, file, {
-            contentType: file.type,
-            upsert: false
-        });
-
-    if (error) throw error;
-
-    const { data } = supabaseClient
-        .storage
-        .from("community-images")
-        .getPublicUrl(fileName);
-
-    return data.publicUrl;
-
-}
 /* =========================================
    PUBLIER UNE RÉPONSE
 ========================================= */
@@ -2418,6 +3029,7 @@ questionList.addEventListener("submit", async event => {
     event.preventDefault();
 
     if (!currentUser) {
+
         openAuth("login");
 
         showMessage(
@@ -2427,21 +3039,21 @@ questionList.addEventListener("submit", async event => {
         );
 
         return;
+
     }
 
     const questionId = form.dataset.reply;
 
-    const text = form.querySelector('[name="reply"]')
-        .value.trim();
+    const input = form.querySelector('[name="reply"]');
 
-    if (!text) {
-        alert("Veuillez écrire une réponse.");
-        return;
-    }
+    const text = input.value.trim();
+
+    if (!text) return;
 
     const button = form.querySelector('button[type="submit"]');
 
     button.disabled = true;
+
     button.textContent = "Envoi...";
 
     try {
@@ -2449,9 +3061,13 @@ questionList.addEventListener("submit", async event => {
         const { error } = await supabaseClient
             .from("comments")
             .insert([{
-                question_id: questionId,
-                user_id: currentUser.id,
-                body: text
+
+                question_id:questionId,
+
+                user_id:currentUser.id,
+
+                body:text
+
             }]);
 
         if (error) throw error;
@@ -2468,17 +3084,19 @@ questionList.addEventListener("submit", async event => {
         );
 
         button.disabled = false;
+
         button.textContent = "Répondre";
 
     }
 
 });
-  
+
 /* =========================================
    FILTRES
 ========================================= */
 
-document.getElementById("filters").addEventListener("click", event => {
+document.getElementById("filters")
+.addEventListener("click", event => {
 
     const button = event.target.closest("[data-category]");
 
@@ -2486,8 +3104,14 @@ document.getElementById("filters").addEventListener("click", event => {
 
     selectedCategory = button.dataset.category;
 
+    onlyMyQuestions = false;
+
+    updateMyQuestionsInterface();
+
     document.querySelectorAll(".filter").forEach(item => {
+
         item.classList.toggle("active", item === button);
+
     });
 
     renderQuestions();
@@ -2498,28 +3122,33 @@ document.getElementById("filters").addEventListener("click", event => {
    CATÉGORIES SIDEBAR
 ========================================= */
 
-document.querySelectorAll("[data-side-category]").forEach(button => {
+document.querySelectorAll("[data-side-category]")
+.forEach(button => {
 
     button.addEventListener("click", () => {
 
         selectedCategory = button.dataset.sideCategory;
+
         onlyMyQuestions = false;
 
         updateMyQuestionsInterface();
 
         document.querySelectorAll(".filter").forEach(item => {
+
             item.classList.toggle(
                 "active",
                 item.dataset.category === selectedCategory
             );
+
         });
 
         renderQuestions();
 
-        document.querySelector(".section-heading").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        document.querySelector(".section-heading")
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            });
 
     });
 
@@ -2532,55 +3161,7 @@ document.querySelectorAll("[data-side-category]").forEach(button => {
 searchInput.addEventListener("input", renderQuestions);
 
 /* =========================================
-   INITIALISATION
-========================================= */
-
-async function initializeCommunity() {
-
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) {
-        console.error(error);
-    }
-
-    currentUser = data.session?.user || null;
-
-    if (currentUser) {
-        await loadCurrentProfile();
-    } else {
-        updateAccountInterface();
-    }
-
-    await loadQuestions();
-
-}
-
-/* =========================================
-   ÉCOUTER LES CHANGEMENTS DE SESSION
-========================================= */
-
-supabaseClient.auth.onAuthStateChange(async (event, session) => {
-
-    currentUser = session?.user || null;
-
-    if (currentUser) {
-        await loadCurrentProfile();
-    } else {
-        currentProfile = null;
-        updateAccountInterface();
-    }
-
-    if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
-        await loadQuestions();
-    }
-
-});
-
-/* DÉMARRAGE */
-
-initializeCommunity();
-/* =========================================
-   CONNEXION AVEC GOOGLE
+   CONNEXION GOOGLE
 ========================================= */
 
 document.getElementById("googleLoginButton")
@@ -2589,15 +3170,22 @@ document.getElementById("googleLoginButton")
     const button = document.getElementById("googleLoginButton");
 
     button.disabled = true;
+
     button.textContent = "Connexion avec Google...";
 
     try {
 
         const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: "google",
+
+            provider:"google",
+
             options: {
-                redirectTo: window.location.origin + window.location.pathname
+
+                redirectTo:
+                    window.location.origin + window.location.pathname
+
             }
+
         });
 
         if (error) throw error;
@@ -2612,11 +3200,122 @@ document.getElementById("googleLoginButton")
         );
 
         button.disabled = false;
+
         button.innerHTML = `
+
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+
+                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
+
+                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
+
+                <path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/>
+
+                <path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+
+            </svg>
+
             Continuer avec Google
+
         `;
+
     }
+
 });
+
+/* =========================================
+   INITIALISATION
+========================================= */
+
+async function initializeCommunity() {
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        currentUser = data.session?.user || null;
+
+        if (currentUser) {
+
+            await loadCurrentProfile();
+
+        } else {
+
+            updateAccountInterface();
+
+        }
+
+        await loadQuestions();
+
+    } catch (error) {
+
+        console.error("Erreur initialisation :", error);
+
+        questionList.innerHTML = `
+
+            <div class="empty-state">
+
+                <strong>Impossible de démarrer la communauté</strong>
+
+                ${escapeHTML(error.message)}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* =========================================
+   CHANGEMENTS DE SESSION
+========================================= */
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    currentUser = session?.user || null;
+
+    if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+
+        setTimeout(async () => {
+
+            await loadCurrentProfile();
+
+            await loadQuestions();
+
+        }, 0);
+
+    }
+
+    if (event === "SIGNED_OUT") {
+
+        currentProfile = null;
+
+        onlyMyQuestions = false;
+
+        updateAccountInterface();
+
+        updateMyQuestionsInterface();
+
+        setTimeout(() => {
+
+            loadQuestions();
+
+        }, 0);
+
+    }
+
+});
+
+/* =========================================
+   DÉMARRAGE
+========================================= */
+
+initializeCommunity();
+
 </script>
 
 <script src="external-links.js" defer></script>
