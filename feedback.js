@@ -26,10 +26,14 @@
       >×</button>
     </div>
 
-    <form id="feedbackForm">
-      <div class="feedback-field">
-        <label for="feedbackMessage">Votre message</label>
+    <p class="feedback-intro">
+      Un retour, un bug, une idée ?
+      C'est toi qui fais grandir eductik.
+    </p>
 
+    <form id="feedbackForm">
+
+      <div class="feedback-field">
         <textarea
           id="feedbackMessage"
           placeholder="Partagez tes retours ici"
@@ -42,6 +46,7 @@
       <button type="submit" class="feedback-submit">
         Envoi
       </button>
+
     </form>
   `;
 
@@ -63,28 +68,20 @@
     openBtn.setAttribute("aria-expanded", "false");
   }
 
-  // Cliquer sur Feedback : ouvrir ou fermer
   openBtn.addEventListener("click", () => {
-    const isOpen = widget.classList.contains("active");
-
-    if (isOpen) {
+    if (widget.classList.contains("active")) {
       closeFeedback();
     } else {
       openFeedback();
     }
   });
 
-  // Fermer avec X
   closeBtn.addEventListener("click", closeFeedback);
 
-  // Fermer avec Escape
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeFeedback();
-    }
+    if (event.key === "Escape") closeFeedback();
   });
 
-  // Envoi temporaire
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
