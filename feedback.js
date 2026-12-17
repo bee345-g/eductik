@@ -1,117 +1,91 @@
 (() => {
   "use strict";
 
-  // Éviter la création de plusieurs fenêtres
   if (document.getElementById("feedbackWidget")) return;
 
-  // =====================================
-  // BOUTON FEEDBACK
-  // =====================================
-
   const openBtn = document.createElement("button");
-
   openBtn.type = "button";
   openBtn.className = "feedback-tab";
   openBtn.id = "feedbackOpen";
   openBtn.textContent = "Feedback";
-  openBtn.setAttribute("aria-label", "Donner votre avis");
-
-  // =====================================
-  // FENÊTRE FEEDBACK
-  // =====================================
+  openBtn.setAttribute("aria-label", "Ouvrir ou fermer le feedback");
+  openBtn.setAttribute("aria-expanded", "false");
 
   const widget = document.createElement("div");
-
   widget.className = "feedback-widget";
   widget.id = "feedbackWidget";
   widget.setAttribute("aria-hidden", "true");
 
   widget.innerHTML = `
     <div class="feedback-widget-header">
-    
       <button
         type="button"
         class="feedback-close"
         id="feedbackClose"
         aria-label="Fermer"
       >×</button>
-
     </div>
 
-    <p>
-      Un retour, un bug, une idée ?
-      C'est toi qui fais grandir Eductik !
-    </p>
-
     <form id="feedbackForm">
-
       <div class="feedback-field">
+        <label for="feedbackMessage">Votre message</label>
 
         <textarea
           id="feedbackMessage"
-          placeholder="Partagez tes retours ici..."
+          placeholder="Partagez tes retours ici"
           minlength="5"
           maxlength="2000"
           required
         ></textarea>
-
       </div>
 
       <button type="submit" class="feedback-submit">
         Envoi
       </button>
-
     </form>
   `;
 
-  // =====================================
-  // AJOUT À LA PAGE
-  // =====================================
+  document.body.append(openBtn, widget);
 
-  document.body.appendChild(openBtn);
-  document.body.appendChild(widget);
-
-  // Récupération des éléments
   const closeBtn = widget.querySelector("#feedbackClose");
   const form = widget.querySelector("#feedbackForm");
   const messageInput = widget.querySelector("#feedbackMessage");
-  const submitBtn = form.querySelector(".feedback-submit");
-
-  // =====================================
-  // OUVERTURE
-  // =====================================
 
   function openFeedback() {
     widget.classList.add("active");
     widget.setAttribute("aria-hidden", "false");
+    openBtn.setAttribute("aria-expanded", "true");
   }
-
-  // =====================================
-  // FERMETURE
-  // =====================================
 
   function closeFeedback() {
     widget.classList.remove("active");
     widget.setAttribute("aria-hidden", "true");
+    openBtn.setAttribute("aria-expanded", "false");
   }
 
-  openBtn.addEventListener("click", openFeedback);
+  // Cliquer sur Feedback : ouvrir ou fermer
+  openBtn.addEventListener("click", () => {
+    const isOpen = widget.classList.contains("active");
 
+    if (isOpen) {
+      closeFeedback();
+    } else {
+      openFeedback();
+    }
+  });
+
+  // Fermer avec X
   closeBtn.addEventListener("click", closeFeedback);
 
-  // Fermer avec Échap
+  // Fermer avec Escape
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeFeedback();
     }
   });
 
-  // =====================================
-  // ENVOI DU MESSAGE
-  // =====================================
-
+  // Envoi temporaire
   form.addEventListener("submit", (event) => {
-
     event.preventDefault();
 
     const message = messageInput.value.trim();
@@ -121,11 +95,8 @@
       return;
     }
 
-    // Connexion Supabase à intégrer
-    alert("Le système d'envoi sera bientôt disponible !");
-
+    alert("Merci pour votre retour !");
   });
 
-  console.log("EDUCTIK FEEDBACK : initialisé avec succès.");
-
+  console.log("EDUCTIK FEEDBACK : initialisé.");
 })();
