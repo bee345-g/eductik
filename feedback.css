@@ -1,5 +1,5 @@
 /* =====================================
-   EDUCTIK — FEEDBACK SIDE DRAWER
+   EDUCTIK — FEEDBACK POPUP
 ===================================== */
 
 :root {
@@ -8,7 +8,7 @@
   --feedback-cream: #fffaf5;
 }
 
-/* SIDE BUTTON */
+/* FEEDBACK BUTTON — RIGHT SIDE */
 
 .feedback-tab {
   position: fixed;
@@ -16,10 +16,10 @@
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  padding: 15px 11px;
+  padding: 14px 11px;
   border: none;
   border-radius: 12px 0 0 12px;
-  background: var(--feedback-navy);
+  background: linear-gradient(145deg, #102f4a, #1b4968);
   color: #fff;
   font-family: Arial, sans-serif;
   font-size: 13px;
@@ -31,35 +31,39 @@
 }
 
 .feedback-tab:hover {
-  background: var(--feedback-orange);
+  background: linear-gradient(145deg, #ff7417, #f49a55);
+  padding-right: 16px;
 }
 
-/* SIDE DRAWER */
+/* POPUP — BOTTOM LEFT CORNER */
 
 .feedback-widget {
   position: fixed;
-  z-index: 10000;
-  top: 0;
-  right: 0;
-  width: min(420px, 100%);
-  height: 100dvh;
-  padding: 35px 28px;
-  overflow-y: auto;
+  z-index: 9999;
+  bottom: 25px;
+  left: 25px;
+  width: min(360px, calc(100vw - 40px));
+  padding: 25px;
+  box-sizing: border-box;
 
   background: var(--feedback-cream);
-  box-shadow: -10px 0 40px rgba(16,47,74,.16);
-  border-left: 1px solid #e8edf0;
+  border: 1px solid #e8edf0;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(16,47,74,.20);
 
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateX(100%);
-  transition: transform .35s ease, visibility .35s ease;
+
+  transform: translateY(20px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
 }
 
 .feedback-widget.active {
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateX(0);
+  transform: translateY(0);
 }
 
 /* HEADER */
@@ -68,23 +72,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 25px;
+  margin-bottom: 15px;
 }
 
 .feedback-widget-header h3 {
+  margin: 0;
   color: var(--feedback-navy);
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 800;
 }
 
 .feedback-close {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: none;
   border-radius: 50%;
   background: #edf2f4;
   color: var(--feedback-navy);
-  font-size: 25px;
+  font-size: 23px;
   cursor: pointer;
   transition: .25s;
 }
@@ -94,43 +99,46 @@
   color: white;
 }
 
-/* INTRO TEXT */
+/* INTRODUCTION */
 
 .feedback-widget p {
-  margin-bottom: 25px;
+  margin: 0 0 20px;
   color: #61717d;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
-/* FIELD */
+/* MESSAGE FIELD */
 
 .feedback-field {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .feedback-field label {
   display: block;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
   color: var(--feedback-navy);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .feedback-field textarea {
+  display: block;
   width: 100%;
-  min-height: 180px;
-  padding: 15px;
+  min-height: 125px;
+  padding: 13px;
+  box-sizing: border-box;
+
   border: 1px solid #dce5e9;
-  border-radius: 13px;
+  border-radius: 11px;
   outline: none;
-  background: white;
+
+  background: #fff;
   color: #243b4b;
   font-family: Arial, sans-serif;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.5;
   resize: vertical;
-  box-sizing: border-box;
 }
 
 .feedback-field textarea:focus {
@@ -138,13 +146,13 @@
   box-shadow: 0 0 0 3px rgba(255,116,23,.1);
 }
 
-/* SUBMIT */
+/* SUBMIT BUTTON */
 
 .feedback-submit {
   width: 100%;
-  padding: 15px;
+  padding: 13px;
   border: none;
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--feedback-navy);
   color: white;
   font-size: 14px;
@@ -164,41 +172,20 @@
 
 /* MOBILE */
 
-@media(max-width:480px) {
+@media (max-width: 480px) {
   .feedback-widget {
-    width: 100%;
-    padding: 28px 22px;
-    box-sizing: border-box;
+    bottom: 15px;
+    left: 12px;
+    width: calc(100vw - 24px);
+    padding: 21px;
   }
 
   .feedback-widget-header h3 {
-    font-size: 22px;
+    font-size: 19px;
   }
 
   .feedback-tab {
     font-size: 12px;
     padding: 12px 9px;
   }
-}
-/* FEEDBACK OVERLAY */
-
-.feedback-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  background: rgba(16, 47, 74, .35);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: .3s ease;
-}
-
-.feedback-overlay.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.feedback-widget {
-  z-index: 9999;
 }
